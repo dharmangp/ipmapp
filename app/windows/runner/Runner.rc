@@ -90,12 +90,12 @@ BEGIN
         BLOCK "040904e4"
         BEGIN
             VALUE "CompanyName", "app.ipmapp" "\0"
-            VALUE "FileDescription", "ipmapp" "\0"
+            VALUE "FileDescription", "IPMAPP" "\0"
             VALUE "FileVersion", VERSION_AS_STRING "\0"
             VALUE "InternalName", "ipmapp" "\0"
             VALUE "LegalCopyright", "Copyright (C) 2026 app.ipmapp. All rights reserved." "\0"
             VALUE "OriginalFilename", "ipmapp.exe" "\0"
-            VALUE "ProductName", "ipmapp" "\0"
+            VALUE "ProductName", "IPMAPP" "\0"
             VALUE "ProductVersion", VERSION_AS_STRING "\0"
         END
     END

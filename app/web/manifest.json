@@ -1,11 +1,11 @@
 {
-    "name": "ipmapp",
-    "short_name": "ipmapp",
+    "name": "IPMAPP",
+    "short_name": "IPMAPP",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#FFFFFF",
     "theme_color": "#0A3BFF",
-    "description": "A new Flutter project.",
+    "description": "IPMAPP: Interior Project Management Application.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [
