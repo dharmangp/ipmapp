@@ -138,6 +138,20 @@ flutter_launcher_icons:
     generate: true
     image_path: "../brand/ipmapp-icon-1024.png"
 
+# Windows installer (MSIX). Build with: dart run msix:create (after flutter build windows).
+# protocol_activation registers app.ipmapp:// so browser sign-in can return to the app.
+msix_config:
+  display_name: IPMAPP
+  publisher_display_name: IPMAPP
+  identity_name: app.ipmapp.desktop
+  msix_version: 1.0.0.0
+  logo_path: ../brand/ipmapp-icon-1024.png
+  protocol_activation: app.ipmapp
+  capabilities: internetClient
+  build_windows: false
+  # Never install the test certificate automatically (needs admin). Store builds are signed by Microsoft.
+  install_certificate: false
+
 # Splash screen: white with the logo; navy in dark mode.
 # Regenerate with: dart run flutter_native_splash:create
 flutter_native_splash:

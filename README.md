@@ -61,11 +61,19 @@ Run the Flutter tests:
 cd app; flutter test
 ```
 
-Run the app on Windows against the local stack. `<anon key>` is shown by `npx supabase status`:
+Run the app on Windows against the local stack. `<publishable key>` is the `PUBLISHABLE_KEY` value shown by `npx supabase status`:
 
 ```powershell
-cd app; flutter run -d windows --dart-define=SUPABASE_URL=http://127.0.0.1:54321 --dart-define=SUPABASE_ANON_KEY=<anon key>
+cd app; flutter run -d windows --dart-define=SUPABASE_URL=http://127.0.0.1:54321 --dart-define=SUPABASE_PUBLISHABLE_KEY=<publishable key>
 ```
+
+The local stack's sign-in needs a dummy SMS token in the environment before it starts:
+
+```powershell
+$env:SUPABASE_AUTH_SMS_TWILIO_AUTH_TOKEN = "local-dummy"; npx supabase start
+```
+
+Release builds, deployment, backups and restores are covered in [docs/operations.md](docs/operations.md).
 
 ## Accounts the owner must create
 
