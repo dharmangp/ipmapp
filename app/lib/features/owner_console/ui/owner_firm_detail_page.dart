@@ -61,7 +61,11 @@ class _OwnerFirmDetailPageState extends ConsumerState<OwnerFirmDetailPage> {
         title: Text(l10n.ownerConfirmStatusTitle(label)),
         content: Text(l10n.ownerConfirmStatusBody),
         actions: [
-          TextButton(key: const Key('owner.cancel'), onPressed: () => Navigator.pop(c, false), child: Text(l10n.actionCancel)),
+          TextButton(
+            key: const Key('owner.cancel'),
+            onPressed: () => Navigator.pop(c, false),
+            child: Text(l10n.actionCancel),
+          ),
           FilledButton(key: const Key('owner.confirm'), onPressed: () => Navigator.pop(c, true), child: Text(label)),
         ],
       ),
@@ -99,53 +103,71 @@ class _OwnerFirmDetailPageState extends ConsumerState<OwnerFirmDetailPage> {
     final theme = Theme.of(context);
 
     Widget section(String title, List<Widget> children) => Card(
-          child: Padding(
-            padding: const EdgeInsets.all(16),
-            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Text(title, style: theme.textTheme.titleMedium),
-              const SizedBox(height: 12),
-              ...children,
-            ]),
-          ),
-        );
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(title, style: theme.textTheme.titleMedium),
+            const SizedBox(height: 12),
+            ...children,
+          ],
+        ),
+      ),
+    );
 
     return ListView(
       padding: const EdgeInsets.all(16),
       children: [
-        Row(children: [
-          Expanded(child: Text(firm.name, style: theme.textTheme.headlineSmall)),
-          FirmStatusChip(firm.status),
-        ]),
+        Row(
+          children: [
+            Expanded(child: Text(firm.name, style: theme.textTheme.headlineSmall)),
+            FirmStatusChip(firm.status),
+          ],
+        ),
         const SizedBox(height: 4),
-        Text([
-          firm.ownerEmail ?? '—',
-          l10n.ownerCoreUsersShort(firm.coreUsers),
-          if (firm.status == FirmStatus.trial) l10n.ownerTrialEnds(date.format(firm.trialEndsAt)),
-        ].join(' · ')),
+        Text(
+          [
+            firm.ownerEmail ?? '—',
+            l10n.ownerCoreUsersShort(firm.coreUsers),
+            if (firm.status == FirmStatus.trial) l10n.ownerTrialEnds(date.format(firm.trialEndsAt)),
+          ].join(' · '),
+        ),
         const SizedBox(height: 16),
-        section(l10n.ownerExtendTrial, [
-          Wrap(spacing: 8, children: [
-            for (final d in const [7, 14, 30])
-              OutlinedButton(
-                key: Key('owner.extend.$d'),
-                onPressed: _busy
-                    ? null
-                    : () => _run(() => ref.read(ownerConsoleRepositoryProvider).extendTrial(firm.id, d),
-                        l10n.ownerSaved),
-                child: Text(l10n.ownerDays(d)),
-              ),
+        // Paying and free-forever firms are never moved back to a trial (the server refuses too).
+        if (const {FirmStatus.trial, FirmStatus.pastDue, FirmStatus.suspended}.contains(firm.status))
+          section(l10n.ownerExtendTrial, [
+            Wrap(
+              spacing: 8,
+              children: [
+                for (final d in const [7, 14, 30])
+                  OutlinedButton(
+                    key: Key('owner.extend.$d'),
+                    onPressed: _busy
+                        ? null
+                        : () => _run(
+                            () => ref.read(ownerConsoleRepositoryProvider).extendTrial(firm.id, d),
+                            l10n.ownerSaved,
+                          ),
+                    child: Text(l10n.ownerDays(d)),
+                  ),
+              ],
+            ),
           ]),
-        ]),
         section(l10n.ownerSetStatus, [
-          Wrap(spacing: 8, runSpacing: 8, children: [
-            for (final s in FirmStatus.values)
-              if (s != firm.status)
-                OutlinedButton(
-                  key: Key('owner.status.${s.db}'),
-                  onPressed: _busy ? null : () => _confirmStatus(s),
-                  child: Text(firmStatusLabel(l10n, s)),
-                ),
-          ]),
+          Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children: [
+              for (final s in FirmStatus.values)
+                if (s != firm.status)
+                  OutlinedButton(
+                    key: Key('owner.status.${s.db}'),
+                    onPressed: _busy ? null : () => _confirmStatus(s),
+                    child: Text(firmStatusLabel(l10n, s)),
+                  ),
+            ],
+          ),
         ]),
         section(l10n.ownerChangePlan, [
           DropdownButtonFormField<String>(
@@ -156,38 +178,43 @@ class _OwnerFirmDetailPageState extends ConsumerState<OwnerFirmDetailPage> {
             onChanged: (v) => setState(() => _planId = v),
           ),
           const SizedBox(height: 12),
-          Row(children: [
-            Expanded(
-              child: TextField(
-                key: const Key('owner.extraUsers'),
-                controller: _extraUsers,
-                keyboardType: TextInputType.number,
-                decoration: InputDecoration(labelText: l10n.ownerExtraUsers),
+          Row(
+            children: [
+              Expanded(
+                child: TextField(
+                  key: const Key('owner.extraUsers'),
+                  controller: _extraUsers,
+                  keyboardType: TextInputType.number,
+                  decoration: InputDecoration(labelText: l10n.ownerExtraUsers),
+                ),
               ),
-            ),
-            const SizedBox(width: 12),
-            Expanded(
-              child: TextField(
-                key: const Key('owner.extraProjects'),
-                controller: _extraProjects,
-                keyboardType: TextInputType.number,
-                decoration: InputDecoration(labelText: l10n.ownerExtraProjects),
+              const SizedBox(width: 12),
+              Expanded(
+                child: TextField(
+                  key: const Key('owner.extraProjects'),
+                  controller: _extraProjects,
+                  keyboardType: TextInputType.number,
+                  decoration: InputDecoration(labelText: l10n.ownerExtraProjects),
+                ),
               ),
-            ),
-          ]),
+            ],
+          ),
           const SizedBox(height: 12),
           FilledButton(
             key: const Key('owner.plan.save'),
             onPressed: _busy || _planId == null
                 ? null
                 : () => _run(
-                    () => ref.read(ownerConsoleRepositoryProvider).setPlan(
+                    () => ref
+                        .read(ownerConsoleRepositoryProvider)
+                        .setPlan(
                           firm.id,
                           _planId!,
                           int.tryParse(_extraUsers.text) ?? 0,
                           int.tryParse(_extraProjects.text) ?? 0,
                         ),
-                    l10n.ownerSaved),
+                    l10n.ownerSaved,
+                  ),
             child: Text(l10n.actionSave),
           ),
         ]),

@@ -49,6 +49,16 @@ void main() {
     expect(team.calls['invite']!.single, ['f1', null, '+919876543210', [AppRole.contractor]]);
   });
 
+  testWidgets('only admins see the Admin role', (tester) async {
+    await pumpSheet(tester, const InviteMemberSheet(firmId: 'f1', canGrantAdmin: false));
+    expect(find.byKey(const Key('invite.role.admin')), findsNothing);
+    expect(find.byKey(const Key('invite.role.site_engineer')), findsOneWidget);
+
+    const member = Member(userId: 'u2', fullName: 'Sunil', email: null, phone: null, roles: [AppRole.siteEngineer]);
+    await pumpSheet(tester, const EditRolesSheet(firmId: 'f1', member: member, canGrantAdmin: false));
+    expect(find.byKey(const Key('editRoles.role.admin')), findsNothing);
+  });
+
   testWidgets('seat limit error is explained', (tester) async {
     team.throwOnNext = const AppException(AppErrorCode.coreSeatLimitReached);
     await pumpSheet(tester, const InviteMemberSheet(firmId: 'f1'));

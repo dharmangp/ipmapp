@@ -50,6 +50,13 @@ void main() {
     expect(repo.calls['extendTrial']!.single, ['f1', 14]);
   });
 
+  testWidgets('no extend-trial buttons for free-forever or active firms', (tester) async {
+    await pumpPage(tester, const OwnerFirmDetailPage(firmId: 'f2'));
+    expect(find.byKey(const Key('owner.extend.14')), findsNothing);
+    await pumpPage(tester, const OwnerFirmDetailPage(firmId: 'f3'));
+    expect(find.byKey(const Key('owner.extend.14')), findsNothing);
+  });
+
   testWidgets('suspending asks first; cancelling changes nothing', (tester) async {
     await pumpPage(tester, const OwnerFirmDetailPage(firmId: 'f1'));
     await tester.ensureVisible(find.byKey(const Key('owner.status.suspended')));

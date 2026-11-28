@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../core/errors/app_error.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../firm/models/app_role.dart';
 import '../../firm/state/firm_providers.dart';
 import '../../firm/state/session_controller.dart';
 import '../../firm/ui/role_labels.dart';
@@ -21,8 +22,13 @@ class TeamPage extends ConsumerWidget {
     ref.invalidate(firmStatusSummaryProvider(firmId));
   }
 
-  Future<void> _openSheet(BuildContext context, WidgetRef ref, String firmId, Widget sheet,
-      {String? doneMessage}) async {
+  Future<void> _openSheet(
+    BuildContext context,
+    WidgetRef ref,
+    String firmId,
+    Widget sheet, {
+    String? doneMessage,
+  }) async {
     final changed = await showModalBottomSheet<bool>(
       context: context,
       isScrollControlled: true,
@@ -43,6 +49,8 @@ class TeamPage extends ConsumerWidget {
     final firm = ref.watch(sessionControllerProvider).activeFirm;
     if (firm == null) return const SizedBox.shrink();
     final canManage = ref.watch(myPermissionProvider('members.manage')).value ?? false;
+    // Admin-only: the Admin role, admins' memberships, and permission overrides (server enforces too).
+    final isAdmin = firm.isAdmin;
     final members = ref.watch(membersProvider(firm.id));
     final invites = canManage ? ref.watch(pendingInvitationsProvider(firm.id)).value ?? const [] : const <Invitation>[];
     final status = ref.watch(firmStatusSummaryProvider(firm.id)).value;
@@ -51,8 +59,13 @@ class TeamPage extends ConsumerWidget {
       floatingActionButton: canManage
           ? FloatingActionButton.extended(
               key: const Key('team.invite'),
-              onPressed: () => _openSheet(context, ref, firm.id, InviteMemberSheet(firmId: firm.id),
-                  doneMessage: l10n.inviteSent),
+              onPressed: () => _openSheet(
+                context,
+                ref,
+                firm.id,
+                InviteMemberSheet(firmId: firm.id, canGrantAdmin: isAdmin),
+                doneMessage: l10n.inviteSent,
+              ),
               icon: const Icon(Icons.person_add_alt_1),
               label: Text(l10n.actionInvite),
             )
@@ -65,7 +78,7 @@ class TeamPage extends ConsumerWidget {
             Row(
               children: [
                 Expanded(child: Text(l10n.navTeam, style: Theme.of(context).textTheme.headlineSmall)),
-                if (canManage)
+                if (isAdmin)
                   TextButton.icon(
                     key: const Key('team.permissions'),
                     onPressed: () => context.go('/team/permissions'),
@@ -87,24 +100,21 @@ class TeamPage extends ConsumerWidget {
             if (members.hasError)
               Text(appErrorMessage(l10n, appErrorFrom(members.error!)))
             else if (!members.hasValue)
-              const Padding(padding: EdgeInsets.all(24), child: Center(child: CircularProgressIndicator()))
+              const Padding(
+                padding: EdgeInsets.all(24),
+                child: Center(child: CircularProgressIndicator()),
+              )
             else ...[
               _SectionTitle(l10n.membersSection),
               for (final m in members.value!)
-                Card(
-                  child: ListTile(
-                    leading: CircleAvatar(
-                      child: m.fullName == null || m.fullName!.trim().isEmpty
-                          ? const Icon(Icons.person_outline)
-                          : Text(m.fullName!.trim().characters.first.toUpperCase()),
-                    ),
-                    title: Text(m.displayName),
-                    subtitle: Text([rolesLabel(l10n, m.roles), m.email ?? m.phone].whereType<String>().join(' · ')),
-                    trailing: canManage ? const Icon(Icons.edit_outlined) : null,
-                    onTap: canManage
-                        ? () => _openSheet(context, ref, firm.id, EditRolesSheet(firmId: firm.id, member: m))
-                        : null,
-                  ),
+                _memberCard(
+                  context,
+                  ref,
+                  firm.id,
+                  m,
+                  canEdit: canManage && (isAdmin || !m.roles.contains(AppRole.admin)),
+                  isAdmin: isAdmin,
+                  l10n: l10n,
                 ),
             ],
             if (invites.isNotEmpty) ...[
@@ -124,8 +134,8 @@ class TeamPage extends ConsumerWidget {
                           _refresh(ref, firm.id);
                         } catch (e) {
                           if (context.mounted) {
-                            ScaffoldMessenger.of(context).showSnackBar(
-                                SnackBar(content: Text(appErrorMessage(l10n, appErrorFrom(e)))));
+                            ScaffoldMessenger.of(context)
+                                .showSnackBar(SnackBar(content: Text(appErrorMessage(l10n, appErrorFrom(e)))));
                           }
                         }
                       },
@@ -138,6 +148,32 @@ class TeamPage extends ConsumerWidget {
       ),
     );
   }
+
+  Widget _memberCard(
+    BuildContext context,
+    WidgetRef ref,
+    String firmId,
+    Member m, {
+    required bool canEdit,
+    required bool isAdmin,
+    required AppLocalizations l10n,
+  }) {
+    return Card(
+      child: ListTile(
+        leading: CircleAvatar(
+          child: m.fullName == null || m.fullName!.trim().isEmpty
+              ? const Icon(Icons.person_outline)
+              : Text(m.fullName!.trim().characters.first.toUpperCase()),
+        ),
+        title: Text(m.displayName),
+        subtitle: Text([rolesLabel(l10n, m.roles), m.email ?? m.phone].whereType<String>().join(' · ')),
+        trailing: canEdit ? const Icon(Icons.edit_outlined) : null,
+        onTap: canEdit
+            ? () => _openSheet(context, ref, firmId, EditRolesSheet(firmId: firmId, member: m, canGrantAdmin: isAdmin))
+            : null,
+      ),
+    );
+  }
 }
 
 class _SectionTitle extends StatelessWidget {
@@ -147,7 +183,7 @@ class _SectionTitle extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Padding(
-        padding: const EdgeInsets.only(top: 16, bottom: 8),
-        child: Text(text, style: Theme.of(context).textTheme.titleMedium),
-      );
+    padding: const EdgeInsets.only(top: 16, bottom: 8),
+    child: Text(text, style: Theme.of(context).textTheme.titleMedium),
+  );
 }

@@ -120,6 +120,7 @@ Run this once before the studio relies on production, then again every 6 months:
    - Providers:
      - Email: confirmations on.
      - Phone: the SMS provider (O8). Until DLT is approved, use test numbers.
+     - **Phone confirmations must be ON.** If they are off, anyone can sign up with a phone number and a password, and the number counts as confirmed without an OTP. They would then join any firm that invited that number.
      - Google: the client ID and secret (O3).
 5. Sign up in the app with the owner's email.
 6. Run `scripts/bootstrap_owner.sql` in the SQL editor, with the owner's email and studio name filled in. This makes the owner a platform admin and the studio free-forever.

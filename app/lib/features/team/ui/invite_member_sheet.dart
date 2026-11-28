@@ -11,9 +11,12 @@ import 'role_chips.dart';
 
 /// Invite by email, mobile, or both. Pops `true` when the invitation was saved.
 class InviteMemberSheet extends ConsumerStatefulWidget {
-  const InviteMemberSheet({super.key, required this.firmId});
+  const InviteMemberSheet({super.key, required this.firmId, this.canGrantAdmin = true});
 
   final String firmId;
+
+  /// False for non-admins who were given "manage members": they cannot invite admins.
+  final bool canGrantAdmin;
 
   @override
   ConsumerState<InviteMemberSheet> createState() => _InviteMemberSheetState();
@@ -96,7 +99,12 @@ class _InviteMemberSheetState extends ConsumerState<InviteMemberSheet> {
               errorText: _phoneOk ? null : l10n.errorInvalidPhone,
             ),
           ),
-          RoleChips(keyPrefix: 'invite', selected: _roles, onChanged: (r) => setState(() => _roles = r)),
+          RoleChips(
+            keyPrefix: 'invite',
+            selected: _roles,
+            canGrantAdmin: widget.canGrantAdmin,
+            onChanged: (r) => setState(() => _roles = r),
+          ),
           if (_roles.any((r) => r.isCore))
             Padding(
               padding: const EdgeInsets.only(top: 8),

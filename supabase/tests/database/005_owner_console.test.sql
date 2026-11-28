@@ -65,6 +65,7 @@ select ok((select count(*) from public.audit_log
 
 -- Plan change with extras.
 select lives_ok(format($$ select public.admin_set_plan(%L, 'growth', 2, 1) $$, current_setting('t.fa')), 'set growth + 2 seats');
+select tests.clear_authentication(); -- core_user_limit is internal (not callable by clients)
 select is(public.core_user_limit(current_setting('t.fa')::uuid), 8, 'growth 6 + 2 extra = 8');
 
 select * from finish();

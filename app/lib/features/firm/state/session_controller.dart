@@ -44,8 +44,9 @@ class SessionController extends Notifier<SessionSnapshot> {
     final repo = ref.read(firmRepositoryProvider);
     final store = ref.read(activeFirmStoreProvider);
     try {
-      await repo.acceptPendingInvitations();
+      // Create the sign-up firm first, so an owner who was also invited elsewhere still gets their own.
       await repo.bootstrapFromSignup();
+      await repo.acceptPendingInvitations();
       final firms = await repo.myFirms();
       final isAdmin = await repo.isPlatformAdmin();
 

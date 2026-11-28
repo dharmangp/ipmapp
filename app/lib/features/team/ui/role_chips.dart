@@ -6,9 +6,18 @@ import '../../firm/ui/role_labels.dart';
 
 /// Role picker grouped into paid seats and free roles. Chip keys: `<keyPrefix>.role.<db value>`.
 class RoleChips extends StatelessWidget {
-  const RoleChips({super.key, required this.keyPrefix, required this.selected, required this.onChanged});
+  const RoleChips({
+    super.key,
+    required this.keyPrefix,
+    required this.selected,
+    required this.onChanged,
+    this.canGrantAdmin = true,
+  });
 
   final String keyPrefix;
+
+  /// Only admins may give or take the Admin role; others don't see the chip.
+  final bool canGrantAdmin;
   final Set<AppRole> selected;
   final ValueChanged<Set<AppRole>> onChanged;
 
@@ -41,7 +50,7 @@ class RoleChips extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        group(l10n.rolesPaidSeats, AppRole.values.where((r) => r.isCore)),
+        group(l10n.rolesPaidSeats, AppRole.values.where((r) => r.isCore && (canGrantAdmin || r != AppRole.admin))),
         group(l10n.rolesFree, AppRole.values.where((r) => !r.isCore)),
       ],
     );

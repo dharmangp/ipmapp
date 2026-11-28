@@ -40,9 +40,9 @@ void main() {
     expect(snap(c).loading, isFalse);
   });
 
-  test('accepts invitations and bootstraps before listing firms', () async {
+  test('bootstraps the sign-up firm, then accepts invitations, before listing firms', () async {
     final (_, repo, _) = await start(signedIn: true, firms: [firm('a')]);
-    expect(repo.log.take(3), ['accept', 'bootstrap', 'myFirms']);
+    expect(repo.log.take(3), ['bootstrap', 'accept', 'myFirms']);
   });
 
   test('a single firm is selected and remembered', () async {

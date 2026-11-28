@@ -29,9 +29,12 @@ select tests.authenticate_as(tests.get_user_id('s1@x.in'));
 select throws_ok(format($$ select public.cancel_invitation(%L) $$, current_setting('t.inv')),
   'P0001', 'not_authorized', 'non-admin cannot cancel');
 
-select tests.authenticate_as(tests.get_user_id('adm@x.in'));
+-- core_seats_in_use is internal (not callable by clients), so read it as the database owner.
+select tests.clear_authentication();
 select is(public.core_seats_in_use(current_setting('t.f')::uuid), 3, 'pending invite holds a seat');
+select tests.authenticate_as(tests.get_user_id('adm@x.in'));
 select lives_ok(format($$ select public.cancel_invitation(%L) $$, current_setting('t.inv')), 'admin cancels pending invite');
+select tests.clear_authentication();
 select is(public.core_seats_in_use(current_setting('t.f')::uuid), 2, 'seat freed');
 
 select * from finish();

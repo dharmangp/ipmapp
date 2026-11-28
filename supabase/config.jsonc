@@ -305,7 +305,9 @@
       // To block new signups only, set enable_signup = false under [auth] instead.
       "enabled": true,
       // If enabled, users need to confirm their phone number before signing in.
-      "enable_confirmations": false,
+      // MUST stay true everywhere: otherwise a phone+password sign-up is auto-confirmed without an OTP,
+      // and anyone could claim an invited number and join that firm.
+      "enable_confirmations": true,
       // Template for sending OTP to users
       "template": "Your IPMAPP code is {{ .Code }}",
       // Controls the minimum amount of time that must pass before sending another sms otp.

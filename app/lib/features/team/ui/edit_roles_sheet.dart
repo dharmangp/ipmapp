@@ -9,10 +9,13 @@ import 'role_chips.dart';
 
 /// Change a member's roles or remove them. Pops `true` after a change was saved.
 class EditRolesSheet extends ConsumerStatefulWidget {
-  const EditRolesSheet({super.key, required this.firmId, required this.member});
+  const EditRolesSheet({super.key, required this.firmId, required this.member, this.canGrantAdmin = true});
 
   final String firmId;
   final Member member;
+
+  /// False for non-admin managers: the Admin role is hidden (the server refuses it too).
+  final bool canGrantAdmin;
 
   @override
   ConsumerState<EditRolesSheet> createState() => _EditRolesSheetState();
@@ -67,7 +70,12 @@ class _EditRolesSheetState extends ConsumerState<EditRolesSheet> {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Text(widget.member.displayName, style: Theme.of(context).textTheme.titleLarge),
-          RoleChips(keyPrefix: 'editRoles', selected: _roles, onChanged: (r) => setState(() => _roles = r)),
+          RoleChips(
+            keyPrefix: 'editRoles',
+            selected: _roles,
+            canGrantAdmin: widget.canGrantAdmin,
+            onChanged: (r) => setState(() => _roles = r),
+          ),
           if (_error != null)
             Padding(
               padding: const EdgeInsets.only(top: 12),
