@@ -1,0 +1,62 @@
+import 'package:supabase_flutter/supabase_flutter.dart';
+
+import '../../l10n/app_localizations.dart';
+
+/// Errors the app knows how to explain. Server RPCs raise the snake_case codes.
+enum AppErrorCode {
+  notAuthorized('not_authorized'),
+  firmReadOnly('firm_read_only'),
+  coreSeatLimitReached('core_seat_limit_reached'),
+  lastAdmin('last_admin'),
+  invalidGstin('invalid_gstin'),
+  invalidPhone('invalid_phone'),
+  invalidInput('invalid_input'),
+  network(null),
+  unknown(null);
+
+  const AppErrorCode(this.serverCode);
+
+  /// The code the database raises, or null for client-side categories.
+  final String? serverCode;
+}
+
+/// Thrown by repositories so the UI can show a specific message.
+class AppException implements Exception {
+  const AppException(this.code, [this.cause]);
+
+  final AppErrorCode code;
+  final Object? cause;
+
+  @override
+  String toString() => 'AppException(${code.name})';
+}
+
+AppErrorCode appErrorFrom(Object error) {
+  if (error is AppException) return error.code;
+  if (error is PostgrestException) {
+    for (final code in AppErrorCode.values) {
+      if (code.serverCode != null && code.serverCode == error.message) return code;
+    }
+    return AppErrorCode.unknown;
+  }
+  if (error is AuthRetryableFetchException) return AppErrorCode.network;
+  // dart:io's SocketException and package:http's ClientException, matched by name
+  // so this file also compiles for the web.
+  final type = error.runtimeType.toString();
+  if (type.contains('SocketException') || type.contains('ClientException')) {
+    return AppErrorCode.network;
+  }
+  return AppErrorCode.unknown;
+}
+
+String appErrorMessage(AppLocalizations l10n, AppErrorCode code) => switch (code) {
+      AppErrorCode.notAuthorized => l10n.errorNotAuthorized,
+      AppErrorCode.firmReadOnly => l10n.errorFirmReadOnly,
+      AppErrorCode.coreSeatLimitReached => l10n.errorCoreSeatLimitReached,
+      AppErrorCode.lastAdmin => l10n.errorLastAdmin,
+      AppErrorCode.invalidGstin => l10n.errorInvalidGstin,
+      AppErrorCode.invalidPhone => l10n.errorInvalidPhone,
+      AppErrorCode.invalidInput => l10n.errorInvalidInput,
+      AppErrorCode.network => l10n.errorNetwork,
+      AppErrorCode.unknown => l10n.errorUnknown,
+    };
