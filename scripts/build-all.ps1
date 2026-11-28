@@ -47,7 +47,18 @@ try {
     }
     if ('windows' -notin $Skip) {
         Invoke-Step 'windows' { flutter build windows --release @defines }
-        Invoke-Step 'msix' { dart run msix:create }
+        # Sign with our own certificate when one is configured; never ship msix's public test certificate.
+        $msixArgs = @()
+        if ($cfg['MSIX_CERT_PATH']) {
+            $msixArgs = @(
+                '--certificate-path', $cfg['MSIX_CERT_PATH'],
+                '--certificate-password', (Get-Required $cfg 'MSIX_CERT_PASSWORD' ".env.$Env"),
+                '--publisher', (Get-Required $cfg 'MSIX_PUBLISHER' ".env.$Env")
+            )
+        } else {
+            Write-Warning "No MSIX_CERT_PATH in .env.$Env: the installer is signed with msix's public test certificate. Do not install or distribute it."
+        }
+        Invoke-Step 'msix' { dart run msix:create @msixArgs }
     }
     Write-Host 'Outputs:' -ForegroundColor Green
     if ('web' -notin $Skip) { Write-Host '  app/build/web/' }

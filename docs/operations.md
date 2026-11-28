@@ -84,6 +84,9 @@ Two things to know about the Windows installer:
 - **`PUB_CACHE` must point to a folder with no spaces in its path.** This machine uses `C:\dev\pub-cache`, set as a user environment variable. When the package cache sat under `C:\Users\O 21 Design Studio\...`, the bundled `makeappx.exe` failed with "side-by-side configuration is incorrect", because Windows couldn't load the tool's own `AppxPackaging.dll` from a path with spaces.
 - **Signing.** Without a certificate, `msix` signs the package with its public "Msix Testing" certificate. Never trust that certificate on any PC, because its private key is public. Install the package only after signing it with one of these:
   - **Local testing:** a self-signed certificate created on this PC, whose private key never leaves it. Trust it in `LocalMachine\TrustedPeople` (needs admin).
+    - On this PC the certificate is `CN=IPMAPP Local Dev` (thumbprint `BBBC634A…ADF34`, expires 29 Nov 2029). It is stored as `C:\dev\certs\ipmapp-local.pfx` and `.cer`, and its password is in `.env.local`.
+    - It is already trusted. `scripts/build-all.ps1` signs with it whenever `MSIX_CERT_PATH` is set.
+    - Install the package with `Add-AppxPackage app\build\windows\x64\runner\Release\ipmapp.msix`.
   - **Distribution:** the Microsoft Store, which signs packages for free, or a purchased code-signing certificate. Set `certificate_path`, `certificate_password` and a `publisher` that matches the certificate subject in `msix_config`, and keep the `.pfx` file out of git.
 
 ### Windows sign-in links
