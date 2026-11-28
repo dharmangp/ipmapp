@@ -12,13 +12,28 @@ import '../../features/firm/ui/create_firm_page.dart';
 import '../../features/firm/ui/select_firm_page.dart';
 import '../../features/firm/ui/splash_page.dart';
 import '../../features/home/ui/home_page.dart';
+import '../../features/team/ui/role_permissions_page.dart';
+import '../../features/team/ui/team_page.dart';
 import '../layout/app_shell.dart';
 import 'redirect.dart';
 
 /// Signed-in pages that live inside the navigation shell. Later tasks add to this list.
 List<RouteBase> shellRoutes() => [
       GoRoute(path: '/', builder: (_, _) => const HomePage()),
+      GoRoute(path: '/team', builder: (_, _) => const TeamPage()),
+      GoRoute(path: '/team/permissions', builder: (_, _) => const _ActiveFirmPermissions()),
     ];
+
+/// Role permissions for the active firm.
+class _ActiveFirmPermissions extends ConsumerWidget {
+  const _ActiveFirmPermissions();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final firm = ref.watch(sessionControllerProvider).activeFirm;
+    return firm == null ? const SizedBox.shrink() : RolePermissionsPage(firmId: firm.id);
+  }
+}
 
 final appRouterProvider = Provider<GoRouter>((ref) {
   final refresh = ValueNotifier<int>(0);

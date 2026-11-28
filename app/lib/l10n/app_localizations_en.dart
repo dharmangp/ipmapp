@@ -262,4 +262,70 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get roleClient => 'Client';
+
+  @override
+  String teamCoreSeats(int used, int limit) {
+    return 'Core users $used / $limit';
+  }
+
+  @override
+  String teamCoreSeatsUnlimited(int used) {
+    return 'Core users $used / unlimited';
+  }
+
+  @override
+  String get membersSection => 'Members';
+
+  @override
+  String get invitePendingSection => 'Waiting to join';
+
+  @override
+  String get actionInvite => 'Invite';
+
+  @override
+  String get inviteTitle => 'Invite someone';
+
+  @override
+  String get inviteContactHint =>
+      'Add an email, a mobile number, or both. They join when they sign in with it.';
+
+  @override
+  String get inviteSeatHint => 'Uses one paid seat.';
+
+  @override
+  String get inviteSent =>
+      'Invitation saved. They join when they sign in with that email or number.';
+
+  @override
+  String get rolesPaidSeats => 'Paid seats';
+
+  @override
+  String get rolesFree => 'Free';
+
+  @override
+  String get actionSave => 'Save';
+
+  @override
+  String get actionCancel => 'Cancel';
+
+  @override
+  String get actionRemove => 'Remove from firm';
+
+  @override
+  String get actionCancelInvite => 'Cancel invite';
+
+  @override
+  String confirmRemoveTitle(String name) {
+    return 'Remove $name?';
+  }
+
+  @override
+  String get confirmRemoveBody =>
+      'They lose access to this firm straight away.';
+
+  @override
+  String get rolePermissionsTitle => 'Role permissions';
+
+  @override
+  String get rolePermissionsBody => 'Admins always have every permission.';
 }

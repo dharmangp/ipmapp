@@ -549,6 +549,120 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Client'**
   String get roleClient;
+
+  /// No description provided for @teamCoreSeats.
+  ///
+  /// In en, this message translates to:
+  /// **'Core users {used} / {limit}'**
+  String teamCoreSeats(int used, int limit);
+
+  /// No description provided for @teamCoreSeatsUnlimited.
+  ///
+  /// In en, this message translates to:
+  /// **'Core users {used} / unlimited'**
+  String teamCoreSeatsUnlimited(int used);
+
+  /// No description provided for @membersSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Members'**
+  String get membersSection;
+
+  /// No description provided for @invitePendingSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting to join'**
+  String get invitePendingSection;
+
+  /// No description provided for @actionInvite.
+  ///
+  /// In en, this message translates to:
+  /// **'Invite'**
+  String get actionInvite;
+
+  /// No description provided for @inviteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Invite someone'**
+  String get inviteTitle;
+
+  /// No description provided for @inviteContactHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Add an email, a mobile number, or both. They join when they sign in with it.'**
+  String get inviteContactHint;
+
+  /// No description provided for @inviteSeatHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Uses one paid seat.'**
+  String get inviteSeatHint;
+
+  /// No description provided for @inviteSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Invitation saved. They join when they sign in with that email or number.'**
+  String get inviteSent;
+
+  /// No description provided for @rolesPaidSeats.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid seats'**
+  String get rolesPaidSeats;
+
+  /// No description provided for @rolesFree.
+  ///
+  /// In en, this message translates to:
+  /// **'Free'**
+  String get rolesFree;
+
+  /// No description provided for @actionSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get actionSave;
+
+  /// No description provided for @actionCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get actionCancel;
+
+  /// No description provided for @actionRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove from firm'**
+  String get actionRemove;
+
+  /// No description provided for @actionCancelInvite.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel invite'**
+  String get actionCancelInvite;
+
+  /// No description provided for @confirmRemoveTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove {name}?'**
+  String confirmRemoveTitle(String name);
+
+  /// No description provided for @confirmRemoveBody.
+  ///
+  /// In en, this message translates to:
+  /// **'They lose access to this firm straight away.'**
+  String get confirmRemoveBody;
+
+  /// No description provided for @rolePermissionsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Role permissions'**
+  String get rolePermissionsTitle;
+
+  /// No description provided for @rolePermissionsBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Admins always have every permission.'**
+  String get rolePermissionsBody;
 }
 
 class _AppLocalizationsDelegate

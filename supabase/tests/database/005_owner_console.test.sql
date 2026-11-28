@@ -1,6 +1,6 @@
 -- Owner console RPCs: platform-admin only, firm listing, trial/status/plan changes, export, settings, audit.
 begin;
-select plan(23);
+select plan(24);
 
 -- Setup: platform owner + two firms.
 select tests.create_user('owner@x.in');
@@ -24,7 +24,10 @@ select throws_ok($$ select public.admin_set_platform_setting('seller_gstin', '"x
 
 -- As the platform owner.
 select tests.authenticate_as(tests.get_user_id('owner@x.in'));
-select is((select count(*)::int from public.admin_list_firms()), 2, 'owner sees both firms');
+select is((select count(*)::int from public.admin_list_firms()
+           where id in (current_setting('t.fa')::uuid, current_setting('t.fb')::uuid)), 2, 'owner sees both firms');
+select is((select count(*)::int from public.admin_list_firms()), (select count(*)::int from public.firms),
+  'owner sees every firm');
 select is((select core_users from public.admin_list_firms() where id = current_setting('t.fa')::uuid), 1, 'core user count');
 
 -- Extend an expired trial.
