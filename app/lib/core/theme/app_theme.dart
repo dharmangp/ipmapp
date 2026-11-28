@@ -15,6 +15,8 @@ ThemeData _build(Brightness brightness) {
     onTertiary: Colors.white,
   );
   final isLight = brightness == Brightness.light;
+  // Brand blue is too dark to read on navy, so links and tabs use cyan in dark mode.
+  final accent = isLight ? BrandColors.blue : BrandColors.cyan;
 
   return ThemeData(
     useMaterial3: true,
@@ -33,6 +35,15 @@ ThemeData _build(Brightness brightness) {
       filled: true,
       border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
     ),
+    textButtonTheme: TextButtonThemeData(style: TextButton.styleFrom(foregroundColor: accent)),
+    outlinedButtonTheme: OutlinedButtonThemeData(
+      style: OutlinedButton.styleFrom(
+        foregroundColor: accent,
+        minimumSize: const Size(64, 48),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+      ),
+    ),
+    tabBarTheme: TabBarThemeData(labelColor: accent, indicatorColor: accent),
     filledButtonTheme: FilledButtonThemeData(
       style: FilledButton.styleFrom(
         minimumSize: const Size(64, 48),

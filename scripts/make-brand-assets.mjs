@@ -3,6 +3,7 @@
 // - brand/ipmapp-icon-1024.png     "P" mark only, centred on white, ~80% height
 //   (source has a transparent background; the full logo PNG keeps that transparency)
 // - brand/ipmapp-icon-fg-1024.png  "P" mark on transparent, ~66% scale (Android adaptive foreground)
+// - brand/ipmapp-mark-512.png      "P" mark, tight crop, transparent (in-app headers)
 // The mark is located automatically: the largest run of non-white rows above the wordmark.
 import sharp from 'sharp';
 import path from 'node:path';
@@ -69,7 +70,11 @@ async function main() {
     .png()
     .toFile(out('ipmapp-icon-fg-1024.png'));
 
-  console.log('wrote ipmapp-logo.png, ipmapp-icon-1024.png, ipmapp-icon-fg-1024.png');
+  // Tight-cropped mark on transparent, for in-app headers (the wordmark is set as text so it
+  // follows light/dark theme colours).
+  await sharp(mark).resize({ height: 512, fit: 'inside' }).png().toFile(out('ipmapp-mark-512.png'));
+
+  console.log('wrote ipmapp-logo.png, ipmapp-icon-1024.png, ipmapp-icon-fg-1024.png, ipmapp-mark-512.png');
 }
 
 main().catch((e) => { console.error(e); process.exit(1); });

@@ -160,4 +160,106 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get resetLinkSent =>
       'If an account exists for that email, a reset link is on its way.';
+
+  @override
+  String bannerTrialDaysLeft(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'Trial: $days days left',
+      one: 'Trial: 1 day left',
+      zero: 'Trial: ends today',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String bannerFreeRolesOnly(String date) {
+    return 'Read-only: renew your plan. Site staff can keep working until $date.';
+  }
+
+  @override
+  String get bannerReadOnly => 'Read-only: renew your plan to continue.';
+
+  @override
+  String get bannerSuspended => 'Account suspended: contact support.';
+
+  @override
+  String get navHome => 'Home';
+
+  @override
+  String get navTeam => 'Team';
+
+  @override
+  String get navOwnerConsole => 'Owner console';
+
+  @override
+  String get actionSignOut => 'Sign out';
+
+  @override
+  String get actionRetry => 'Retry';
+
+  @override
+  String get splashLoadError =>
+      'Couldn\'t load your workspace. Check your connection.';
+
+  @override
+  String get createFirmTitle => 'Set up your firm';
+
+  @override
+  String get createFirmBody => 'Create your firm to start a 14-day free trial.';
+
+  @override
+  String get actionCreateFirm => 'Create firm';
+
+  @override
+  String get selectFirmTitle => 'Choose a firm';
+
+  @override
+  String get selectFirmBody =>
+      'You belong to more than one firm. Pick one to work in.';
+
+  @override
+  String get switchFirm => 'Switch firm';
+
+  @override
+  String homeWelcome(String firm) {
+    return 'Welcome to $firm';
+  }
+
+  @override
+  String get homeTeamTileBody => 'Invite people and set their roles.';
+
+  @override
+  String get homeOwnerTileBody => 'All firms, plans and trials.';
+
+  @override
+  String get roleAdmin => 'Admin';
+
+  @override
+  String get roleProjectManager => 'Project manager';
+
+  @override
+  String get roleDesigner => 'Designer';
+
+  @override
+  String get rolePurchaseManager => 'Purchase manager';
+
+  @override
+  String get roleSiteEngineer => 'Site engineer';
+
+  @override
+  String get roleAccountant => 'Accountant';
+
+  @override
+  String get roleRider => 'Rider';
+
+  @override
+  String get roleLabour => 'Labour';
+
+  @override
+  String get roleContractor => 'Contractor';
+
+  @override
+  String get roleClient => 'Client';
 }

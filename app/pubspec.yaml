@@ -75,6 +75,7 @@ flutter:
 
   assets:
     - assets/brand/logo.png
+    - assets/brand/mark.png
 
   fonts:
     - family: Inter

@@ -1,0 +1,54 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
+
+import '../../features/firm/state/session_controller.dart';
+import '../../features/firm/ui/firm_switcher.dart';
+import '../../l10n/app_localizations.dart';
+import 'adaptive_scaffold.dart';
+
+/// The signed-in frame: navigation, firm name, firm switcher and sign-out.
+class AppShell extends ConsumerWidget {
+  const AppShell({super.key, required this.location, required this.child});
+
+  final String location;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context);
+    final session = ref.watch(sessionControllerProvider);
+
+    final items = <(String path, NavDestination dest)>[
+      ('/', NavDestination(icon: Icons.home_outlined, selectedIcon: Icons.home, label: l10n.navHome)),
+      ('/team', NavDestination(icon: Icons.group_outlined, selectedIcon: Icons.group, label: l10n.navTeam)),
+      if (session.isPlatformAdmin)
+        ('/owner',
+            NavDestination(icon: Icons.admin_panel_settings_outlined, selectedIcon: Icons.admin_panel_settings,
+                label: l10n.navOwnerConsole)),
+    ];
+    var selected = 0;
+    for (var i = 1; i < items.length; i++) {
+      if (location == items[i].$1 || location.startsWith('${items[i].$1}/')) selected = i;
+    }
+
+    return AdaptiveScaffold(
+      title: Text(session.activeFirm?.name ?? l10n.appTitle),
+      destinations: [for (final i in items) i.$2],
+      selectedIndex: selected,
+      onSelect: (i) => context.go(items[i].$1),
+      actions: [
+        const FirmSwitcher(),
+        PopupMenuButton<String>(
+          key: const Key('accountMenu'),
+          icon: const Icon(Icons.account_circle_outlined),
+          onSelected: (v) {
+            if (v == 'signOut') ref.read(sessionControllerProvider.notifier).signOut();
+          },
+          itemBuilder: (_) => [PopupMenuItem(value: 'signOut', child: Text(l10n.actionSignOut))],
+        ),
+      ],
+      body: child,
+    );
+  }
+}

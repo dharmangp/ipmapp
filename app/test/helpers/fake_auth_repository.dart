@@ -1,9 +1,21 @@
+import 'dart:async';
+
 import 'package:ipmapp/features/auth/data/auth_repository.dart';
 
 /// Records calls instead of talking to Supabase.
 class FakeAuthRepository implements AuthRepository {
+  FakeAuthRepository({this.signedIn = false});
+
   final calls = <String, List<Object?>>{};
   Object? throwOnNext;
+  bool signedIn;
+  final _changes = StreamController<bool>.broadcast();
+
+  /// Simulates a session starting or ending.
+  void emitSignedIn(bool value) {
+    signedIn = value;
+    _changes.add(value);
+  }
 
   Future<void> _record(String name, List<Object?> args) async {
     calls.putIfAbsent(name, () => []).add(args);
@@ -17,10 +29,10 @@ class FakeAuthRepository implements AuthRepository {
   int count(String name) => calls[name]?.length ?? 0;
 
   @override
-  Stream<bool> signedInChanges() => const Stream.empty();
+  Stream<bool> signedInChanges() => _changes.stream;
 
   @override
-  bool get isSignedIn => false;
+  bool get isSignedIn => signedIn;
 
   @override
   Future<void> signUpWithEmail({

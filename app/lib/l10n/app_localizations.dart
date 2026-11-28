@@ -375,6 +375,180 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'If an account exists for that email, a reset link is on its way.'**
   String get resetLinkSent;
+
+  /// No description provided for @bannerTrialDaysLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'{days, plural, =0{Trial: ends today} =1{Trial: 1 day left} other{Trial: {days} days left}}'**
+  String bannerTrialDaysLeft(int days);
+
+  /// No description provided for @bannerFreeRolesOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Read-only: renew your plan. Site staff can keep working until {date}.'**
+  String bannerFreeRolesOnly(String date);
+
+  /// No description provided for @bannerReadOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Read-only: renew your plan to continue.'**
+  String get bannerReadOnly;
+
+  /// No description provided for @bannerSuspended.
+  ///
+  /// In en, this message translates to:
+  /// **'Account suspended: contact support.'**
+  String get bannerSuspended;
+
+  /// No description provided for @navHome.
+  ///
+  /// In en, this message translates to:
+  /// **'Home'**
+  String get navHome;
+
+  /// No description provided for @navTeam.
+  ///
+  /// In en, this message translates to:
+  /// **'Team'**
+  String get navTeam;
+
+  /// No description provided for @navOwnerConsole.
+  ///
+  /// In en, this message translates to:
+  /// **'Owner console'**
+  String get navOwnerConsole;
+
+  /// No description provided for @actionSignOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign out'**
+  String get actionSignOut;
+
+  /// No description provided for @actionRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry'**
+  String get actionRetry;
+
+  /// No description provided for @splashLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load your workspace. Check your connection.'**
+  String get splashLoadError;
+
+  /// No description provided for @createFirmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Set up your firm'**
+  String get createFirmTitle;
+
+  /// No description provided for @createFirmBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Create your firm to start a 14-day free trial.'**
+  String get createFirmBody;
+
+  /// No description provided for @actionCreateFirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Create firm'**
+  String get actionCreateFirm;
+
+  /// No description provided for @selectFirmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a firm'**
+  String get selectFirmTitle;
+
+  /// No description provided for @selectFirmBody.
+  ///
+  /// In en, this message translates to:
+  /// **'You belong to more than one firm. Pick one to work in.'**
+  String get selectFirmBody;
+
+  /// No description provided for @switchFirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Switch firm'**
+  String get switchFirm;
+
+  /// No description provided for @homeWelcome.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome to {firm}'**
+  String homeWelcome(String firm);
+
+  /// No description provided for @homeTeamTileBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Invite people and set their roles.'**
+  String get homeTeamTileBody;
+
+  /// No description provided for @homeOwnerTileBody.
+  ///
+  /// In en, this message translates to:
+  /// **'All firms, plans and trials.'**
+  String get homeOwnerTileBody;
+
+  /// No description provided for @roleAdmin.
+  ///
+  /// In en, this message translates to:
+  /// **'Admin'**
+  String get roleAdmin;
+
+  /// No description provided for @roleProjectManager.
+  ///
+  /// In en, this message translates to:
+  /// **'Project manager'**
+  String get roleProjectManager;
+
+  /// No description provided for @roleDesigner.
+  ///
+  /// In en, this message translates to:
+  /// **'Designer'**
+  String get roleDesigner;
+
+  /// No description provided for @rolePurchaseManager.
+  ///
+  /// In en, this message translates to:
+  /// **'Purchase manager'**
+  String get rolePurchaseManager;
+
+  /// No description provided for @roleSiteEngineer.
+  ///
+  /// In en, this message translates to:
+  /// **'Site engineer'**
+  String get roleSiteEngineer;
+
+  /// No description provided for @roleAccountant.
+  ///
+  /// In en, this message translates to:
+  /// **'Accountant'**
+  String get roleAccountant;
+
+  /// No description provided for @roleRider.
+  ///
+  /// In en, this message translates to:
+  /// **'Rider'**
+  String get roleRider;
+
+  /// No description provided for @roleLabour.
+  ///
+  /// In en, this message translates to:
+  /// **'Labour'**
+  String get roleLabour;
+
+  /// No description provided for @roleContractor.
+  ///
+  /// In en, this message translates to:
+  /// **'Contractor'**
+  String get roleContractor;
+
+  /// No description provided for @roleClient.
+  ///
+  /// In en, this message translates to:
+  /// **'Client'**
+  String get roleClient;
 }
 
 class _AppLocalizationsDelegate

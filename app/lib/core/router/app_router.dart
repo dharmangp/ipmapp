@@ -2,16 +2,46 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../../l10n/app_localizations.dart';
+import '../../features/auth/ui/check_email_page.dart';
+import '../../features/auth/ui/forgot_password_page.dart';
+import '../../features/auth/ui/otp_page.dart';
+import '../../features/auth/ui/sign_in_page.dart';
+import '../../features/auth/ui/sign_up_page.dart';
+import '../../features/firm/state/session_controller.dart';
+import '../../features/firm/ui/create_firm_page.dart';
+import '../../features/firm/ui/select_firm_page.dart';
+import '../../features/firm/ui/splash_page.dart';
+import '../../features/home/ui/home_page.dart';
+import '../layout/app_shell.dart';
+import 'redirect.dart';
 
-/// The app's router. Replaced by the full route table in the firm-session task.
+/// Signed-in pages that live inside the navigation shell. Later tasks add to this list.
+List<RouteBase> shellRoutes() => [
+      GoRoute(path: '/', builder: (_, _) => const HomePage()),
+    ];
+
 final appRouterProvider = Provider<GoRouter>((ref) {
-  return GoRouter(routes: [
-    GoRoute(
-      path: '/',
-      builder: (context, _) => Scaffold(
-        body: Center(child: Text(AppLocalizations.of(context).appTitle)),
+  final refresh = ValueNotifier<int>(0);
+  ref.listen(sessionControllerProvider, (_, _) => refresh.value++);
+  ref.onDispose(refresh.dispose);
+
+  return GoRouter(
+    initialLocation: '/splash',
+    refreshListenable: refresh,
+    redirect: (_, state) => resolveRedirect(ref.read(sessionControllerProvider), state.uri.path),
+    routes: [
+      GoRoute(path: '/splash', builder: (_, _) => const SplashPage()),
+      GoRoute(path: '/sign-in', builder: (_, _) => const SignInPage()),
+      GoRoute(path: '/sign-up', builder: (_, _) => const SignUpPage()),
+      GoRoute(path: '/otp', builder: (_, s) => OtpPage(phone: s.uri.queryParameters['phone'] ?? '')),
+      GoRoute(path: '/check-email', builder: (_, _) => const CheckEmailPage()),
+      GoRoute(path: '/forgot-password', builder: (_, _) => const ForgotPasswordPage()),
+      GoRoute(path: '/onboarding/create-firm', builder: (_, _) => const CreateFirmPage()),
+      GoRoute(path: '/select-firm', builder: (_, _) => const SelectFirmPage()),
+      ShellRoute(
+        builder: (_, state, child) => AppShell(location: state.uri.path, child: child),
+        routes: shellRoutes(),
       ),
-    ),
-  ]);
+    ],
+  );
 });

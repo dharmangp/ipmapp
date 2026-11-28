@@ -1,5 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../../../core/theme/brand_lockup.dart';
+
 /// Centered card with the logo, used by every signed-out screen.
 class AuthShell extends StatelessWidget {
   const AuthShell({super.key, required this.title, this.subtitle, required this.child});
@@ -21,7 +23,7 @@ class AuthShell extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  Image.asset('assets/brand/logo.png', height: 96, semanticLabel: 'IPMAPP'),
+                  const BrandLockup(),
                   const SizedBox(height: 24),
                   Text(title, style: theme.textTheme.headlineSmall, textAlign: TextAlign.center),
                   if (subtitle != null) ...[

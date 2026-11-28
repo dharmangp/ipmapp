@@ -30,4 +30,12 @@ void main() {
     expect(buildLightTheme().brightness, Brightness.light);
     expect(buildDarkTheme().brightness, Brightness.dark);
   });
+
+  test('dark theme uses cyan for links and tabs so they stay readable on navy', () {
+    final dark = buildDarkTheme();
+    expect(dark.textButtonTheme.style!.foregroundColor!.resolve({}), BrandColors.cyan);
+    expect(dark.tabBarTheme.labelColor, BrandColors.cyan);
+    final light = buildLightTheme();
+    expect(light.textButtonTheme.style!.foregroundColor!.resolve({}), BrandColors.blue);
+  });
 }
