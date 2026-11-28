@@ -153,6 +153,228 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Something went wrong. Please try again.'**
   String get errorUnknown;
+
+  /// No description provided for @errorRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Required'**
+  String get errorRequired;
+
+  /// No description provided for @errorInvalidEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid email address.'**
+  String get errorInvalidEmail;
+
+  /// No description provided for @errorNameLength.
+  ///
+  /// In en, this message translates to:
+  /// **'Use 2 to 120 characters.'**
+  String get errorNameLength;
+
+  /// No description provided for @errorPasswordShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Use at least 8 characters.'**
+  String get errorPasswordShort;
+
+  /// No description provided for @errorPasswordMismatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Passwords don\'t match.'**
+  String get errorPasswordMismatch;
+
+  /// No description provided for @signInTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in'**
+  String get signInTitle;
+
+  /// No description provided for @signUpTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Create your firm\'s account'**
+  String get signUpTitle;
+
+  /// No description provided for @signUpTrialNote.
+  ///
+  /// In en, this message translates to:
+  /// **'14-day free trial. No card needed.'**
+  String get signUpTrialNote;
+
+  /// No description provided for @tabEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Email'**
+  String get tabEmail;
+
+  /// No description provided for @tabMobileOtp.
+  ///
+  /// In en, this message translates to:
+  /// **'Mobile OTP'**
+  String get tabMobileOtp;
+
+  /// No description provided for @orDivider.
+  ///
+  /// In en, this message translates to:
+  /// **'or'**
+  String get orDivider;
+
+  /// No description provided for @fieldEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Email'**
+  String get fieldEmail;
+
+  /// No description provided for @fieldPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Password'**
+  String get fieldPassword;
+
+  /// No description provided for @fieldConfirmPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm password'**
+  String get fieldConfirmPassword;
+
+  /// No description provided for @fieldFullName.
+  ///
+  /// In en, this message translates to:
+  /// **'Your name'**
+  String get fieldFullName;
+
+  /// No description provided for @fieldFirmName.
+  ///
+  /// In en, this message translates to:
+  /// **'Firm name'**
+  String get fieldFirmName;
+
+  /// No description provided for @fieldMobile.
+  ///
+  /// In en, this message translates to:
+  /// **'Mobile number'**
+  String get fieldMobile;
+
+  /// No description provided for @fieldGstinOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'GSTIN (optional)'**
+  String get fieldGstinOptional;
+
+  /// No description provided for @actionSignIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in'**
+  String get actionSignIn;
+
+  /// No description provided for @actionSendCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Send code'**
+  String get actionSendCode;
+
+  /// No description provided for @actionVerify.
+  ///
+  /// In en, this message translates to:
+  /// **'Verify'**
+  String get actionVerify;
+
+  /// No description provided for @actionResendCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Resend code'**
+  String get actionResendCode;
+
+  /// No description provided for @actionContinueWithGoogle.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue with Google'**
+  String get actionContinueWithGoogle;
+
+  /// No description provided for @actionCreateAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Create an account'**
+  String get actionCreateAccount;
+
+  /// No description provided for @actionForgotPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Forgot password?'**
+  String get actionForgotPassword;
+
+  /// No description provided for @actionHaveAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Already have an account? Sign in'**
+  String get actionHaveAccount;
+
+  /// No description provided for @actionCreateFirmAndTrial.
+  ///
+  /// In en, this message translates to:
+  /// **'Create firm & start free trial'**
+  String get actionCreateFirmAndTrial;
+
+  /// No description provided for @actionBackToSignIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to sign in'**
+  String get actionBackToSignIn;
+
+  /// No description provided for @actionSendResetLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Send reset link'**
+  String get actionSendResetLink;
+
+  /// No description provided for @otpTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the code'**
+  String get otpTitle;
+
+  /// No description provided for @otpSentTo.
+  ///
+  /// In en, this message translates to:
+  /// **'We sent a 6-digit code to {phone}.'**
+  String otpSentTo(String phone);
+
+  /// No description provided for @otpResendIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Resend code in {seconds}s'**
+  String otpResendIn(int seconds);
+
+  /// No description provided for @checkEmailTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Check your email'**
+  String get checkEmailTitle;
+
+  /// No description provided for @checkEmailBody.
+  ///
+  /// In en, this message translates to:
+  /// **'We sent a confirmation link to your email. Open it, then sign in.'**
+  String get checkEmailBody;
+
+  /// No description provided for @forgotPasswordTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset your password'**
+  String get forgotPasswordTitle;
+
+  /// No description provided for @forgotPasswordBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your email and we\'ll send a reset link.'**
+  String get forgotPasswordBody;
+
+  /// No description provided for @resetLinkSent.
+  ///
+  /// In en, this message translates to:
+  /// **'If an account exists for that email, a reset link is on its way.'**
+  String get resetLinkSent;
 }
 
 class _AppLocalizationsDelegate

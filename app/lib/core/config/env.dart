@@ -9,6 +9,10 @@ abstract final class Env {
   /// Empty disables error reporting (local development).
   static const String sentryDsn = String.fromEnvironment('SENTRY_DSN');
 
+  /// Google OAuth client ids for native sign-in on Android and iOS (empty: Google button falls back to the browser flow).
+  static const String googleWebClientId = String.fromEnvironment('GOOGLE_WEB_CLIENT_ID');
+  static const String googleIosClientId = String.fromEnvironment('GOOGLE_IOS_CLIENT_ID');
+
   /// `local`, `staging` or `production`.
   static const String appEnv = String.fromEnvironment('APP_ENV', defaultValue: 'local');
 }

@@ -42,4 +42,122 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get errorUnknown => 'Something went wrong. Please try again.';
+
+  @override
+  String get errorRequired => 'Required';
+
+  @override
+  String get errorInvalidEmail => 'Enter a valid email address.';
+
+  @override
+  String get errorNameLength => 'Use 2 to 120 characters.';
+
+  @override
+  String get errorPasswordShort => 'Use at least 8 characters.';
+
+  @override
+  String get errorPasswordMismatch => 'Passwords don\'t match.';
+
+  @override
+  String get signInTitle => 'Sign in';
+
+  @override
+  String get signUpTitle => 'Create your firm\'s account';
+
+  @override
+  String get signUpTrialNote => '14-day free trial. No card needed.';
+
+  @override
+  String get tabEmail => 'Email';
+
+  @override
+  String get tabMobileOtp => 'Mobile OTP';
+
+  @override
+  String get orDivider => 'or';
+
+  @override
+  String get fieldEmail => 'Email';
+
+  @override
+  String get fieldPassword => 'Password';
+
+  @override
+  String get fieldConfirmPassword => 'Confirm password';
+
+  @override
+  String get fieldFullName => 'Your name';
+
+  @override
+  String get fieldFirmName => 'Firm name';
+
+  @override
+  String get fieldMobile => 'Mobile number';
+
+  @override
+  String get fieldGstinOptional => 'GSTIN (optional)';
+
+  @override
+  String get actionSignIn => 'Sign in';
+
+  @override
+  String get actionSendCode => 'Send code';
+
+  @override
+  String get actionVerify => 'Verify';
+
+  @override
+  String get actionResendCode => 'Resend code';
+
+  @override
+  String get actionContinueWithGoogle => 'Continue with Google';
+
+  @override
+  String get actionCreateAccount => 'Create an account';
+
+  @override
+  String get actionForgotPassword => 'Forgot password?';
+
+  @override
+  String get actionHaveAccount => 'Already have an account? Sign in';
+
+  @override
+  String get actionCreateFirmAndTrial => 'Create firm & start free trial';
+
+  @override
+  String get actionBackToSignIn => 'Back to sign in';
+
+  @override
+  String get actionSendResetLink => 'Send reset link';
+
+  @override
+  String get otpTitle => 'Enter the code';
+
+  @override
+  String otpSentTo(String phone) {
+    return 'We sent a 6-digit code to $phone.';
+  }
+
+  @override
+  String otpResendIn(int seconds) {
+    return 'Resend code in ${seconds}s';
+  }
+
+  @override
+  String get checkEmailTitle => 'Check your email';
+
+  @override
+  String get checkEmailBody =>
+      'We sent a confirmation link to your email. Open it, then sign in.';
+
+  @override
+  String get forgotPasswordTitle => 'Reset your password';
+
+  @override
+  String get forgotPasswordBody =>
+      'Enter your email and we\'ll send a reset link.';
+
+  @override
+  String get resetLinkSent =>
+      'If an account exists for that email, a reset link is on its way.';
 }
