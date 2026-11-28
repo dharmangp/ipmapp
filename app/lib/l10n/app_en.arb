@@ -1,0 +1,15 @@
+{
+  "@@locale": "en",
+  "appTitle": "IPMAPP",
+  "@appTitle": { "description": "Product name, shown in the window title and app bar." },
+
+  "errorNotAuthorized": "You don't have permission to do that.",
+  "errorFirmReadOnly": "This workspace is read-only. Renew your plan to make changes.",
+  "errorCoreSeatLimitReached": "Your plan's core-user limit is reached. Add a seat or upgrade.",
+  "errorLastAdmin": "A firm needs at least one admin.",
+  "errorInvalidGstin": "That GSTIN is not valid. Check the 15 characters.",
+  "errorInvalidPhone": "Enter a 10-digit Indian mobile number.",
+  "errorInvalidInput": "Some details are missing or not valid.",
+  "errorNetwork": "No connection. Check your internet and try again.",
+  "errorUnknown": "Something went wrong. Please try again."
+}
