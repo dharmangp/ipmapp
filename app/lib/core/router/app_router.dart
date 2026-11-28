@@ -12,6 +12,9 @@ import '../../features/firm/ui/create_firm_page.dart';
 import '../../features/firm/ui/select_firm_page.dart';
 import '../../features/firm/ui/splash_page.dart';
 import '../../features/home/ui/home_page.dart';
+import '../../features/owner_console/ui/owner_firm_detail_page.dart';
+import '../../features/owner_console/ui/owner_firms_page.dart';
+import '../../features/owner_console/ui/platform_settings_page.dart';
 import '../../features/team/ui/role_permissions_page.dart';
 import '../../features/team/ui/team_page.dart';
 import '../layout/app_shell.dart';
@@ -22,6 +25,12 @@ List<RouteBase> shellRoutes() => [
       GoRoute(path: '/', builder: (_, _) => const HomePage()),
       GoRoute(path: '/team', builder: (_, _) => const TeamPage()),
       GoRoute(path: '/team/permissions', builder: (_, _) => const _ActiveFirmPermissions()),
+      GoRoute(path: '/owner', builder: (_, _) => const OwnerFirmsPage()),
+      GoRoute(path: '/owner/settings', builder: (_, _) => const PlatformSettingsPage()),
+      GoRoute(
+        path: '/owner/firms/:id',
+        builder: (_, s) => OwnerFirmDetailPage(firmId: s.pathParameters['id']!),
+      ),
     ];
 
 /// Role permissions for the active firm.

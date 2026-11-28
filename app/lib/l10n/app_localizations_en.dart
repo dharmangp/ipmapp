@@ -328,4 +328,126 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get rolePermissionsBody => 'Admins always have every permission.';
+
+  @override
+  String get statusTrial => 'Trial';
+
+  @override
+  String get statusActive => 'Active';
+
+  @override
+  String get statusPastDue => 'Past due';
+
+  @override
+  String get statusSuspended => 'Suspended';
+
+  @override
+  String get statusFreeForever => 'Free forever';
+
+  @override
+  String get ownerSearch => 'Search firms or owner email';
+
+  @override
+  String get ownerFilterAll => 'All';
+
+  @override
+  String get ownerColFirm => 'Firm';
+
+  @override
+  String get ownerColStatus => 'Status';
+
+  @override
+  String get ownerColPlan => 'Plan';
+
+  @override
+  String get ownerColCoreUsers => 'Core users';
+
+  @override
+  String get ownerColMembers => 'Members';
+
+  @override
+  String get ownerColStorage => 'Storage (MB)';
+
+  @override
+  String get ownerColOwner => 'Owner';
+
+  @override
+  String get ownerColCreated => 'Created';
+
+  @override
+  String get ownerColTrialEnds => 'Trial ends';
+
+  @override
+  String ownerCoreUsersShort(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count core users',
+      one: '1 core user',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String ownerTrialEnds(String date) {
+    return 'Trial ends $date';
+  }
+
+  @override
+  String get ownerExtendTrial => 'Extend trial';
+
+  @override
+  String ownerDays(int days) {
+    return '$days days';
+  }
+
+  @override
+  String get ownerSetStatus => 'Set status';
+
+  @override
+  String ownerConfirmStatusTitle(String status) {
+    return 'Change status to $status?';
+  }
+
+  @override
+  String get ownerConfirmStatusBody =>
+      'This changes what the firm can do straight away.';
+
+  @override
+  String get ownerChangePlan => 'Plan and extras';
+
+  @override
+  String get ownerExtraUsers => 'Extra core users';
+
+  @override
+  String get ownerExtraProjects => 'Extra projects';
+
+  @override
+  String get ownerExport => 'Export data';
+
+  @override
+  String get ownerExportBody =>
+      'Download everything this firm has stored, as a JSON file.';
+
+  @override
+  String get ownerExported => 'Export saved.';
+
+  @override
+  String get ownerSaved => 'Saved.';
+
+  @override
+  String get platformSettingsTitle => 'Seller details';
+
+  @override
+  String get platformSettingsBody =>
+      'Printed on subscription GST invoices. The state decides CGST/SGST or IGST.';
+
+  @override
+  String get settingsLegalName => 'Legal name';
+
+  @override
+  String get settingsGstin => 'GSTIN';
+
+  @override
+  String get settingsStateCode => 'State code (2 digits)';
 }

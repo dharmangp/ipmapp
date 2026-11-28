@@ -1,0 +1,156 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+import 'package:intl/intl.dart';
+import 'package:material_ui/material_ui.dart';
+
+import '../../../core/errors/app_error.dart';
+import '../../../l10n/app_localizations.dart';
+import '../../firm/models/firm_status_summary.dart';
+import '../data/owner_console_repository.dart';
+import '../state/owner_providers.dart';
+import 'firm_status_labels.dart';
+
+/// Every firm on the platform, searchable and filterable by status. Row keys: `owner.firm.<id>`.
+class OwnerFirmsPage extends ConsumerStatefulWidget {
+  const OwnerFirmsPage({super.key});
+
+  @override
+  ConsumerState<OwnerFirmsPage> createState() => _OwnerFirmsPageState();
+}
+
+class _OwnerFirmsPageState extends ConsumerState<OwnerFirmsPage> {
+  String _query = '';
+  FirmStatus? _status;
+
+  List<OwnerFirm> _filter(List<OwnerFirm> all) {
+    final q = _query.trim().toLowerCase();
+    return [
+      for (final f in all)
+        if ((_status == null || f.status == _status) &&
+            (q.isEmpty || f.name.toLowerCase().contains(q) || (f.ownerEmail ?? '').toLowerCase().contains(q)))
+          f,
+    ];
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final firms = ref.watch(ownerFirmsProvider);
+    final date = DateFormat('d MMM y', Localizations.localeOf(context).toLanguageTag());
+    final wide = MediaQuery.sizeOf(context).width >= 1024;
+
+    Widget body;
+    if (firms.hasError) {
+      body = Text(appErrorMessage(l10n, appErrorFrom(firms.error!)));
+    } else if (!firms.hasValue) {
+      body = const Center(child: CircularProgressIndicator());
+    } else {
+      final rows = _filter(firms.value!);
+      if (wide) {
+        body = SingleChildScrollView(
+          scrollDirection: Axis.horizontal,
+          child: DataTable(
+            showCheckboxColumn: false,
+            columns: [
+              DataColumn(label: Text(l10n.ownerColFirm)),
+              DataColumn(label: Text(l10n.ownerColStatus)),
+              DataColumn(label: Text(l10n.ownerColPlan)),
+              DataColumn(label: Text(l10n.ownerColCoreUsers), numeric: true),
+              DataColumn(label: Text(l10n.ownerColMembers), numeric: true),
+              DataColumn(label: Text(l10n.ownerColStorage), numeric: true),
+              DataColumn(label: Text(l10n.ownerColOwner)),
+              DataColumn(label: Text(l10n.ownerColCreated)),
+              DataColumn(label: Text(l10n.ownerColTrialEnds)),
+            ],
+            rows: [
+              for (final f in rows)
+                DataRow(
+                  key: ValueKey('owner.firm.${f.id}'),
+                  onSelectChanged: (_) => context.go('/owner/firms/${f.id}'),
+                  cells: [
+                    DataCell(Text(f.name, key: Key('owner.firm.${f.id}'))),
+                    DataCell(FirmStatusChip(f.status)),
+                    DataCell(Text(f.planId)),
+                    DataCell(Text('${f.coreUsers}')),
+                    DataCell(Text('${f.membersTotal}')),
+                    DataCell(Text(formatMegabytes(f.storageBytes))),
+                    DataCell(Text(f.ownerEmail ?? '—')),
+                    DataCell(Text(date.format(f.createdAt))),
+                    DataCell(Text(f.status == FirmStatus.trial ? date.format(f.trialEndsAt) : '—')),
+                  ],
+                ),
+            ],
+          ),
+        );
+      } else {
+        body = Column(
+          children: [
+            for (final f in rows)
+              Card(
+                key: Key('owner.firm.${f.id}'),
+                child: ListTile(
+                  title: Text(f.name),
+                  subtitle: Text([
+                    f.planId,
+                    l10n.ownerCoreUsersShort(f.coreUsers),
+                    '${formatMegabytes(f.storageBytes)} MB',
+                    if (f.ownerEmail != null) f.ownerEmail!,
+                  ].join(' · ')),
+                  trailing: FirmStatusChip(f.status),
+                  onTap: () => context.go('/owner/firms/${f.id}'),
+                ),
+              ),
+          ],
+        );
+      }
+    }
+
+    return RefreshIndicator(
+      onRefresh: () async => ref.invalidate(ownerFirmsProvider),
+      child: ListView(
+        padding: const EdgeInsets.all(16),
+        children: [
+          Row(
+            children: [
+              Expanded(child: Text(l10n.navOwnerConsole, style: Theme.of(context).textTheme.headlineSmall)),
+              TextButton.icon(
+                key: const Key('owner.settings'),
+                onPressed: () => context.go('/owner/settings'),
+                icon: const Icon(Icons.receipt_long_outlined),
+                label: Text(l10n.platformSettingsTitle),
+              ),
+            ],
+          ),
+          const SizedBox(height: 12),
+          TextField(
+            key: const Key('owner.search'),
+            decoration: InputDecoration(prefixIcon: const Icon(Icons.search), labelText: l10n.ownerSearch),
+            onChanged: (v) => setState(() => _query = v),
+          ),
+          const SizedBox(height: 12),
+          Wrap(
+            spacing: 8,
+            runSpacing: 4,
+            children: [
+              ChoiceChip(
+                key: const Key('owner.filter.all'),
+                label: Text(l10n.ownerFilterAll),
+                selected: _status == null,
+                onSelected: (_) => setState(() => _status = null),
+              ),
+              for (final s in FirmStatus.values)
+                ChoiceChip(
+                  key: Key('owner.filter.${s.db}'),
+                  label: Text(firmStatusLabel(l10n, s)),
+                  selected: _status == s,
+                  onSelected: (_) => setState(() => _status = s),
+                ),
+            ],
+          ),
+          const SizedBox(height: 12),
+          body,
+        ],
+      ),
+    );
+  }
+}

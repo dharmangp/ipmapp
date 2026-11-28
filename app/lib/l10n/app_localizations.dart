@@ -663,6 +663,216 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Admins always have every permission.'**
   String get rolePermissionsBody;
+
+  /// No description provided for @statusTrial.
+  ///
+  /// In en, this message translates to:
+  /// **'Trial'**
+  String get statusTrial;
+
+  /// No description provided for @statusActive.
+  ///
+  /// In en, this message translates to:
+  /// **'Active'**
+  String get statusActive;
+
+  /// No description provided for @statusPastDue.
+  ///
+  /// In en, this message translates to:
+  /// **'Past due'**
+  String get statusPastDue;
+
+  /// No description provided for @statusSuspended.
+  ///
+  /// In en, this message translates to:
+  /// **'Suspended'**
+  String get statusSuspended;
+
+  /// No description provided for @statusFreeForever.
+  ///
+  /// In en, this message translates to:
+  /// **'Free forever'**
+  String get statusFreeForever;
+
+  /// No description provided for @ownerSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Search firms or owner email'**
+  String get ownerSearch;
+
+  /// No description provided for @ownerFilterAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get ownerFilterAll;
+
+  /// No description provided for @ownerColFirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Firm'**
+  String get ownerColFirm;
+
+  /// No description provided for @ownerColStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Status'**
+  String get ownerColStatus;
+
+  /// No description provided for @ownerColPlan.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan'**
+  String get ownerColPlan;
+
+  /// No description provided for @ownerColCoreUsers.
+  ///
+  /// In en, this message translates to:
+  /// **'Core users'**
+  String get ownerColCoreUsers;
+
+  /// No description provided for @ownerColMembers.
+  ///
+  /// In en, this message translates to:
+  /// **'Members'**
+  String get ownerColMembers;
+
+  /// No description provided for @ownerColStorage.
+  ///
+  /// In en, this message translates to:
+  /// **'Storage (MB)'**
+  String get ownerColStorage;
+
+  /// No description provided for @ownerColOwner.
+  ///
+  /// In en, this message translates to:
+  /// **'Owner'**
+  String get ownerColOwner;
+
+  /// No description provided for @ownerColCreated.
+  ///
+  /// In en, this message translates to:
+  /// **'Created'**
+  String get ownerColCreated;
+
+  /// No description provided for @ownerColTrialEnds.
+  ///
+  /// In en, this message translates to:
+  /// **'Trial ends'**
+  String get ownerColTrialEnds;
+
+  /// No description provided for @ownerCoreUsersShort.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 core user} other{{count} core users}}'**
+  String ownerCoreUsersShort(int count);
+
+  /// No description provided for @ownerTrialEnds.
+  ///
+  /// In en, this message translates to:
+  /// **'Trial ends {date}'**
+  String ownerTrialEnds(String date);
+
+  /// No description provided for @ownerExtendTrial.
+  ///
+  /// In en, this message translates to:
+  /// **'Extend trial'**
+  String get ownerExtendTrial;
+
+  /// No description provided for @ownerDays.
+  ///
+  /// In en, this message translates to:
+  /// **'{days} days'**
+  String ownerDays(int days);
+
+  /// No description provided for @ownerSetStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Set status'**
+  String get ownerSetStatus;
+
+  /// No description provided for @ownerConfirmStatusTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Change status to {status}?'**
+  String ownerConfirmStatusTitle(String status);
+
+  /// No description provided for @ownerConfirmStatusBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This changes what the firm can do straight away.'**
+  String get ownerConfirmStatusBody;
+
+  /// No description provided for @ownerChangePlan.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan and extras'**
+  String get ownerChangePlan;
+
+  /// No description provided for @ownerExtraUsers.
+  ///
+  /// In en, this message translates to:
+  /// **'Extra core users'**
+  String get ownerExtraUsers;
+
+  /// No description provided for @ownerExtraProjects.
+  ///
+  /// In en, this message translates to:
+  /// **'Extra projects'**
+  String get ownerExtraProjects;
+
+  /// No description provided for @ownerExport.
+  ///
+  /// In en, this message translates to:
+  /// **'Export data'**
+  String get ownerExport;
+
+  /// No description provided for @ownerExportBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Download everything this firm has stored, as a JSON file.'**
+  String get ownerExportBody;
+
+  /// No description provided for @ownerExported.
+  ///
+  /// In en, this message translates to:
+  /// **'Export saved.'**
+  String get ownerExported;
+
+  /// No description provided for @ownerSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved.'**
+  String get ownerSaved;
+
+  /// No description provided for @platformSettingsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Seller details'**
+  String get platformSettingsTitle;
+
+  /// No description provided for @platformSettingsBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Printed on subscription GST invoices. The state decides CGST/SGST or IGST.'**
+  String get platformSettingsBody;
+
+  /// No description provided for @settingsLegalName.
+  ///
+  /// In en, this message translates to:
+  /// **'Legal name'**
+  String get settingsLegalName;
+
+  /// No description provided for @settingsGstin.
+  ///
+  /// In en, this message translates to:
+  /// **'GSTIN'**
+  String get settingsGstin;
+
+  /// No description provided for @settingsStateCode.
+  ///
+  /// In en, this message translates to:
+  /// **'State code (2 digits)'**
+  String get settingsStateCode;
 }
 
 class _AppLocalizationsDelegate
