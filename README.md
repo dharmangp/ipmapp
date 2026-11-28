@@ -26,6 +26,7 @@
 | Android Studio + Android SDK | `winget install Google.AndroidStudio` |
 | Visual Studio 2022 Build Tools, C++ workload (Windows desktop builds) | `winget install Microsoft.VisualStudio.2022.BuildTools` with `--add Microsoft.VisualStudio.Workload.VCTools` |
 | Docker Desktop (WSL2), which runs the local Supabase stack | `winget install Docker.DockerDesktop` |
+| `PUB_CACHE` user environment variable | Set to a path without spaces, e.g. `C:\dev\pub-cache`. The Windows installer build fails if the package cache path contains a space. |
 
 iOS and macOS builds need a Mac with Xcode, or a cloud CI service such as Codemagic.
 

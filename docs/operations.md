@@ -77,6 +77,15 @@ Then create `app/android/key.properties` with `storeFile`, `storePassword`, `key
 
 - Keystore backup location: _(fill in)_
 
+### Windows installer (MSIX)
+
+Two things to know about the Windows installer:
+
+- **`PUB_CACHE` must point to a folder with no spaces in its path.** This machine uses `C:\dev\pub-cache`, set as a user environment variable. When the package cache sat under `C:\Users\O 21 Design Studio\...`, the bundled `makeappx.exe` failed with "side-by-side configuration is incorrect", because Windows couldn't load the tool's own `AppxPackaging.dll` from a path with spaces.
+- **Signing.** Without a certificate, `msix` signs the package with its public "Msix Testing" certificate. Never trust that certificate on any PC, because its private key is public. Install the package only after signing it with one of these:
+  - **Local testing:** a self-signed certificate created on this PC, whose private key never leaves it. Trust it in `LocalMachine\TrustedPeople` (needs admin).
+  - **Distribution:** the Microsoft Store, which signs packages for free, or a purchased code-signing certificate. Set `certificate_path`, `certificate_password` and a `publisher` that matches the certificate subject in `msix_config`, and keep the `.pfx` file out of git.
+
 ### Windows sign-in links
 
 Sign-in returns to the app through `app.ipmapp://login-callback`. The MSIX installer registers this protocol (`protocol_activation` in `pubspec.yaml`). When the link arrives, Windows opens a second instance of the app, which passes the link to the window already running and then exits. This is in `windows/runner/main.cpp`.
