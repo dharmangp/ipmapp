@@ -14,6 +14,10 @@ void main() {
       'invalid_gstin': AppErrorCode.invalidGstin,
       'invalid_phone': AppErrorCode.invalidPhone,
       'invalid_input': AppErrorCode.invalidInput,
+      'project_limit_reached': AppErrorCode.projectLimitReached,
+      'dependency_cycle': AppErrorCode.dependencyCycle,
+      'open_snags': AppErrorCode.openSnags,
+      'invalid_dates': AppErrorCode.invalidDates,
     };
     cases.forEach((message, code) {
       expect(appErrorFrom(PostgrestException(message: message)), code, reason: message);

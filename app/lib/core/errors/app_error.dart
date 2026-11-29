@@ -11,6 +11,10 @@ enum AppErrorCode {
   invalidGstin('invalid_gstin'),
   invalidPhone('invalid_phone'),
   invalidInput('invalid_input'),
+  projectLimitReached('project_limit_reached'),
+  dependencyCycle('dependency_cycle'),
+  openSnags('open_snags'),
+  invalidDates('invalid_dates'),
   network(null),
   unknown(null);
 
@@ -57,6 +61,10 @@ String appErrorMessage(AppLocalizations l10n, AppErrorCode code) => switch (code
       AppErrorCode.invalidGstin => l10n.errorInvalidGstin,
       AppErrorCode.invalidPhone => l10n.errorInvalidPhone,
       AppErrorCode.invalidInput => l10n.errorInvalidInput,
+      AppErrorCode.projectLimitReached => l10n.errorProjectLimitReached,
+      AppErrorCode.dependencyCycle => l10n.errorDependencyCycle,
+      AppErrorCode.openSnags => l10n.errorOpenSnags,
+      AppErrorCode.invalidDates => l10n.errorInvalidDates,
       AppErrorCode.network => l10n.errorNetwork,
       AppErrorCode.unknown => l10n.errorUnknown,
     };

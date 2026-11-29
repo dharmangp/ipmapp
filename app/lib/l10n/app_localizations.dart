@@ -154,6 +154,36 @@ abstract class AppLocalizations {
   /// **'Something went wrong. Please try again.'**
   String get errorUnknown;
 
+  /// No description provided for @errorProjectLimitReached.
+  ///
+  /// In en, this message translates to:
+  /// **'Your plan\'s active-project limit is reached. Finish or archive a project, or upgrade.'**
+  String get errorProjectLimitReached;
+
+  /// No description provided for @errorDependencyCycle.
+  ///
+  /// In en, this message translates to:
+  /// **'That would make activities wait on each other in a loop.'**
+  String get errorDependencyCycle;
+
+  /// No description provided for @errorOpenSnags.
+  ///
+  /// In en, this message translates to:
+  /// **'Close every open snag before finishing Snag Rectification.'**
+  String get errorOpenSnags;
+
+  /// No description provided for @errorInvalidDates.
+  ///
+  /// In en, this message translates to:
+  /// **'Check the dates: the end can\'t be before the start.'**
+  String get errorInvalidDates;
+
+  /// No description provided for @errorFileTooLarge.
+  ///
+  /// In en, this message translates to:
+  /// **'Files must be 20 MB or smaller.'**
+  String get errorFileTooLarge;
+
   /// No description provided for @errorRequired.
   ///
   /// In en, this message translates to:

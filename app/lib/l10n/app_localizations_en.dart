@@ -44,6 +44,25 @@ class AppLocalizationsEn extends AppLocalizations {
   String get errorUnknown => 'Something went wrong. Please try again.';
 
   @override
+  String get errorProjectLimitReached =>
+      'Your plan\'s active-project limit is reached. Finish or archive a project, or upgrade.';
+
+  @override
+  String get errorDependencyCycle =>
+      'That would make activities wait on each other in a loop.';
+
+  @override
+  String get errorOpenSnags =>
+      'Close every open snag before finishing Snag Rectification.';
+
+  @override
+  String get errorInvalidDates =>
+      'Check the dates: the end can\'t be before the start.';
+
+  @override
+  String get errorFileTooLarge => 'Files must be 20 MB or smaller.';
+
+  @override
   String get errorRequired => 'Required';
 
   @override
