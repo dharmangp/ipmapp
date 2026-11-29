@@ -964,6 +964,162 @@ abstract class AppLocalizations {
   /// **'Keep at least one template.'**
   String get templateKeepOne;
 
+  /// No description provided for @snagAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add snag'**
+  String get snagAdd;
+
+  /// No description provided for @snagTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'What needs fixing'**
+  String get snagTitle;
+
+  /// No description provided for @snagRoom.
+  ///
+  /// In en, this message translates to:
+  /// **'Room'**
+  String get snagRoom;
+
+  /// No description provided for @snagDue.
+  ///
+  /// In en, this message translates to:
+  /// **'Fix by'**
+  String get snagDue;
+
+  /// No description provided for @snagDueOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Fix by {date}'**
+  String snagDueOn(String date);
+
+  /// No description provided for @snagsOpenBanner.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 open snag: Snag Rectification can\'t be finished yet.} other{{count} open snags: Snag Rectification can\'t be finished yet.}}'**
+  String snagsOpenBanner(int count);
+
+  /// No description provided for @snagsEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No snags. Add them during the client walkthrough.'**
+  String get snagsEmpty;
+
+  /// No description provided for @snagNoWalkthrough.
+  ///
+  /// In en, this message translates to:
+  /// **'This project has no client walkthrough activity, so snags can\'t be added.'**
+  String get snagNoWalkthrough;
+
+  /// No description provided for @issueAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Raise issue'**
+  String get issueAdd;
+
+  /// No description provided for @issueTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Title'**
+  String get issueTitle;
+
+  /// No description provided for @issueDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Details'**
+  String get issueDescription;
+
+  /// No description provided for @issueActivity.
+  ///
+  /// In en, this message translates to:
+  /// **'Linked activity'**
+  String get issueActivity;
+
+  /// No description provided for @issueNoActivity.
+  ///
+  /// In en, this message translates to:
+  /// **'None'**
+  String get issueNoActivity;
+
+  /// No description provided for @issueOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Open'**
+  String get issueOpen;
+
+  /// No description provided for @issueClosed.
+  ///
+  /// In en, this message translates to:
+  /// **'Closed'**
+  String get issueClosed;
+
+  /// No description provided for @issuesEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing here.'**
+  String get issuesEmpty;
+
+  /// No description provided for @variationAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add variation'**
+  String get variationAdd;
+
+  /// No description provided for @variationAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount'**
+  String get variationAmount;
+
+  /// No description provided for @variationReduction.
+  ///
+  /// In en, this message translates to:
+  /// **'This reduces the contract (credit)'**
+  String get variationReduction;
+
+  /// No description provided for @variationDraft.
+  ///
+  /// In en, this message translates to:
+  /// **'Draft'**
+  String get variationDraft;
+
+  /// No description provided for @variationApproved.
+  ///
+  /// In en, this message translates to:
+  /// **'Approved'**
+  String get variationApproved;
+
+  /// No description provided for @variationRejected.
+  ///
+  /// In en, this message translates to:
+  /// **'Rejected'**
+  String get variationRejected;
+
+  /// No description provided for @variationApprove.
+  ///
+  /// In en, this message translates to:
+  /// **'Approve'**
+  String get variationApprove;
+
+  /// No description provided for @variationReject.
+  ///
+  /// In en, this message translates to:
+  /// **'Reject'**
+  String get variationReject;
+
+  /// No description provided for @variationsApprovedTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Approved total {amount}'**
+  String variationsApprovedTotal(String amount);
+
+  /// No description provided for @variationsEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No variations yet.'**
+  String get variationsEmpty;
+
   /// No description provided for @tabPlan.
   ///
   /// In en, this message translates to:

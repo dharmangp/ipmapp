@@ -515,6 +515,97 @@ class AppLocalizationsEn extends AppLocalizations {
   String get templateKeepOne => 'Keep at least one template.';
 
   @override
+  String get snagAdd => 'Add snag';
+
+  @override
+  String get snagTitle => 'What needs fixing';
+
+  @override
+  String get snagRoom => 'Room';
+
+  @override
+  String get snagDue => 'Fix by';
+
+  @override
+  String snagDueOn(String date) {
+    return 'Fix by $date';
+  }
+
+  @override
+  String snagsOpenBanner(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count open snags: Snag Rectification can\'t be finished yet.',
+      one: '1 open snag: Snag Rectification can\'t be finished yet.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get snagsEmpty => 'No snags. Add them during the client walkthrough.';
+
+  @override
+  String get snagNoWalkthrough =>
+      'This project has no client walkthrough activity, so snags can\'t be added.';
+
+  @override
+  String get issueAdd => 'Raise issue';
+
+  @override
+  String get issueTitle => 'Title';
+
+  @override
+  String get issueDescription => 'Details';
+
+  @override
+  String get issueActivity => 'Linked activity';
+
+  @override
+  String get issueNoActivity => 'None';
+
+  @override
+  String get issueOpen => 'Open';
+
+  @override
+  String get issueClosed => 'Closed';
+
+  @override
+  String get issuesEmpty => 'Nothing here.';
+
+  @override
+  String get variationAdd => 'Add variation';
+
+  @override
+  String get variationAmount => 'Amount';
+
+  @override
+  String get variationReduction => 'This reduces the contract (credit)';
+
+  @override
+  String get variationDraft => 'Draft';
+
+  @override
+  String get variationApproved => 'Approved';
+
+  @override
+  String get variationRejected => 'Rejected';
+
+  @override
+  String get variationApprove => 'Approve';
+
+  @override
+  String get variationReject => 'Reject';
+
+  @override
+  String variationsApprovedTotal(String amount) {
+    return 'Approved total $amount';
+  }
+
+  @override
+  String get variationsEmpty => 'No variations yet.';
+
+  @override
   String get tabPlan => 'Plan';
 
   @override
