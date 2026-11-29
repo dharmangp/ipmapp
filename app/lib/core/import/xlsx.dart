@@ -38,7 +38,7 @@ List<SheetData> readXlsx(Uint8List bytes) {
 
   final sheets = <SheetData>[];
   for (final s in workbook.findAllElements('sheet')) {
-    final relId = s.attributes.firstWhere((a) => a.name.local == 'id', orElse: () => XmlAttribute(XmlName('id'), '')).value;
+    final relId = s.attributes.where((a) => a.name.local == 'id').map((a) => a.value).firstOrNull ?? '';
     var target = rels[relId] ?? '';
     if (target.startsWith('/')) {
       target = target.substring(1);
