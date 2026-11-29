@@ -7,9 +7,10 @@ import '../../team/state/team_providers.dart';
 import '../data/materials_repository.dart';
 import 'catalogue_tab.dart';
 import 'request_list.dart';
+import 'stock_tab.dart';
 
 /// Tabs of the materials hub. More tabs (stock, stores and vendors) are added by later tasks.
-enum MaterialsTab { requests, approvals, catalogue }
+enum MaterialsTab { requests, approvals, stock, catalogue }
 
 /// Requests, approvals and the catalogue in one place. `?tab=<name>` picks the tab.
 class MaterialsHubPage extends ConsumerWidget {
@@ -29,17 +30,20 @@ class MaterialsHubPage extends ConsumerWidget {
     final tabs = [
       MaterialsTab.requests,
       if (canApprove) MaterialsTab.approvals,
+      MaterialsTab.stock,
       MaterialsTab.catalogue,
     ];
     final index = tabs.indexOf(tab).clamp(0, tabs.length - 1);
     String label(MaterialsTab t) => switch (t) {
           MaterialsTab.requests => l10n.materialsTabRequests,
           MaterialsTab.approvals => l10n.materialsTabApprovals,
+          MaterialsTab.stock => l10n.materialsTabStock,
           MaterialsTab.catalogue => l10n.materialsTabCatalogue,
         };
     Widget body(MaterialsTab t) => switch (t) {
           MaterialsTab.requests => const RequestList(),
           MaterialsTab.approvals => const RequestList(initialFilter: RequestFilter.toApprove, showChips: false),
+          MaterialsTab.stock => const StockTab(),
           MaterialsTab.catalogue => const CatalogueTab(),
         };
 

@@ -2571,6 +2571,162 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count, plural, =1{Balance of 1 line saved as a new draft {number}} other{Balance of {count} lines saved as a new draft {number}}}'**
   String requestBalanceSaved(int count, String number);
+
+  /// No description provided for @materialsTabStock.
+  ///
+  /// In en, this message translates to:
+  /// **'Stock'**
+  String get materialsTabStock;
+
+  /// No description provided for @stockLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Site or store'**
+  String get stockLocation;
+
+  /// No description provided for @stockNoLocations.
+  ///
+  /// In en, this message translates to:
+  /// **'No sites or stores to show yet.'**
+  String get stockNoLocations;
+
+  /// No description provided for @stockEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing in stock here yet.'**
+  String get stockEmpty;
+
+  /// No description provided for @stockLow.
+  ///
+  /// In en, this message translates to:
+  /// **'Low'**
+  String get stockLow;
+
+  /// No description provided for @stockMinShort.
+  ///
+  /// In en, this message translates to:
+  /// **'min {qty}'**
+  String stockMinShort(String qty);
+
+  /// No description provided for @stockWatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Watch this item'**
+  String get stockWatch;
+
+  /// No description provided for @stockAdjust.
+  ///
+  /// In en, this message translates to:
+  /// **'Adjust'**
+  String get stockAdjust;
+
+  /// No description provided for @stockAdjustTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Adjust {item}'**
+  String stockAdjustTitle(String item);
+
+  /// No description provided for @stockNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Now: {qty}'**
+  String stockNow(String qty);
+
+  /// No description provided for @stockAdjustHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Use a minus sign to reduce, for example -5'**
+  String get stockAdjustHelp;
+
+  /// No description provided for @stockReason.
+  ///
+  /// In en, this message translates to:
+  /// **'Reason *'**
+  String get stockReason;
+
+  /// No description provided for @disposalDump.
+  ///
+  /// In en, this message translates to:
+  /// **'Dump'**
+  String get disposalDump;
+
+  /// No description provided for @disposalScrap.
+  ///
+  /// In en, this message translates to:
+  /// **'Scrap dealer'**
+  String get disposalScrap;
+
+  /// No description provided for @disposalLandfill.
+  ///
+  /// In en, this message translates to:
+  /// **'Landfill'**
+  String get disposalLandfill;
+
+  /// No description provided for @stockSetMinimum.
+  ///
+  /// In en, this message translates to:
+  /// **'Set minimum'**
+  String get stockSetMinimum;
+
+  /// No description provided for @stockSetMinimumFor.
+  ///
+  /// In en, this message translates to:
+  /// **'Minimum for {item}'**
+  String stockSetMinimumFor(String item);
+
+  /// No description provided for @stockMinimum.
+  ///
+  /// In en, this message translates to:
+  /// **'Minimum'**
+  String get stockMinimum;
+
+  /// No description provided for @stockMinimumHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave empty to remove the minimum'**
+  String get stockMinimumHelp;
+
+  /// No description provided for @stockTransfer.
+  ///
+  /// In en, this message translates to:
+  /// **'Transfer'**
+  String get stockTransfer;
+
+  /// No description provided for @stockTransferTo.
+  ///
+  /// In en, this message translates to:
+  /// **'To'**
+  String get stockTransferTo;
+
+  /// No description provided for @stockTransfers.
+  ///
+  /// In en, this message translates to:
+  /// **'Transfers'**
+  String get stockTransfers;
+
+  /// No description provided for @stockReceived.
+  ///
+  /// In en, this message translates to:
+  /// **'Received'**
+  String get stockReceived;
+
+  /// No description provided for @stockSuggested.
+  ///
+  /// In en, this message translates to:
+  /// **'Most ordered (last 90 days)'**
+  String get stockSuggested;
+
+  /// No description provided for @stockOrderCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 order} other{{count} orders}}'**
+  String stockOrderCount(int count);
+
+  /// No description provided for @stockTimelineTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{item}: history'**
+  String stockTimelineTitle(String item);
 }
 
 class _AppLocalizationsDelegate

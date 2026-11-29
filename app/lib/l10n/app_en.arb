@@ -780,5 +780,73 @@
         "type": "String"
       }
     }
+  },
+  "materialsTabStock": "Stock",
+  "stockLocation": "Site or store",
+  "stockNoLocations": "No sites or stores to show yet.",
+  "stockEmpty": "Nothing in stock here yet.",
+  "stockLow": "Low",
+  "stockMinShort": "min {qty}",
+  "@stockMinShort": {
+    "placeholders": {
+      "qty": {
+        "type": "String"
+      }
+    }
+  },
+  "stockWatch": "Watch this item",
+  "stockAdjust": "Adjust",
+  "stockAdjustTitle": "Adjust {item}",
+  "@stockAdjustTitle": {
+    "placeholders": {
+      "item": {
+        "type": "String"
+      }
+    }
+  },
+  "stockNow": "Now: {qty}",
+  "@stockNow": {
+    "placeholders": {
+      "qty": {
+        "type": "String"
+      }
+    }
+  },
+  "stockAdjustHelp": "Use a minus sign to reduce, for example -5",
+  "stockReason": "Reason *",
+  "disposalDump": "Dump",
+  "disposalScrap": "Scrap dealer",
+  "disposalLandfill": "Landfill",
+  "stockSetMinimum": "Set minimum",
+  "stockSetMinimumFor": "Minimum for {item}",
+  "@stockSetMinimumFor": {
+    "placeholders": {
+      "item": {
+        "type": "String"
+      }
+    }
+  },
+  "stockMinimum": "Minimum",
+  "stockMinimumHelp": "Leave empty to remove the minimum",
+  "stockTransfer": "Transfer",
+  "stockTransferTo": "To",
+  "stockTransfers": "Transfers",
+  "stockReceived": "Received",
+  "stockSuggested": "Most ordered (last 90 days)",
+  "stockOrderCount": "{count, plural, =1{1 order} other{{count} orders}}",
+  "@stockOrderCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "stockTimelineTitle": "{item}: history",
+  "@stockTimelineTitle": {
+    "placeholders": {
+      "item": {
+        "type": "String"
+      }
+    }
   }
 }

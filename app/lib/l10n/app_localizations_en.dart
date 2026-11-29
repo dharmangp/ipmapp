@@ -1462,4 +1462,100 @@ class AppLocalizationsEn extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get materialsTabStock => 'Stock';
+
+  @override
+  String get stockLocation => 'Site or store';
+
+  @override
+  String get stockNoLocations => 'No sites or stores to show yet.';
+
+  @override
+  String get stockEmpty => 'Nothing in stock here yet.';
+
+  @override
+  String get stockLow => 'Low';
+
+  @override
+  String stockMinShort(String qty) {
+    return 'min $qty';
+  }
+
+  @override
+  String get stockWatch => 'Watch this item';
+
+  @override
+  String get stockAdjust => 'Adjust';
+
+  @override
+  String stockAdjustTitle(String item) {
+    return 'Adjust $item';
+  }
+
+  @override
+  String stockNow(String qty) {
+    return 'Now: $qty';
+  }
+
+  @override
+  String get stockAdjustHelp => 'Use a minus sign to reduce, for example -5';
+
+  @override
+  String get stockReason => 'Reason *';
+
+  @override
+  String get disposalDump => 'Dump';
+
+  @override
+  String get disposalScrap => 'Scrap dealer';
+
+  @override
+  String get disposalLandfill => 'Landfill';
+
+  @override
+  String get stockSetMinimum => 'Set minimum';
+
+  @override
+  String stockSetMinimumFor(String item) {
+    return 'Minimum for $item';
+  }
+
+  @override
+  String get stockMinimum => 'Minimum';
+
+  @override
+  String get stockMinimumHelp => 'Leave empty to remove the minimum';
+
+  @override
+  String get stockTransfer => 'Transfer';
+
+  @override
+  String get stockTransferTo => 'To';
+
+  @override
+  String get stockTransfers => 'Transfers';
+
+  @override
+  String get stockReceived => 'Received';
+
+  @override
+  String get stockSuggested => 'Most ordered (last 90 days)';
+
+  @override
+  String stockOrderCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count orders',
+      one: '1 order',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String stockTimelineTitle(String item) {
+    return '$item: history';
+  }
 }
