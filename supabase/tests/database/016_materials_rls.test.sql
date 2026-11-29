@@ -60,7 +60,7 @@ select tests.authenticate_as(tests.get_user_id('se1@x.in'));
 select is((select count(*)::int from public.material_requests where project_id is not null), 2, 'SE1 sees P1 requests');
 select is((select count(*)::int from public.material_requests where store_id is not null), 1, 'SE1 sees the store request (core role)');
 select is((select count(*)::int from public.stock_movements where project_id is not null), 1, 'SE1 sees P1 stock');
-select is((select count(*)::int from public.ffe_items), 1, 'SE1 sees the P1 FF&E item');
+select is((select count(*)::int from public.list_ffe(current_setting('t.p')::uuid)), 1, 'SE1 sees the P1 FF&E item');
 select is((select count(*)::int from storage.objects where name like current_setting('t.f') || '/materials/%'), 1, 'SE1 reads the request photo');
 
 -- Review Focus #5.
@@ -68,7 +68,7 @@ select tests.authenticate_as(tests.get_user_id('se2@x.in'));
 select is((select count(*)::int from public.material_requests where project_id is not null), 0, 'SE2 (not on P1) sees no P1 requests');
 select is((select count(*)::int from public.material_request_lines), 0, 'SE2 sees no P1 request lines');
 select is((select count(*)::int from public.stock_movements where project_id is not null), 0, 'SE2 sees no P1 stock');
-select is((select count(*)::int from public.ffe_items), 0, 'SE2 sees no P1 FF&E');
+select throws_ok(format($q$ select public.list_ffe(%L) $q$, current_setting('t.p')), 'P0001', 'not_authorized', 'SE2 sees no P1 FF&E');
 select is((select count(*)::int from storage.objects where name like current_setting('t.f') || '/materials/%'), 0, 'SE2 cannot read the P1 request photo');
 
 select tests.authenticate_as(tests.get_user_id('lab@x.in'));

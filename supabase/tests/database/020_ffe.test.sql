@@ -78,7 +78,7 @@ select is((select count(*)::int from public.list_ffe(current_setting('t.p')::uui
 select tests.authenticate_as(tests.get_user_id('se@x.in'));
 select throws_ok(format($$ select public.upsert_ffe_item(%L, '{"room":"Living","name":"Lamp"}') $$, current_setting('t.p')),
   'P0001', 'not_authorized', 'site engineer cannot edit the schedule');
-select is((select count(*)::int from public.ffe_items), 3, 'site engineer can read it');
+select is((select count(*)::int from public.list_ffe(current_setting('t.p')::uuid)), 3, 'site engineer can read it');
 
 select * from finish();
 rollback;
