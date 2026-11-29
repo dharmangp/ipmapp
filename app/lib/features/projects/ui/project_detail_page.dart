@@ -47,7 +47,8 @@ class ProjectDetailPage extends ConsumerWidget {
     void go(ProjectTab t) => context.go('/projects/$projectId?tab=${t.name}');
 
     return DefaultTabController(
-      key: ValueKey('tabs.$projectId.${tabs.length}'),
+      // Keyed on the selected tab so a URL change (deep link, back button) re-selects the right tab.
+      key: ValueKey('tabs.$projectId.${tabs.length}.${tabs[index].name}'),
       length: tabs.length,
       initialIndex: index,
       child: Column(

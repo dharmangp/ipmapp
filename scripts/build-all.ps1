@@ -56,7 +56,7 @@ try {
                 '--publisher', (Get-Required $cfg 'MSIX_PUBLISHER' ".env.$Env")
             )
         } else {
-            Write-Warning "No MSIX_CERT_PATH in .env.$Env: the installer is signed with msix's public test certificate. Do not install or distribute it."
+            Write-Warning "No MSIX_CERT_PATH in .env.${Env}: the installer is signed with msix's public test certificate. Do not install or distribute it."
         }
         Invoke-Step 'msix' { dart run msix:create @msixArgs }
     }

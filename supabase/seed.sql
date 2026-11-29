@@ -15,16 +15,26 @@ declare
   v_id uuid := gen_random_uuid();
   v_phone text := nullif(regexp_replace(coalesce(p_phone, ''), '[^0-9]', '', 'g'), '');
 begin
+  -- Token columns must be '' (not NULL) or GoTrue fails to sign the user in ("Database error querying schema").
   insert into auth.users (
     instance_id, id, aud, role, email, encrypted_password,
     email_confirmed_at, phone, phone_confirmed_at,
-    raw_app_meta_data, raw_user_meta_data, created_at, updated_at
+    raw_app_meta_data, raw_user_meta_data, created_at, updated_at,
+    confirmation_token, recovery_token, email_change_token_new, email_change,
+    email_change_token_current, phone_change, phone_change_token, reauthentication_token
   ) values (
     '00000000-0000-0000-0000-000000000000', v_id, 'authenticated', 'authenticated',
     p_email, extensions.crypt('password123', extensions.gen_salt('bf')),
     case when p_email is not null then now() end, v_phone, case when v_phone is not null then now() end,
-    '{"provider":"email","providers":["email"]}'::jsonb, p_meta, now(), now()
+    '{"provider":"email","providers":["email"]}'::jsonb, p_meta, now(), now(),
+    '', '', '', '', '', '', '', ''
   );
+  -- An identity row lets GoTrue's email sign-in find the user.
+  if p_email is not null then
+    insert into auth.identities (id, user_id, provider_id, provider, identity_data, last_sign_in_at, created_at, updated_at)
+    values (gen_random_uuid(), v_id, v_id::text, 'email',
+            jsonb_build_object('sub', v_id::text, 'email', p_email, 'email_verified', true), now(), now(), now());
+  end if;
   return v_id;
 end;
 $$;
