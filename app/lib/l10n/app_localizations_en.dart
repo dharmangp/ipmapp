@@ -1034,4 +1034,59 @@ class AppLocalizationsEn extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get itemName => 'Name';
+
+  @override
+  String get itemUnit => 'Unit';
+
+  @override
+  String get itemCode => 'Code';
+
+  @override
+  String get itemBrand => 'Brand';
+
+  @override
+  String get itemSize => 'Size';
+
+  @override
+  String get itemColour => 'Colour';
+
+  @override
+  String get itemCategory => 'Category';
+
+  @override
+  String get itemRate => 'Rate (₹)';
+
+  @override
+  String get catalogueSearchHint => 'Search name, code, brand, size…';
+
+  @override
+  String get catalogueAdd => 'Add item';
+
+  @override
+  String get catalogueMerge => 'Merge duplicates';
+
+  @override
+  String get catalogueMergeHelp =>
+      'Pick the item to keep, then tick its duplicates. Their requests, stock and minimums move to the kept item.';
+
+  @override
+  String get catalogueMergeKeep => 'Keep';
+
+  @override
+  String get catalogueMergeTake => 'Merge';
+
+  @override
+  String get catalogueMergeConfirm => 'Merge';
+
+  @override
+  String get catalogueEmpty => 'No items yet. Add one or import a spreadsheet.';
+
+  @override
+  String get catalogueItemNew => 'New item';
+
+  @override
+  String get catalogueItemEdit => 'Edit item';
 }

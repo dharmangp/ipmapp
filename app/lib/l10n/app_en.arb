@@ -1,8 +1,9 @@
 {
   "@@locale": "en",
   "appTitle": "IPMAPP",
-  "@appTitle": { "description": "Product name, shown in the window title and app bar." },
-
+  "@appTitle": {
+    "description": "Product name, shown in the window title and app bar."
+  },
   "errorNotAuthorized": "You don't have permission to do that.",
   "errorFirmReadOnly": "This workspace is read-only. Renew your plan to make changes.",
   "errorCoreSeatLimitReached": "Your plan's core-user limit is reached. Add a seat or upgrade.",
@@ -18,7 +19,13 @@
   "errorInvalidDates": "Check the dates: the end can't be before the start.",
   "errorInsufficientStock": "Not enough stock there for that.",
   "errorInsufficientStockAt": "Not enough stock at {location} for that.",
-  "@errorInsufficientStockAt": {"placeholders": {"location": {"type": "String"}}},
+  "@errorInsufficientStockAt": {
+    "placeholders": {
+      "location": {
+        "type": "String"
+      }
+    }
+  },
   "errorInvalidState": "This request has moved on. Refresh and try again.",
   "errorFileTooLarge": "Files must be 20 MB or smaller.",
   "errorRequired": "Required",
@@ -26,7 +33,6 @@
   "errorNameLength": "Use 2 to 120 characters.",
   "errorPasswordShort": "Use at least 8 characters.",
   "errorPasswordMismatch": "Passwords don't match.",
-
   "signInTitle": "Sign in",
   "signUpTitle": "Create your firm's account",
   "signUpTrialNote": "14-day free trial. No card needed.",
@@ -53,22 +59,44 @@
   "actionSendResetLink": "Send reset link",
   "otpTitle": "Enter the code",
   "otpSentTo": "We sent a 6-digit code to {phone}.",
-  "@otpSentTo": { "placeholders": { "phone": { "type": "String" } } },
+  "@otpSentTo": {
+    "placeholders": {
+      "phone": {
+        "type": "String"
+      }
+    }
+  },
   "otpResendIn": "Resend code in {seconds}s",
-  "@otpResendIn": { "placeholders": { "seconds": { "type": "int" } } },
+  "@otpResendIn": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
   "checkEmailTitle": "Check your email",
   "checkEmailBody": "We sent a confirmation link to your email. Open it, then sign in.",
   "forgotPasswordTitle": "Reset your password",
   "forgotPasswordBody": "Enter your email and we'll send a reset link.",
   "resetLinkSent": "If an account exists for that email, a reset link is on its way.",
-
   "bannerTrialDaysLeft": "{days, plural, =0{Trial: ends today} =1{Trial: 1 day left} other{Trial: {days} days left}}",
-  "@bannerTrialDaysLeft": { "placeholders": { "days": { "type": "int" } } },
+  "@bannerTrialDaysLeft": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
   "bannerFreeRolesOnly": "Read-only: renew your plan. Site staff can keep working until {date}.",
-  "@bannerFreeRolesOnly": { "placeholders": { "date": { "type": "String" } } },
+  "@bannerFreeRolesOnly": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
   "bannerReadOnly": "Read-only: renew your plan to continue.",
   "bannerSuspended": "Account suspended: contact support.",
-
   "navHome": "Home",
   "navTeam": "Team",
   "navProjects": "Projects",
@@ -77,11 +105,29 @@
   "projectsEmpty": "No projects here yet.",
   "projectsFilterActive": "Active",
   "projectTarget": "Target {date}",
-  "@projectTarget": { "placeholders": { "date": { "type": "String" } } },
+  "@projectTarget": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
   "projectOpenSnags": "{count, plural, =1{1 open snag} other{{count} open snags}}",
-  "@projectOpenSnags": { "placeholders": { "count": { "type": "int" } } },
+  "@projectOpenSnags": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "projectOpenIssues": "{count, plural, =1{1 open issue} other{{count} open issues}}",
-  "@projectOpenIssues": { "placeholders": { "count": { "type": "int" } } },
+  "@projectOpenIssues": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "projectName": "Project name",
   "projectClientName": "Client name",
   "projectClientMobile": "Client mobile",
@@ -89,7 +135,16 @@
   "projectSiteAddress": "Site address",
   "projectLocationNotSet": "Site location not set",
   "projectLocationSet": "Location set ✓ {lat}, {lng}",
-  "@projectLocationSet": { "placeholders": { "lat": { "type": "String" }, "lng": { "type": "String" } } },
+  "@projectLocationSet": {
+    "placeholders": {
+      "lat": {
+        "type": "String"
+      },
+      "lng": {
+        "type": "String"
+      }
+    }
+  },
   "projectUseMyLocation": "Use my current location",
   "locationUnavailable": "Couldn't get your location. Check location permission and try again.",
   "projectGeofence": "Attendance radius (metres)",
@@ -121,21 +176,57 @@
   "templatesTitle": "Templates",
   "activityOverdue": "Overdue",
   "phaseLabel": "Phase {n}",
-  "@phaseLabel": { "placeholders": { "n": { "type": "int" } } },
+  "@phaseLabel": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
   "openSnagList": "Open snag list",
   "progressPercent": "Progress {pct}%",
-  "@progressPercent": { "placeholders": { "pct": { "type": "int" } } },
+  "@progressPercent": {
+    "placeholders": {
+      "pct": {
+        "type": "int"
+      }
+    }
+  },
   "progressNote": "Note (optional)",
   "progressAddPhotos": "Add photos",
   "progressPhotosChosen": "{count, plural, =1{1 photo} other{{count} photos}}",
-  "@progressPhotosChosen": { "placeholders": { "count": { "type": "int" } } },
+  "@progressPhotosChosen": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "progressLog": "Progress log",
   "projectStarts": "Starts {date}",
-  "@projectStarts": { "placeholders": { "date": { "type": "String" } } },
+  "@projectStarts": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
   "activitiesMoved": "Moved {count} activities to keep the order.",
-  "@activitiesMoved": { "placeholders": { "count": { "type": "int" } } },
+  "@activitiesMoved": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "activityEditTitle": "Edit activity {code}",
-  "@activityEditTitle": { "placeholders": { "code": { "type": "String" } } },
+  "@activityEditTitle": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
   "activityName": "Activity name",
   "activityRooms": "Rooms",
   "activityRoomsHint": "Separate rooms with commas, e.g. Kitchen, Master Bedroom",
@@ -152,7 +243,13 @@
   "activityMoveUp": "Move up",
   "activityMoveDown": "Move down",
   "activityDeleteTitle": "Delete {name}?",
-  "@activityDeleteTitle": { "placeholders": { "name": { "type": "String" } } },
+  "@activityDeleteTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "activityDeleteBody": "Its sub-tasks and progress log are deleted too.",
   "actionDelete": "Delete",
   "actionAdd": "Add",
@@ -174,9 +271,21 @@
   "snagRoom": "Room",
   "snagDue": "Fix by",
   "snagDueOn": "Fix by {date}",
-  "@snagDueOn": { "placeholders": { "date": { "type": "String" } } },
+  "@snagDueOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
   "snagsOpenBanner": "{count, plural, =1{1 open snag: Snag Rectification can't be finished yet.} other{{count} open snags: Snag Rectification can't be finished yet.}}",
-  "@snagsOpenBanner": { "placeholders": { "count": { "type": "int" } } },
+  "@snagsOpenBanner": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "snagsEmpty": "No snags. Add them during the client walkthrough.",
   "snagNoWalkthrough": "This project has no client walkthrough activity, so snags can't be added.",
   "issueAdd": "Raise issue",
@@ -196,7 +305,13 @@
   "variationApprove": "Approve",
   "variationReject": "Reject",
   "variationsApprovedTotal": "Approved total {amount}",
-  "@variationsApprovedTotal": { "placeholders": { "amount": { "type": "String" } } },
+  "@variationsApprovedTotal": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
   "variationsEmpty": "No variations yet.",
   "galleryEmpty": "No photos yet. Photos added with progress updates, snags and issues appear here.",
   "filesUpload": "Upload file",
@@ -211,7 +326,13 @@
   "settingsStatus": "Project status",
   "settingsDetails": "Project details",
   "settingsStatusConfirm": "Mark as {status}?",
-  "@settingsStatusConfirm": { "placeholders": { "status": { "type": "String" } } },
+  "@settingsStatusConfirm": {
+    "placeholders": {
+      "status": {
+        "type": "String"
+      }
+    }
+  },
   "settingsArchiveBody": "Archived projects are hidden from the active list and free a project slot. You can reactivate it later if a slot is free.",
   "settingsCompleteBody": "Completed projects free a project slot and stay visible under Completed.",
   "tabPlan": "Plan",
@@ -235,10 +356,15 @@
   "selectFirmBody": "You belong to more than one firm. Pick one to work in.",
   "switchFirm": "Switch firm",
   "homeWelcome": "Welcome to {firm}",
-  "@homeWelcome": { "placeholders": { "firm": { "type": "String" } } },
+  "@homeWelcome": {
+    "placeholders": {
+      "firm": {
+        "type": "String"
+      }
+    }
+  },
   "homeTeamTileBody": "Invite people and set their roles.",
   "homeOwnerTileBody": "All firms, plans and trials.",
-
   "roleAdmin": "Admin",
   "roleProjectManager": "Project manager",
   "roleDesigner": "Designer",
@@ -249,11 +375,25 @@
   "roleLabour": "Labour",
   "roleContractor": "Contractor",
   "roleClient": "Client",
-
   "teamCoreSeats": "Core users {used} / {limit}",
-  "@teamCoreSeats": { "placeholders": { "used": { "type": "int" }, "limit": { "type": "int" } } },
+  "@teamCoreSeats": {
+    "placeholders": {
+      "used": {
+        "type": "int"
+      },
+      "limit": {
+        "type": "int"
+      }
+    }
+  },
   "teamCoreSeatsUnlimited": "Core users {used} / unlimited",
-  "@teamCoreSeatsUnlimited": { "placeholders": { "used": { "type": "int" } } },
+  "@teamCoreSeatsUnlimited": {
+    "placeholders": {
+      "used": {
+        "type": "int"
+      }
+    }
+  },
   "membersSection": "Members",
   "invitePendingSection": "Waiting to join",
   "actionInvite": "Invite",
@@ -268,11 +408,16 @@
   "actionRemove": "Remove from firm",
   "actionCancelInvite": "Cancel invite",
   "confirmRemoveTitle": "Remove {name}?",
-  "@confirmRemoveTitle": { "placeholders": { "name": { "type": "String" } } },
+  "@confirmRemoveTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "confirmRemoveBody": "They lose access to this firm straight away.",
   "rolePermissionsTitle": "Role permissions",
   "rolePermissionsBody": "Admins always have every permission.",
-
   "statusTrial": "Trial",
   "statusActive": "Active",
   "statusPastDue": "Past due",
@@ -287,25 +432,70 @@
   "ownerColMembers": "Members",
   "ownerColProjects": "Projects",
   "ownerProjectsShort": "{count, plural, =1{1 project} other{{count} projects}}",
-  "@ownerProjectsShort": { "placeholders": { "count": { "type": "int" } } },
+  "@ownerProjectsShort": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "projectsSeats": "Projects {used} / {limit}",
-  "@projectsSeats": { "placeholders": { "used": { "type": "int" }, "limit": { "type": "int" } } },
+  "@projectsSeats": {
+    "placeholders": {
+      "used": {
+        "type": "int"
+      },
+      "limit": {
+        "type": "int"
+      }
+    }
+  },
   "projectsSeatsUnlimited": "Projects {used} / unlimited",
-  "@projectsSeatsUnlimited": { "placeholders": { "used": { "type": "int" } } },
+  "@projectsSeatsUnlimited": {
+    "placeholders": {
+      "used": {
+        "type": "int"
+      }
+    }
+  },
   "ownerColStorage": "Storage (MB)",
   "ownerColOwner": "Owner",
   "ownerColCreated": "Created",
   "ownerColTrialEnds": "Trial ends",
   "ownerCoreUsersShort": "{count, plural, =1{1 core user} other{{count} core users}}",
-  "@ownerCoreUsersShort": { "placeholders": { "count": { "type": "int" } } },
+  "@ownerCoreUsersShort": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "ownerTrialEnds": "Trial ends {date}",
-  "@ownerTrialEnds": { "placeholders": { "date": { "type": "String" } } },
+  "@ownerTrialEnds": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
   "ownerExtendTrial": "Extend trial",
   "ownerDays": "{days} days",
-  "@ownerDays": { "placeholders": { "days": { "type": "int" } } },
+  "@ownerDays": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
   "ownerSetStatus": "Set status",
   "ownerConfirmStatusTitle": "Change status to {status}?",
-  "@ownerConfirmStatusTitle": { "placeholders": { "status": { "type": "String" } } },
+  "@ownerConfirmStatusTitle": {
+    "placeholders": {
+      "status": {
+        "type": "String"
+      }
+    }
+  },
   "ownerConfirmStatusBody": "This changes what the firm can do straight away.",
   "ownerChangePlan": "Plan and extras",
   "ownerExtraUsers": "Extra core users",
@@ -324,13 +514,49 @@
   "importSheet": "Sheet",
   "importHeaderRow": "Header row",
   "importRowN": "Row {n}",
-  "@importRowN": {"placeholders": {"n": {"type": "int"}}},
+  "@importRowN": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
   "importNotUsed": "— not used —",
   "importRequiredHint": "* required",
   "importPreview": "Preview",
   "importNoRows": "No rows to import yet. Match the columns above.",
   "importRowsButton": "{count, plural, =1{Import 1 row} other{Import {count} rows}}",
-  "@importRowsButton": {"placeholders": {"count": {"type": "int"}}},
+  "@importRowsButton": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "importDone": "{count, plural, =0{Nothing new imported.} =1{Imported 1 row.} other{Imported {count} rows.}}",
-  "@importDone": {"placeholders": {"count": {"type": "int"}}}
+  "@importDone": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "itemName": "Name",
+  "itemUnit": "Unit",
+  "itemCode": "Code",
+  "itemBrand": "Brand",
+  "itemSize": "Size",
+  "itemColour": "Colour",
+  "itemCategory": "Category",
+  "itemRate": "Rate (₹)",
+  "catalogueSearchHint": "Search name, code, brand, size…",
+  "catalogueAdd": "Add item",
+  "catalogueMerge": "Merge duplicates",
+  "catalogueMergeHelp": "Pick the item to keep, then tick its duplicates. Their requests, stock and minimums move to the kept item.",
+  "catalogueMergeKeep": "Keep",
+  "catalogueMergeTake": "Merge",
+  "catalogueMergeConfirm": "Merge",
+  "catalogueEmpty": "No items yet. Add one or import a spreadsheet.",
+  "catalogueItemNew": "New item",
+  "catalogueItemEdit": "Edit item"
 }

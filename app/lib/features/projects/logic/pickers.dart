@@ -63,6 +63,18 @@ class Pickers {
     return PickedFile(name: f.name, bytes: await f.readAsBytes(), mime: mimeForName(f.name));
   }
 
+  /// An .xlsx workbook, for imports.
+  Future<PickedFile?> spreadsheet() async {
+    final files = await FilePicker.pickFiles(type: FileType.custom, allowedExtensions: const ['xlsx']);
+    if (files.isEmpty) return null;
+    final f = files.first;
+    return PickedFile(name: f.name, bytes: await f.readAsBytes(), mime: mimeForName(f.name));
+  }
+
+  /// Asks where to save [bytes] (a download on the web). False when the person cancels.
+  Future<bool> saveFile(String fileName, Uint8List bytes, String mimeType) async =>
+      await FilePicker.saveFile(fileName: fileName, bytes: bytes, mimeType: mimeType) != null;
+
   /// Size before reading the whole file, so oversized files can be refused early.
   Future<int?> sizeOf(PlatformFile f) => f.length();
 }

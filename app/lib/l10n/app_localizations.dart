@@ -1839,6 +1839,114 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count, plural, =0{Nothing new imported.} =1{Imported 1 row.} other{Imported {count} rows.}}'**
   String importDone(int count);
+
+  /// No description provided for @itemName.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get itemName;
+
+  /// No description provided for @itemUnit.
+  ///
+  /// In en, this message translates to:
+  /// **'Unit'**
+  String get itemUnit;
+
+  /// No description provided for @itemCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Code'**
+  String get itemCode;
+
+  /// No description provided for @itemBrand.
+  ///
+  /// In en, this message translates to:
+  /// **'Brand'**
+  String get itemBrand;
+
+  /// No description provided for @itemSize.
+  ///
+  /// In en, this message translates to:
+  /// **'Size'**
+  String get itemSize;
+
+  /// No description provided for @itemColour.
+  ///
+  /// In en, this message translates to:
+  /// **'Colour'**
+  String get itemColour;
+
+  /// No description provided for @itemCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'Category'**
+  String get itemCategory;
+
+  /// No description provided for @itemRate.
+  ///
+  /// In en, this message translates to:
+  /// **'Rate (₹)'**
+  String get itemRate;
+
+  /// No description provided for @catalogueSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search name, code, brand, size…'**
+  String get catalogueSearchHint;
+
+  /// No description provided for @catalogueAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add item'**
+  String get catalogueAdd;
+
+  /// No description provided for @catalogueMerge.
+  ///
+  /// In en, this message translates to:
+  /// **'Merge duplicates'**
+  String get catalogueMerge;
+
+  /// No description provided for @catalogueMergeHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick the item to keep, then tick its duplicates. Their requests, stock and minimums move to the kept item.'**
+  String get catalogueMergeHelp;
+
+  /// No description provided for @catalogueMergeKeep.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep'**
+  String get catalogueMergeKeep;
+
+  /// No description provided for @catalogueMergeTake.
+  ///
+  /// In en, this message translates to:
+  /// **'Merge'**
+  String get catalogueMergeTake;
+
+  /// No description provided for @catalogueMergeConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Merge'**
+  String get catalogueMergeConfirm;
+
+  /// No description provided for @catalogueEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No items yet. Add one or import a spreadsheet.'**
+  String get catalogueEmpty;
+
+  /// No description provided for @catalogueItemNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New item'**
+  String get catalogueItemNew;
+
+  /// No description provided for @catalogueItemEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit item'**
+  String get catalogueItemEdit;
 }
 
 class _AppLocalizationsDelegate
