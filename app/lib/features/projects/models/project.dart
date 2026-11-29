@@ -158,6 +158,7 @@ class ProjectDetail {
     required this.pctComplete,
     required this.health,
     required this.canManage,
+    this.canViewMoney = true,
     required this.members,
     required this.phases,
   });
@@ -184,6 +185,7 @@ class ProjectDetail {
         pctComplete: j['pct_complete'] as int,
         health: Health.fromDb(j['health'] as String),
         canManage: j['can_manage'] as bool,
+        canViewMoney: (j['can_view_money'] as bool?) ?? false,
         members: [for (final m in (j['members'] as List? ?? const [])) ProjectMember.fromJson(m as Map<String, dynamic>)],
         phases: [for (final p in (j['phases'] as List? ?? const [])) Phase.fromJson(p as Map<String, dynamic>)],
       );
@@ -196,6 +198,9 @@ class ProjectDetail {
   final int pctComplete;
   final Health health;
   final bool canManage;
+
+  /// Budget and variation amounts are visible (managers, or roles with money.view).
+  final bool canViewMoney;
   final List<ProjectMember> members;
   final List<Phase> phases;
 

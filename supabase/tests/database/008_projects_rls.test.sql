@@ -77,9 +77,9 @@ select ok(
   exists (select 1 from public.project_phases) and exists (select 1 from public.activities)
   and exists (select 1 from public.activity_dependencies) and exists (select 1 from public.activity_updates)
   and exists (select 1 from public.snags) and exists (select 1 from public.issues)
-  and exists (select 1 from public.variations) and exists (select 1 from public.project_files)
+  and exists (select 1 from public.project_files)
   and exists (select 1 from public.project_comments) and exists (select 1 from public.project_members),
-  'SE1 sees P1 rows in every project table');
+  'SE1 sees P1 rows in every project table (variations need money.view, see 015)');
 
 -- Review Focus #1: not on the project → nothing.
 select tests.authenticate_as(tests.get_user_id('se2@f.in'));

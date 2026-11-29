@@ -56,8 +56,10 @@ ProjectSummary fakeSummary(String id, String name,
       openSnags: 0,
     );
 
-ProjectDetail fakeDetail({List<Phase>? phases, bool canManage = true, ProjectStatus status = ProjectStatus.active}) =>
+ProjectDetail fakeDetail(
+        {List<Phase>? phases, bool canManage = true, bool canViewMoney = true, ProjectStatus status = ProjectStatus.active}) =>
     ProjectDetail(
+      canViewMoney: canViewMoney,
       id: 'p1',
       firmId: 'f1',
       name: 'Sharma Residence',

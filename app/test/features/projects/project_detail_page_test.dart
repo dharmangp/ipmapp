@@ -38,4 +38,22 @@ void main() {
     await tester.pumpAndSettle();
     expect(selected(), ProjectTab.team.index);
   });
+
+  testWidgets('people without money access do not get the Variations tab', (tester) async {
+    final repo = FakeProjectsRepository()..detail = fakeDetail(canManage: false, canViewMoney: false);
+    await pumpRouted(
+      tester,
+      initial: '/projects/p1?tab=plan',
+      size: const Size(1200, 900),
+      routes: [
+        GoRoute(
+          path: '/projects/:id',
+          builder: (_, s) => Scaffold(body: ProjectDetailPage(projectId: s.pathParameters['id']!)),
+        ),
+      ],
+      overrides: [projectsRepositoryProvider.overrideWithValue(repo)],
+    );
+    expect(find.byKey(const Key('tab.variations')), findsNothing);
+    expect(find.byKey(const Key('tab.snags')), findsOneWidget);
+  });
 }

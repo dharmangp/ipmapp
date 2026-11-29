@@ -42,7 +42,10 @@ class ProjectDetailPage extends ConsumerWidget {
     final p = detail.value;
     if (p == null) return const Center(child: CircularProgressIndicator());
 
-    final tabs = [for (final t in ProjectTab.values) if (t != ProjectTab.settings || p.canManage) t];
+    final tabs = [
+      for (final t in ProjectTab.values)
+        if ((t != ProjectTab.settings || p.canManage) && (t != ProjectTab.variations || p.canViewMoney)) t,
+    ];
     final index = tabs.indexOf(tab).clamp(0, tabs.length - 1);
     void go(ProjectTab t) => context.go('/projects/$projectId?tab=${t.name}');
 
