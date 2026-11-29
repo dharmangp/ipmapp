@@ -628,5 +628,157 @@
       }
     }
   },
-  "progressOrderMaterial": "Order material"
+  "progressOrderMaterial": "Order material",
+  "navMaterials": "Materials",
+  "actionOpen": "Open",
+  "actionBack": "Back",
+  "materialsTabRequests": "Requests",
+  "materialsTabApprovals": "Approvals",
+  "materialsTabCatalogue": "Catalogue",
+  "requestNewShort": "New request",
+  "requestTitle": "Material request",
+  "requestFilterAll": "All",
+  "requestFilterMine": "Mine",
+  "requestFilterToApprove": "To approve",
+  "requestFilterToBuy": "To buy",
+  "requestFilterDeliveries": "My deliveries",
+  "requestListEmpty": "No requests here.",
+  "requestLineCount": "{count, plural, =0{no items} =1{1 item} other{{count} items}}",
+  "@requestLineCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "requestWaitingDays": "{days, plural, =1{Waiting 1 day} other{Waiting {days} days}}",
+  "@requestWaitingDays": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "requestEdit": "Edit",
+  "requestApprove": "Approve",
+  "requestReject": "Reject",
+  "requestAssign": "Assign rider and vendors",
+  "requestPickedUp": "Picked up",
+  "requestDeliver": "Record delivery",
+  "requestBill": "Record bill",
+  "requestVerify": "Verify",
+  "requestCancel": "Cancel request",
+  "requestCancelTitle": "Cancel {number}?",
+  "@requestCancelTitle": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "requestRejectTitle": "Reject request",
+  "requestRejectReason": "Reason",
+  "requestPhotoKind": "Photo request",
+  "requestRaisedBy": "Raised by {name}",
+  "@requestRaisedBy": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "requestRider": "Rider: {name}",
+  "@requestRider": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "requestBalanceOf": "Balance of {number}",
+  "@requestBalanceOf": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "requestRejectedBecause": "Rejected: {reason}",
+  "@requestRejectedBecause": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "requestRateWrong": "Rate marked wrong",
+  "requestRateOk": "Rate OK",
+  "requestRateWrongShort": "Wrong",
+  "requestVendor": "Vendor: {name}",
+  "@requestVendor": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "requestUnavailable": "Not available",
+  "requestUnavailableShort": "Unavailable",
+  "requestDelivered": "Delivered: {qty}",
+  "@requestDelivered": {
+    "placeholders": {
+      "qty": {
+        "type": "String"
+      }
+    }
+  },
+  "requestOrdered": "Ordered {qty}",
+  "@requestOrdered": {
+    "placeholders": {
+      "qty": {
+        "type": "String"
+      }
+    }
+  },
+  "requestArrived": "Arrived",
+  "requestNoLines": "No items yet. An approver adds them from the photo.",
+  "requestFiles": "Photos and bills",
+  "requestFilePhoto": "Photo",
+  "requestFileDelivery": "Delivery photo",
+  "requestFileBill": "Bill",
+  "requestApproveTitle": "Approve {number}",
+  "@requestApproveTitle": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "requestApproveHelp": "Mark any rate that looks wrong. The purchase manager sees the mark.",
+  "requestRiderLabel": "Rider",
+  "requestVendorFor": "Vendor for {item}",
+  "@requestVendorFor": {
+    "placeholders": {
+      "item": {
+        "type": "String"
+      }
+    }
+  },
+  "requestNoVendor": "No vendor yet",
+  "vendorNew": "New vendor",
+  "vendorName": "Vendor name",
+  "requestDeliverHelp": "Enter what arrived. Anything short or unavailable becomes a new draft for the balance.",
+  "requestDeliveryPhoto": "Delivery photo *",
+  "requestBillPhoto": "Bill photo *",
+  "requestBalanceSaved": "{count, plural, =1{Balance of 1 line saved as a new draft {number}} other{Balance of {count} lines saved as a new draft {number}}}",
+  "@requestBalanceSaved": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "number": {
+        "type": "String"
+      }
+    }
+  }
 }

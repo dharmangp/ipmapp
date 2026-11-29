@@ -23,6 +23,8 @@ class AppShell extends ConsumerWidget {
       ('/', NavDestination(icon: Icons.home_outlined, selectedIcon: Icons.home, label: l10n.navHome)),
       ('/projects',
           NavDestination(icon: Icons.architecture_outlined, selectedIcon: Icons.architecture, label: l10n.navProjects)),
+      ('/materials',
+          NavDestination(icon: Icons.inventory_2_outlined, selectedIcon: Icons.inventory_2, label: l10n.navMaterials)),
       ('/team', NavDestination(icon: Icons.group_outlined, selectedIcon: Icons.group, label: l10n.navTeam)),
       if (session.isPlatformAdmin)
         ('/owner',

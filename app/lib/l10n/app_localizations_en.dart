@@ -1240,4 +1240,226 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get progressOrderMaterial => 'Order material';
+
+  @override
+  String get navMaterials => 'Materials';
+
+  @override
+  String get actionOpen => 'Open';
+
+  @override
+  String get actionBack => 'Back';
+
+  @override
+  String get materialsTabRequests => 'Requests';
+
+  @override
+  String get materialsTabApprovals => 'Approvals';
+
+  @override
+  String get materialsTabCatalogue => 'Catalogue';
+
+  @override
+  String get requestNewShort => 'New request';
+
+  @override
+  String get requestTitle => 'Material request';
+
+  @override
+  String get requestFilterAll => 'All';
+
+  @override
+  String get requestFilterMine => 'Mine';
+
+  @override
+  String get requestFilterToApprove => 'To approve';
+
+  @override
+  String get requestFilterToBuy => 'To buy';
+
+  @override
+  String get requestFilterDeliveries => 'My deliveries';
+
+  @override
+  String get requestListEmpty => 'No requests here.';
+
+  @override
+  String requestLineCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count items',
+      one: '1 item',
+      zero: 'no items',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String requestWaitingDays(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'Waiting $days days',
+      one: 'Waiting 1 day',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get requestEdit => 'Edit';
+
+  @override
+  String get requestApprove => 'Approve';
+
+  @override
+  String get requestReject => 'Reject';
+
+  @override
+  String get requestAssign => 'Assign rider and vendors';
+
+  @override
+  String get requestPickedUp => 'Picked up';
+
+  @override
+  String get requestDeliver => 'Record delivery';
+
+  @override
+  String get requestBill => 'Record bill';
+
+  @override
+  String get requestVerify => 'Verify';
+
+  @override
+  String get requestCancel => 'Cancel request';
+
+  @override
+  String requestCancelTitle(String number) {
+    return 'Cancel $number?';
+  }
+
+  @override
+  String get requestRejectTitle => 'Reject request';
+
+  @override
+  String get requestRejectReason => 'Reason';
+
+  @override
+  String get requestPhotoKind => 'Photo request';
+
+  @override
+  String requestRaisedBy(String name) {
+    return 'Raised by $name';
+  }
+
+  @override
+  String requestRider(String name) {
+    return 'Rider: $name';
+  }
+
+  @override
+  String requestBalanceOf(String number) {
+    return 'Balance of $number';
+  }
+
+  @override
+  String requestRejectedBecause(String reason) {
+    return 'Rejected: $reason';
+  }
+
+  @override
+  String get requestRateWrong => 'Rate marked wrong';
+
+  @override
+  String get requestRateOk => 'Rate OK';
+
+  @override
+  String get requestRateWrongShort => 'Wrong';
+
+  @override
+  String requestVendor(String name) {
+    return 'Vendor: $name';
+  }
+
+  @override
+  String get requestUnavailable => 'Not available';
+
+  @override
+  String get requestUnavailableShort => 'Unavailable';
+
+  @override
+  String requestDelivered(String qty) {
+    return 'Delivered: $qty';
+  }
+
+  @override
+  String requestOrdered(String qty) {
+    return 'Ordered $qty';
+  }
+
+  @override
+  String get requestArrived => 'Arrived';
+
+  @override
+  String get requestNoLines =>
+      'No items yet. An approver adds them from the photo.';
+
+  @override
+  String get requestFiles => 'Photos and bills';
+
+  @override
+  String get requestFilePhoto => 'Photo';
+
+  @override
+  String get requestFileDelivery => 'Delivery photo';
+
+  @override
+  String get requestFileBill => 'Bill';
+
+  @override
+  String requestApproveTitle(String number) {
+    return 'Approve $number';
+  }
+
+  @override
+  String get requestApproveHelp =>
+      'Mark any rate that looks wrong. The purchase manager sees the mark.';
+
+  @override
+  String get requestRiderLabel => 'Rider';
+
+  @override
+  String requestVendorFor(String item) {
+    return 'Vendor for $item';
+  }
+
+  @override
+  String get requestNoVendor => 'No vendor yet';
+
+  @override
+  String get vendorNew => 'New vendor';
+
+  @override
+  String get vendorName => 'Vendor name';
+
+  @override
+  String get requestDeliverHelp =>
+      'Enter what arrived. Anything short or unavailable becomes a new draft for the balance.';
+
+  @override
+  String get requestDeliveryPhoto => 'Delivery photo *';
+
+  @override
+  String get requestBillPhoto => 'Bill photo *';
+
+  @override
+  String requestBalanceSaved(int count, String number) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Balance of $count lines saved as a new draft $number',
+      one: 'Balance of 1 line saved as a new draft $number',
+    );
+    return '$_temp0';
+  }
 }

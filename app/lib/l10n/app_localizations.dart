@@ -2223,6 +2223,354 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Order material'**
   String get progressOrderMaterial;
+
+  /// No description provided for @navMaterials.
+  ///
+  /// In en, this message translates to:
+  /// **'Materials'**
+  String get navMaterials;
+
+  /// No description provided for @actionOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Open'**
+  String get actionOpen;
+
+  /// No description provided for @actionBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Back'**
+  String get actionBack;
+
+  /// No description provided for @materialsTabRequests.
+  ///
+  /// In en, this message translates to:
+  /// **'Requests'**
+  String get materialsTabRequests;
+
+  /// No description provided for @materialsTabApprovals.
+  ///
+  /// In en, this message translates to:
+  /// **'Approvals'**
+  String get materialsTabApprovals;
+
+  /// No description provided for @materialsTabCatalogue.
+  ///
+  /// In en, this message translates to:
+  /// **'Catalogue'**
+  String get materialsTabCatalogue;
+
+  /// No description provided for @requestNewShort.
+  ///
+  /// In en, this message translates to:
+  /// **'New request'**
+  String get requestNewShort;
+
+  /// No description provided for @requestTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Material request'**
+  String get requestTitle;
+
+  /// No description provided for @requestFilterAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get requestFilterAll;
+
+  /// No description provided for @requestFilterMine.
+  ///
+  /// In en, this message translates to:
+  /// **'Mine'**
+  String get requestFilterMine;
+
+  /// No description provided for @requestFilterToApprove.
+  ///
+  /// In en, this message translates to:
+  /// **'To approve'**
+  String get requestFilterToApprove;
+
+  /// No description provided for @requestFilterToBuy.
+  ///
+  /// In en, this message translates to:
+  /// **'To buy'**
+  String get requestFilterToBuy;
+
+  /// No description provided for @requestFilterDeliveries.
+  ///
+  /// In en, this message translates to:
+  /// **'My deliveries'**
+  String get requestFilterDeliveries;
+
+  /// No description provided for @requestListEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No requests here.'**
+  String get requestListEmpty;
+
+  /// No description provided for @requestLineCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{no items} =1{1 item} other{{count} items}}'**
+  String requestLineCount(int count);
+
+  /// No description provided for @requestWaitingDays.
+  ///
+  /// In en, this message translates to:
+  /// **'{days, plural, =1{Waiting 1 day} other{Waiting {days} days}}'**
+  String requestWaitingDays(int days);
+
+  /// No description provided for @requestEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get requestEdit;
+
+  /// No description provided for @requestApprove.
+  ///
+  /// In en, this message translates to:
+  /// **'Approve'**
+  String get requestApprove;
+
+  /// No description provided for @requestReject.
+  ///
+  /// In en, this message translates to:
+  /// **'Reject'**
+  String get requestReject;
+
+  /// No description provided for @requestAssign.
+  ///
+  /// In en, this message translates to:
+  /// **'Assign rider and vendors'**
+  String get requestAssign;
+
+  /// No description provided for @requestPickedUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Picked up'**
+  String get requestPickedUp;
+
+  /// No description provided for @requestDeliver.
+  ///
+  /// In en, this message translates to:
+  /// **'Record delivery'**
+  String get requestDeliver;
+
+  /// No description provided for @requestBill.
+  ///
+  /// In en, this message translates to:
+  /// **'Record bill'**
+  String get requestBill;
+
+  /// No description provided for @requestVerify.
+  ///
+  /// In en, this message translates to:
+  /// **'Verify'**
+  String get requestVerify;
+
+  /// No description provided for @requestCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel request'**
+  String get requestCancel;
+
+  /// No description provided for @requestCancelTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel {number}?'**
+  String requestCancelTitle(String number);
+
+  /// No description provided for @requestRejectTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Reject request'**
+  String get requestRejectTitle;
+
+  /// No description provided for @requestRejectReason.
+  ///
+  /// In en, this message translates to:
+  /// **'Reason'**
+  String get requestRejectReason;
+
+  /// No description provided for @requestPhotoKind.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo request'**
+  String get requestPhotoKind;
+
+  /// No description provided for @requestRaisedBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Raised by {name}'**
+  String requestRaisedBy(String name);
+
+  /// No description provided for @requestRider.
+  ///
+  /// In en, this message translates to:
+  /// **'Rider: {name}'**
+  String requestRider(String name);
+
+  /// No description provided for @requestBalanceOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Balance of {number}'**
+  String requestBalanceOf(String number);
+
+  /// No description provided for @requestRejectedBecause.
+  ///
+  /// In en, this message translates to:
+  /// **'Rejected: {reason}'**
+  String requestRejectedBecause(String reason);
+
+  /// No description provided for @requestRateWrong.
+  ///
+  /// In en, this message translates to:
+  /// **'Rate marked wrong'**
+  String get requestRateWrong;
+
+  /// No description provided for @requestRateOk.
+  ///
+  /// In en, this message translates to:
+  /// **'Rate OK'**
+  String get requestRateOk;
+
+  /// No description provided for @requestRateWrongShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Wrong'**
+  String get requestRateWrongShort;
+
+  /// No description provided for @requestVendor.
+  ///
+  /// In en, this message translates to:
+  /// **'Vendor: {name}'**
+  String requestVendor(String name);
+
+  /// No description provided for @requestUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Not available'**
+  String get requestUnavailable;
+
+  /// No description provided for @requestUnavailableShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Unavailable'**
+  String get requestUnavailableShort;
+
+  /// No description provided for @requestDelivered.
+  ///
+  /// In en, this message translates to:
+  /// **'Delivered: {qty}'**
+  String requestDelivered(String qty);
+
+  /// No description provided for @requestOrdered.
+  ///
+  /// In en, this message translates to:
+  /// **'Ordered {qty}'**
+  String requestOrdered(String qty);
+
+  /// No description provided for @requestArrived.
+  ///
+  /// In en, this message translates to:
+  /// **'Arrived'**
+  String get requestArrived;
+
+  /// No description provided for @requestNoLines.
+  ///
+  /// In en, this message translates to:
+  /// **'No items yet. An approver adds them from the photo.'**
+  String get requestNoLines;
+
+  /// No description provided for @requestFiles.
+  ///
+  /// In en, this message translates to:
+  /// **'Photos and bills'**
+  String get requestFiles;
+
+  /// No description provided for @requestFilePhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo'**
+  String get requestFilePhoto;
+
+  /// No description provided for @requestFileDelivery.
+  ///
+  /// In en, this message translates to:
+  /// **'Delivery photo'**
+  String get requestFileDelivery;
+
+  /// No description provided for @requestFileBill.
+  ///
+  /// In en, this message translates to:
+  /// **'Bill'**
+  String get requestFileBill;
+
+  /// No description provided for @requestApproveTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Approve {number}'**
+  String requestApproveTitle(String number);
+
+  /// No description provided for @requestApproveHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark any rate that looks wrong. The purchase manager sees the mark.'**
+  String get requestApproveHelp;
+
+  /// No description provided for @requestRiderLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Rider'**
+  String get requestRiderLabel;
+
+  /// No description provided for @requestVendorFor.
+  ///
+  /// In en, this message translates to:
+  /// **'Vendor for {item}'**
+  String requestVendorFor(String item);
+
+  /// No description provided for @requestNoVendor.
+  ///
+  /// In en, this message translates to:
+  /// **'No vendor yet'**
+  String get requestNoVendor;
+
+  /// No description provided for @vendorNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New vendor'**
+  String get vendorNew;
+
+  /// No description provided for @vendorName.
+  ///
+  /// In en, this message translates to:
+  /// **'Vendor name'**
+  String get vendorName;
+
+  /// No description provided for @requestDeliverHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter what arrived. Anything short or unavailable becomes a new draft for the balance.'**
+  String get requestDeliverHelp;
+
+  /// No description provided for @requestDeliveryPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Delivery photo *'**
+  String get requestDeliveryPhoto;
+
+  /// No description provided for @requestBillPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Bill photo *'**
+  String get requestBillPhoto;
+
+  /// No description provided for @requestBalanceSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Balance of 1 line saved as a new draft {number}} other{Balance of {count} lines saved as a new draft {number}}}'**
+  String requestBalanceSaved(int count, String number);
 }
 
 class _AppLocalizationsDelegate
