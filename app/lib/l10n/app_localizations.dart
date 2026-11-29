@@ -2727,6 +2727,354 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{item}: history'**
   String stockTimelineTitle(String item);
+
+  /// No description provided for @ffeCatFurniture.
+  ///
+  /// In en, this message translates to:
+  /// **'Furniture'**
+  String get ffeCatFurniture;
+
+  /// No description provided for @ffeCatFixture.
+  ///
+  /// In en, this message translates to:
+  /// **'Fixture'**
+  String get ffeCatFixture;
+
+  /// No description provided for @ffeCatFinish.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish'**
+  String get ffeCatFinish;
+
+  /// No description provided for @ffeCatAppliance.
+  ///
+  /// In en, this message translates to:
+  /// **'Appliance'**
+  String get ffeCatAppliance;
+
+  /// No description provided for @ffeCatSoftFurnishing.
+  ///
+  /// In en, this message translates to:
+  /// **'Soft furnishing'**
+  String get ffeCatSoftFurnishing;
+
+  /// No description provided for @ffeCatLighting.
+  ///
+  /// In en, this message translates to:
+  /// **'Lighting'**
+  String get ffeCatLighting;
+
+  /// No description provided for @ffeCatSanitaryware.
+  ///
+  /// In en, this message translates to:
+  /// **'Sanitaryware'**
+  String get ffeCatSanitaryware;
+
+  /// No description provided for @ffeSupplyInHouse.
+  ///
+  /// In en, this message translates to:
+  /// **'Made in-house'**
+  String get ffeSupplyInHouse;
+
+  /// No description provided for @ffeSupplyBought.
+  ///
+  /// In en, this message translates to:
+  /// **'Bought'**
+  String get ffeSupplyBought;
+
+  /// No description provided for @ffeSupplyClient.
+  ///
+  /// In en, this message translates to:
+  /// **'Client supplied'**
+  String get ffeSupplyClient;
+
+  /// No description provided for @ffeStatusSpecified.
+  ///
+  /// In en, this message translates to:
+  /// **'Specified'**
+  String get ffeStatusSpecified;
+
+  /// No description provided for @ffeStatusAwaitingApproval.
+  ///
+  /// In en, this message translates to:
+  /// **'Awaiting Approval'**
+  String get ffeStatusAwaitingApproval;
+
+  /// No description provided for @ffeStatusApproved.
+  ///
+  /// In en, this message translates to:
+  /// **'Approved'**
+  String get ffeStatusApproved;
+
+  /// No description provided for @ffeStatusOrdered.
+  ///
+  /// In en, this message translates to:
+  /// **'Ordered'**
+  String get ffeStatusOrdered;
+
+  /// No description provided for @ffeStatusDelivered.
+  ///
+  /// In en, this message translates to:
+  /// **'Delivered'**
+  String get ffeStatusDelivered;
+
+  /// No description provided for @ffeStatusInstalled.
+  ///
+  /// In en, this message translates to:
+  /// **'Installed'**
+  String get ffeStatusInstalled;
+
+  /// No description provided for @ffeColRoom.
+  ///
+  /// In en, this message translates to:
+  /// **'Room'**
+  String get ffeColRoom;
+
+  /// No description provided for @ffeColItem.
+  ///
+  /// In en, this message translates to:
+  /// **'Item'**
+  String get ffeColItem;
+
+  /// No description provided for @ffeColCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'Category'**
+  String get ffeColCategory;
+
+  /// No description provided for @ffeColSize.
+  ///
+  /// In en, this message translates to:
+  /// **'Size'**
+  String get ffeColSize;
+
+  /// No description provided for @ffeColMaterial.
+  ///
+  /// In en, this message translates to:
+  /// **'Material'**
+  String get ffeColMaterial;
+
+  /// No description provided for @ffeColFinish.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish'**
+  String get ffeColFinish;
+
+  /// No description provided for @ffeColColour.
+  ///
+  /// In en, this message translates to:
+  /// **'Colour/Shade'**
+  String get ffeColColour;
+
+  /// No description provided for @ffeColBrand.
+  ///
+  /// In en, this message translates to:
+  /// **'Brand'**
+  String get ffeColBrand;
+
+  /// No description provided for @ffeColModel.
+  ///
+  /// In en, this message translates to:
+  /// **'Model'**
+  String get ffeColModel;
+
+  /// No description provided for @ffeColQty.
+  ///
+  /// In en, this message translates to:
+  /// **'Qty'**
+  String get ffeColQty;
+
+  /// No description provided for @ffeColUnit.
+  ///
+  /// In en, this message translates to:
+  /// **'Unit'**
+  String get ffeColUnit;
+
+  /// No description provided for @ffeColSupply.
+  ///
+  /// In en, this message translates to:
+  /// **'Supply'**
+  String get ffeColSupply;
+
+  /// No description provided for @ffeColVendor.
+  ///
+  /// In en, this message translates to:
+  /// **'Vendor'**
+  String get ffeColVendor;
+
+  /// No description provided for @ffeColBudgetRate.
+  ///
+  /// In en, this message translates to:
+  /// **'Budget rate'**
+  String get ffeColBudgetRate;
+
+  /// No description provided for @ffeColActualRate.
+  ///
+  /// In en, this message translates to:
+  /// **'Actual rate'**
+  String get ffeColActualRate;
+
+  /// No description provided for @ffeColStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Status'**
+  String get ffeColStatus;
+
+  /// No description provided for @ffeColSpec.
+  ///
+  /// In en, this message translates to:
+  /// **'Specification'**
+  String get ffeColSpec;
+
+  /// No description provided for @ffeColBudgetTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Budget'**
+  String get ffeColBudgetTotal;
+
+  /// No description provided for @ffePdfTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{project} · FF&E schedule'**
+  String ffePdfTitle(String project);
+
+  /// No description provided for @ffePdfTitleRoom.
+  ///
+  /// In en, this message translates to:
+  /// **'{project} · FF&E schedule · {room}'**
+  String ffePdfTitleRoom(String project, String room);
+
+  /// No description provided for @ffeBudgetShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Budget {amount}'**
+  String ffeBudgetShort(String amount);
+
+  /// No description provided for @ffeActualShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Actual {amount}'**
+  String ffeActualShort(String amount);
+
+  /// No description provided for @ffeBudgetTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Total budget {amount}'**
+  String ffeBudgetTotal(String amount);
+
+  /// No description provided for @ffeRoomSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 item} other{{count} items}} · Budget {budget}'**
+  String ffeRoomSummary(int count, String budget);
+
+  /// No description provided for @ffeAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add item'**
+  String get ffeAdd;
+
+  /// No description provided for @ffeEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit item'**
+  String get ffeEdit;
+
+  /// No description provided for @ffeAddImage.
+  ///
+  /// In en, this message translates to:
+  /// **'Add reference image'**
+  String get ffeAddImage;
+
+  /// No description provided for @ffeReplaceImage.
+  ///
+  /// In en, this message translates to:
+  /// **'Replace image'**
+  String get ffeReplaceImage;
+
+  /// No description provided for @ffeLinkedActivities.
+  ///
+  /// In en, this message translates to:
+  /// **'Linked activities'**
+  String get ffeLinkedActivities;
+
+  /// No description provided for @ffeSelectToOrder.
+  ///
+  /// In en, this message translates to:
+  /// **'Select to order'**
+  String get ffeSelectToOrder;
+
+  /// No description provided for @ffeSelectHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Tick approved bought items to order them in one request.'**
+  String get ffeSelectHelp;
+
+  /// No description provided for @ffeOrderSelected.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{Order selected} other{Order selected ({count})}}'**
+  String ffeOrderSelected(int count);
+
+  /// No description provided for @ffeOrdered.
+  ///
+  /// In en, this message translates to:
+  /// **'Draft {number} created'**
+  String ffeOrdered(String number);
+
+  /// No description provided for @ffeExportExcel.
+  ///
+  /// In en, this message translates to:
+  /// **'Export Excel'**
+  String get ffeExportExcel;
+
+  /// No description provided for @ffePdf.
+  ///
+  /// In en, this message translates to:
+  /// **'PDF'**
+  String get ffePdf;
+
+  /// No description provided for @ffePdfWhole.
+  ///
+  /// In en, this message translates to:
+  /// **'Whole project'**
+  String get ffePdfWhole;
+
+  /// No description provided for @ffePdfRoom.
+  ///
+  /// In en, this message translates to:
+  /// **'Room: {room}'**
+  String ffePdfRoom(String room);
+
+  /// No description provided for @ffeSummaryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Budget vs actual'**
+  String get ffeSummaryTitle;
+
+  /// No description provided for @ffeEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No FF&E items yet. Add one or import a spreadsheet.'**
+  String get ffeEmpty;
+
+  /// No description provided for @ffeNoMatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing matches these filters.'**
+  String get ffeNoMatch;
+
+  /// No description provided for @ffeDeleteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete {name}?'**
+  String ffeDeleteTitle(String name);
+
+  /// No description provided for @ffeMarkAs.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark {status}'**
+  String ffeMarkAs(String status);
 }
 
 class _AppLocalizationsDelegate

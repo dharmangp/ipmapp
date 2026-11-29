@@ -848,5 +848,146 @@
         "type": "String"
       }
     }
+  },
+  "ffeCatFurniture": "Furniture",
+  "ffeCatFixture": "Fixture",
+  "ffeCatFinish": "Finish",
+  "ffeCatAppliance": "Appliance",
+  "ffeCatSoftFurnishing": "Soft furnishing",
+  "ffeCatLighting": "Lighting",
+  "ffeCatSanitaryware": "Sanitaryware",
+  "ffeSupplyInHouse": "Made in-house",
+  "ffeSupplyBought": "Bought",
+  "ffeSupplyClient": "Client supplied",
+  "ffeStatusSpecified": "Specified",
+  "ffeStatusAwaitingApproval": "Awaiting Approval",
+  "ffeStatusApproved": "Approved",
+  "ffeStatusOrdered": "Ordered",
+  "ffeStatusDelivered": "Delivered",
+  "ffeStatusInstalled": "Installed",
+  "ffeColRoom": "Room",
+  "ffeColItem": "Item",
+  "ffeColCategory": "Category",
+  "ffeColSize": "Size",
+  "ffeColMaterial": "Material",
+  "ffeColFinish": "Finish",
+  "ffeColColour": "Colour/Shade",
+  "ffeColBrand": "Brand",
+  "ffeColModel": "Model",
+  "ffeColQty": "Qty",
+  "ffeColUnit": "Unit",
+  "ffeColSupply": "Supply",
+  "ffeColVendor": "Vendor",
+  "ffeColBudgetRate": "Budget rate",
+  "ffeColActualRate": "Actual rate",
+  "ffeColStatus": "Status",
+  "ffeColSpec": "Specification",
+  "ffeColBudgetTotal": "Budget",
+  "ffePdfTitle": "{project} · FF&E schedule",
+  "@ffePdfTitle": {
+    "placeholders": {
+      "project": {
+        "type": "String"
+      }
+    }
+  },
+  "ffePdfTitleRoom": "{project} · FF&E schedule · {room}",
+  "@ffePdfTitleRoom": {
+    "placeholders": {
+      "project": {
+        "type": "String"
+      },
+      "room": {
+        "type": "String"
+      }
+    }
+  },
+  "ffeBudgetShort": "Budget {amount}",
+  "@ffeBudgetShort": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "ffeActualShort": "Actual {amount}",
+  "@ffeActualShort": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "ffeBudgetTotal": "Total budget {amount}",
+  "@ffeBudgetTotal": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "ffeRoomSummary": "{count, plural, =1{1 item} other{{count} items}} · Budget {budget}",
+  "@ffeRoomSummary": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "budget": {
+        "type": "String"
+      }
+    }
+  },
+  "ffeAdd": "Add item",
+  "ffeEdit": "Edit item",
+  "ffeAddImage": "Add reference image",
+  "ffeReplaceImage": "Replace image",
+  "ffeLinkedActivities": "Linked activities",
+  "ffeSelectToOrder": "Select to order",
+  "ffeSelectHelp": "Tick approved bought items to order them in one request.",
+  "ffeOrderSelected": "{count, plural, =0{Order selected} other{Order selected ({count})}}",
+  "@ffeOrderSelected": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ffeOrdered": "Draft {number} created",
+  "@ffeOrdered": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "ffeExportExcel": "Export Excel",
+  "ffePdf": "PDF",
+  "ffePdfWhole": "Whole project",
+  "ffePdfRoom": "Room: {room}",
+  "@ffePdfRoom": {
+    "placeholders": {
+      "room": {
+        "type": "String"
+      }
+    }
+  },
+  "ffeSummaryTitle": "Budget vs actual",
+  "ffeEmpty": "No FF&E items yet. Add one or import a spreadsheet.",
+  "ffeNoMatch": "Nothing matches these filters.",
+  "ffeDeleteTitle": "Delete {name}?",
+  "@ffeDeleteTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "ffeMarkAs": "Mark {status}",
+  "@ffeMarkAs": {
+    "placeholders": {
+      "status": {
+        "type": "String"
+      }
+    }
   }
 }

@@ -1558,4 +1558,213 @@ class AppLocalizationsEn extends AppLocalizations {
   String stockTimelineTitle(String item) {
     return '$item: history';
   }
+
+  @override
+  String get ffeCatFurniture => 'Furniture';
+
+  @override
+  String get ffeCatFixture => 'Fixture';
+
+  @override
+  String get ffeCatFinish => 'Finish';
+
+  @override
+  String get ffeCatAppliance => 'Appliance';
+
+  @override
+  String get ffeCatSoftFurnishing => 'Soft furnishing';
+
+  @override
+  String get ffeCatLighting => 'Lighting';
+
+  @override
+  String get ffeCatSanitaryware => 'Sanitaryware';
+
+  @override
+  String get ffeSupplyInHouse => 'Made in-house';
+
+  @override
+  String get ffeSupplyBought => 'Bought';
+
+  @override
+  String get ffeSupplyClient => 'Client supplied';
+
+  @override
+  String get ffeStatusSpecified => 'Specified';
+
+  @override
+  String get ffeStatusAwaitingApproval => 'Awaiting Approval';
+
+  @override
+  String get ffeStatusApproved => 'Approved';
+
+  @override
+  String get ffeStatusOrdered => 'Ordered';
+
+  @override
+  String get ffeStatusDelivered => 'Delivered';
+
+  @override
+  String get ffeStatusInstalled => 'Installed';
+
+  @override
+  String get ffeColRoom => 'Room';
+
+  @override
+  String get ffeColItem => 'Item';
+
+  @override
+  String get ffeColCategory => 'Category';
+
+  @override
+  String get ffeColSize => 'Size';
+
+  @override
+  String get ffeColMaterial => 'Material';
+
+  @override
+  String get ffeColFinish => 'Finish';
+
+  @override
+  String get ffeColColour => 'Colour/Shade';
+
+  @override
+  String get ffeColBrand => 'Brand';
+
+  @override
+  String get ffeColModel => 'Model';
+
+  @override
+  String get ffeColQty => 'Qty';
+
+  @override
+  String get ffeColUnit => 'Unit';
+
+  @override
+  String get ffeColSupply => 'Supply';
+
+  @override
+  String get ffeColVendor => 'Vendor';
+
+  @override
+  String get ffeColBudgetRate => 'Budget rate';
+
+  @override
+  String get ffeColActualRate => 'Actual rate';
+
+  @override
+  String get ffeColStatus => 'Status';
+
+  @override
+  String get ffeColSpec => 'Specification';
+
+  @override
+  String get ffeColBudgetTotal => 'Budget';
+
+  @override
+  String ffePdfTitle(String project) {
+    return '$project · FF&E schedule';
+  }
+
+  @override
+  String ffePdfTitleRoom(String project, String room) {
+    return '$project · FF&E schedule · $room';
+  }
+
+  @override
+  String ffeBudgetShort(String amount) {
+    return 'Budget $amount';
+  }
+
+  @override
+  String ffeActualShort(String amount) {
+    return 'Actual $amount';
+  }
+
+  @override
+  String ffeBudgetTotal(String amount) {
+    return 'Total budget $amount';
+  }
+
+  @override
+  String ffeRoomSummary(int count, String budget) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count items',
+      one: '1 item',
+    );
+    return '$_temp0 · Budget $budget';
+  }
+
+  @override
+  String get ffeAdd => 'Add item';
+
+  @override
+  String get ffeEdit => 'Edit item';
+
+  @override
+  String get ffeAddImage => 'Add reference image';
+
+  @override
+  String get ffeReplaceImage => 'Replace image';
+
+  @override
+  String get ffeLinkedActivities => 'Linked activities';
+
+  @override
+  String get ffeSelectToOrder => 'Select to order';
+
+  @override
+  String get ffeSelectHelp =>
+      'Tick approved bought items to order them in one request.';
+
+  @override
+  String ffeOrderSelected(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Order selected ($count)',
+      zero: 'Order selected',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String ffeOrdered(String number) {
+    return 'Draft $number created';
+  }
+
+  @override
+  String get ffeExportExcel => 'Export Excel';
+
+  @override
+  String get ffePdf => 'PDF';
+
+  @override
+  String get ffePdfWhole => 'Whole project';
+
+  @override
+  String ffePdfRoom(String room) {
+    return 'Room: $room';
+  }
+
+  @override
+  String get ffeSummaryTitle => 'Budget vs actual';
+
+  @override
+  String get ffeEmpty => 'No FF&E items yet. Add one or import a spreadsheet.';
+
+  @override
+  String get ffeNoMatch => 'Nothing matches these filters.';
+
+  @override
+  String ffeDeleteTitle(String name) {
+    return 'Delete $name?';
+  }
+
+  @override
+  String ffeMarkAs(String status) {
+    return 'Mark $status';
+  }
 }
