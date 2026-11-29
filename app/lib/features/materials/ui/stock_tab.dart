@@ -58,6 +58,7 @@ class _StockTabState extends ConsumerState<StockTab> {
         content: TextField(
           key: const Key('minimum.qty'),
           controller: c,
+          autofocus: true,
           keyboardType: const TextInputType.numberWithOptions(decimal: true),
           decoration: InputDecoration(labelText: l10n.stockMinimum, suffixText: level.unit, helperText: l10n.stockMinimumHelp),
         ),

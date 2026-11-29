@@ -106,7 +106,7 @@ class SupabaseMaterialsRepository implements MaterialsRepository {
   @override
   Future<List<CatalogItem>> listCatalog(String firmId) => guarded(() async {
         final rows =
-            await _client.from('catalog_items').select().eq('firm_id', firmId).eq('active', true).order('name');
+            await _client.from('catalog_items').select().eq('firm_id', firmId).eq('active', true).order('name', ascending: true);
         return [for (final r in rows) CatalogItem.fromJson(r)];
       });
 
@@ -124,7 +124,7 @@ class SupabaseMaterialsRepository implements MaterialsRepository {
 
   @override
   Future<List<Vendor>> listVendors(String firmId) => guarded(() async {
-        final rows = await _client.from('vendors').select().eq('firm_id', firmId).order('name');
+        final rows = await _client.from('vendors').select().eq('firm_id', firmId).order('name', ascending: true);
         return [for (final r in rows) Vendor.fromJson(r)];
       });
 
@@ -134,7 +134,7 @@ class SupabaseMaterialsRepository implements MaterialsRepository {
 
   @override
   Future<List<Store>> listStores(String firmId) => guarded(() async {
-        final rows = await _client.from('stores').select().eq('firm_id', firmId).order('name');
+        final rows = await _client.from('stores').select().eq('firm_id', firmId).order('name', ascending: true);
         return [for (final r in rows) Store.fromJson(r)];
       });
 
