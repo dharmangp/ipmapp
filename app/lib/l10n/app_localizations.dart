@@ -1947,6 +1947,282 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Edit item'**
   String get catalogueItemEdit;
+
+  /// No description provided for @urgencyJet.
+  ///
+  /// In en, this message translates to:
+  /// **'Jet (1 hour)'**
+  String get urgencyJet;
+
+  /// No description provided for @urgencyTurbo.
+  ///
+  /// In en, this message translates to:
+  /// **'Turbo (4 hours)'**
+  String get urgencyTurbo;
+
+  /// No description provided for @urgencyNormal.
+  ///
+  /// In en, this message translates to:
+  /// **'Normal (about a day)'**
+  String get urgencyNormal;
+
+  /// No description provided for @requestStatusDraft.
+  ///
+  /// In en, this message translates to:
+  /// **'Draft'**
+  String get requestStatusDraft;
+
+  /// No description provided for @requestStatusPendingApproval.
+  ///
+  /// In en, this message translates to:
+  /// **'Pending Approval'**
+  String get requestStatusPendingApproval;
+
+  /// No description provided for @requestStatusApproved.
+  ///
+  /// In en, this message translates to:
+  /// **'Approved'**
+  String get requestStatusApproved;
+
+  /// No description provided for @requestStatusWaitingDelivery.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting Delivery'**
+  String get requestStatusWaitingDelivery;
+
+  /// No description provided for @requestStatusPickedUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Picked Up'**
+  String get requestStatusPickedUp;
+
+  /// No description provided for @requestStatusDeliveredBillPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Delivered – Bill Pending'**
+  String get requestStatusDeliveredBillPending;
+
+  /// No description provided for @requestStatusDeliveredBillUploaded.
+  ///
+  /// In en, this message translates to:
+  /// **'Delivered – Bill Uploaded'**
+  String get requestStatusDeliveredBillUploaded;
+
+  /// No description provided for @requestStatusVerified.
+  ///
+  /// In en, this message translates to:
+  /// **'Verified'**
+  String get requestStatusVerified;
+
+  /// No description provided for @requestStatusRejected.
+  ///
+  /// In en, this message translates to:
+  /// **'Rejected'**
+  String get requestStatusRejected;
+
+  /// No description provided for @requestStatusCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled'**
+  String get requestStatusCancelled;
+
+  /// No description provided for @billGst.
+  ///
+  /// In en, this message translates to:
+  /// **'GST bill'**
+  String get billGst;
+
+  /// No description provided for @billNonGst.
+  ///
+  /// In en, this message translates to:
+  /// **'Non-GST bill'**
+  String get billNonGst;
+
+  /// No description provided for @billNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No bill'**
+  String get billNone;
+
+  /// No description provided for @paymentAdvance.
+  ///
+  /// In en, this message translates to:
+  /// **'Advance'**
+  String get paymentAdvance;
+
+  /// No description provided for @paymentCredit.
+  ///
+  /// In en, this message translates to:
+  /// **'Credit'**
+  String get paymentCredit;
+
+  /// No description provided for @moveDelivery.
+  ///
+  /// In en, this message translates to:
+  /// **'Delivery'**
+  String get moveDelivery;
+
+  /// No description provided for @moveTransferOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Transfer out'**
+  String get moveTransferOut;
+
+  /// No description provided for @moveTransferIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Transfer in'**
+  String get moveTransferIn;
+
+  /// No description provided for @moveAdjustment.
+  ///
+  /// In en, this message translates to:
+  /// **'Correction'**
+  String get moveAdjustment;
+
+  /// No description provided for @moveDisposal.
+  ///
+  /// In en, this message translates to:
+  /// **'Disposal'**
+  String get moveDisposal;
+
+  /// No description provided for @moveReturnIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Returned from job work'**
+  String get moveReturnIn;
+
+  /// No description provided for @transferRequested.
+  ///
+  /// In en, this message translates to:
+  /// **'Requested'**
+  String get transferRequested;
+
+  /// No description provided for @transferPickedUp.
+  ///
+  /// In en, this message translates to:
+  /// **'In transit'**
+  String get transferPickedUp;
+
+  /// No description provided for @transferReceived.
+  ///
+  /// In en, this message translates to:
+  /// **'Received'**
+  String get transferReceived;
+
+  /// No description provided for @transferCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled'**
+  String get transferCancelled;
+
+  /// No description provided for @requestNewTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'New material request'**
+  String get requestNewTitle;
+
+  /// No description provided for @requestEditTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit request'**
+  String get requestEditTitle;
+
+  /// No description provided for @requestLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'For (site or store)'**
+  String get requestLocation;
+
+  /// No description provided for @requestUrgency.
+  ///
+  /// In en, this message translates to:
+  /// **'Urgency'**
+  String get requestUrgency;
+
+  /// No description provided for @requestItems.
+  ///
+  /// In en, this message translates to:
+  /// **'Items'**
+  String get requestItems;
+
+  /// No description provided for @requestAddItem.
+  ///
+  /// In en, this message translates to:
+  /// **'Add an item from the catalogue'**
+  String get requestAddItem;
+
+  /// No description provided for @requestQty.
+  ///
+  /// In en, this message translates to:
+  /// **'Quantity'**
+  String get requestQty;
+
+  /// No description provided for @requestQtyInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Above 0, up to 3 decimals'**
+  String get requestQtyInvalid;
+
+  /// No description provided for @requestRate.
+  ///
+  /// In en, this message translates to:
+  /// **'Rate'**
+  String get requestRate;
+
+  /// No description provided for @requestRemarks.
+  ///
+  /// In en, this message translates to:
+  /// **'Remarks'**
+  String get requestRemarks;
+
+  /// No description provided for @requestWhatIsNeeded.
+  ///
+  /// In en, this message translates to:
+  /// **'What\'s needed (for example 10 bags of putty)'**
+  String get requestWhatIsNeeded;
+
+  /// No description provided for @requestAddPhotoRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a photo *'**
+  String get requestAddPhotoRequired;
+
+  /// No description provided for @requestSaveDraft.
+  ///
+  /// In en, this message translates to:
+  /// **'Save draft'**
+  String get requestSaveDraft;
+
+  /// No description provided for @requestSubmit.
+  ///
+  /// In en, this message translates to:
+  /// **'Submit for approval'**
+  String get requestSubmit;
+
+  /// No description provided for @requestRecentCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Ordered once here in the last 14 days} other{Ordered {count} times here in the last 14 days}}'**
+  String requestRecentCount(int count);
+
+  /// No description provided for @requestRecentLast.
+  ///
+  /// In en, this message translates to:
+  /// **'last {rate}/{unit}'**
+  String requestRecentLast(String rate, String unit);
+
+  /// No description provided for @requestRecentFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'from {vendor}'**
+  String requestRecentFrom(String vendor);
+
+  /// No description provided for @progressOrderMaterial.
+  ///
+  /// In en, this message translates to:
+  /// **'Order material'**
+  String get progressOrderMaterial;
 }
 
 class _AppLocalizationsDelegate

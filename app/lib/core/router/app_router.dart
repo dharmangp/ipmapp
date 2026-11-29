@@ -12,6 +12,7 @@ import '../../features/firm/ui/create_firm_page.dart';
 import '../../features/firm/ui/select_firm_page.dart';
 import '../../features/firm/ui/splash_page.dart';
 import '../../features/home/ui/home_page.dart';
+import '../../features/materials/ui/request_edit_page.dart';
 import '../../features/owner_console/ui/owner_firm_detail_page.dart';
 import '../../features/owner_console/ui/owner_firms_page.dart';
 import '../../features/owner_console/ui/platform_settings_page.dart';
@@ -36,6 +37,18 @@ List<RouteBase> shellRoutes() => [
           projectId: s.pathParameters['id']!,
           tab: ProjectDetailPage.tabFrom(s.uri.queryParameters['tab']),
         ),
+      ),
+      GoRoute(
+        path: '/materials/requests/new',
+        builder: (_, s) => RequestEditPage(
+          projectId: s.uri.queryParameters['project'],
+          storeId: s.uri.queryParameters['store'],
+          activityId: s.uri.queryParameters['activity'],
+        ),
+      ),
+      GoRoute(
+        path: '/materials/requests/:id/edit',
+        builder: (_, s) => RequestEditPage(requestId: s.pathParameters['id']),
       ),
       GoRoute(path: '/team', builder: (_, _) => const TeamPage()),
       GoRoute(path: '/team/permissions', builder: (_, _) => const _ActiveFirmPermissions()),

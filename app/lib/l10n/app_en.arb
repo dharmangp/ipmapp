@@ -558,5 +558,75 @@
   "catalogueMergeConfirm": "Merge",
   "catalogueEmpty": "No items yet. Add one or import a spreadsheet.",
   "catalogueItemNew": "New item",
-  "catalogueItemEdit": "Edit item"
+  "catalogueItemEdit": "Edit item",
+  "urgencyJet": "Jet (1 hour)",
+  "urgencyTurbo": "Turbo (4 hours)",
+  "urgencyNormal": "Normal (about a day)",
+  "requestStatusDraft": "Draft",
+  "requestStatusPendingApproval": "Pending Approval",
+  "requestStatusApproved": "Approved",
+  "requestStatusWaitingDelivery": "Waiting Delivery",
+  "requestStatusPickedUp": "Picked Up",
+  "requestStatusDeliveredBillPending": "Delivered – Bill Pending",
+  "requestStatusDeliveredBillUploaded": "Delivered – Bill Uploaded",
+  "requestStatusVerified": "Verified",
+  "requestStatusRejected": "Rejected",
+  "requestStatusCancelled": "Cancelled",
+  "billGst": "GST bill",
+  "billNonGst": "Non-GST bill",
+  "billNone": "No bill",
+  "paymentAdvance": "Advance",
+  "paymentCredit": "Credit",
+  "moveDelivery": "Delivery",
+  "moveTransferOut": "Transfer out",
+  "moveTransferIn": "Transfer in",
+  "moveAdjustment": "Correction",
+  "moveDisposal": "Disposal",
+  "moveReturnIn": "Returned from job work",
+  "transferRequested": "Requested",
+  "transferPickedUp": "In transit",
+  "transferReceived": "Received",
+  "transferCancelled": "Cancelled",
+  "requestNewTitle": "New material request",
+  "requestEditTitle": "Edit request",
+  "requestLocation": "For (site or store)",
+  "requestUrgency": "Urgency",
+  "requestItems": "Items",
+  "requestAddItem": "Add an item from the catalogue",
+  "requestQty": "Quantity",
+  "requestQtyInvalid": "Above 0, up to 3 decimals",
+  "requestRate": "Rate",
+  "requestRemarks": "Remarks",
+  "requestWhatIsNeeded": "What's needed (for example 10 bags of putty)",
+  "requestAddPhotoRequired": "Add a photo *",
+  "requestSaveDraft": "Save draft",
+  "requestSubmit": "Submit for approval",
+  "requestRecentCount": "{count, plural, =1{Ordered once here in the last 14 days} other{Ordered {count} times here in the last 14 days}}",
+  "@requestRecentCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "requestRecentLast": "last {rate}/{unit}",
+  "@requestRecentLast": {
+    "placeholders": {
+      "rate": {
+        "type": "String"
+      },
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "requestRecentFrom": "from {vendor}",
+  "@requestRecentFrom": {
+    "placeholders": {
+      "vendor": {
+        "type": "String"
+      }
+    }
+  },
+  "progressOrderMaterial": "Order material"
 }

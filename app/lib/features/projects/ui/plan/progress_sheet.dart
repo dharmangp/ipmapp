@@ -1,9 +1,11 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/errors/app_error.dart';
 import '../../../../l10n/app_localizations.dart';
+import '../../../team/state/team_providers.dart';
 import '../../data/projects_repository.dart';
 import '../../logic/pickers.dart';
 import '../../models/activity.dart';
@@ -134,6 +136,17 @@ class _ProgressSheetState extends ConsumerState<ProgressSheet> {
           const SizedBox(height: 12),
           Row(children: [
             TextButton(key: const Key('progress.cancel'), onPressed: () => Navigator.of(context).maybePop(false), child: Text(l10n.actionCancel)),
+            if (ref.watch(myPermissionProvider('materials.request')).value ?? false)
+              TextButton.icon(
+                key: const Key('progress.orderMaterial'),
+                onPressed: () {
+                  final router = GoRouter.of(context);
+                  Navigator.of(context).pop(false);
+                  router.go('/materials/requests/new?project=${widget.project.id}&activity=${widget.activity.id}');
+                },
+                icon: const Icon(Icons.inventory_2_outlined),
+                label: Text(l10n.progressOrderMaterial),
+              ),
             const Spacer(),
             FilledButton(key: const Key('progress.save'), onPressed: _busy ? null : _save, child: Text(l10n.actionSave)),
           ]),

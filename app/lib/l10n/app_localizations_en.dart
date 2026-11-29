@@ -1089,4 +1089,155 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get catalogueItemEdit => 'Edit item';
+
+  @override
+  String get urgencyJet => 'Jet (1 hour)';
+
+  @override
+  String get urgencyTurbo => 'Turbo (4 hours)';
+
+  @override
+  String get urgencyNormal => 'Normal (about a day)';
+
+  @override
+  String get requestStatusDraft => 'Draft';
+
+  @override
+  String get requestStatusPendingApproval => 'Pending Approval';
+
+  @override
+  String get requestStatusApproved => 'Approved';
+
+  @override
+  String get requestStatusWaitingDelivery => 'Waiting Delivery';
+
+  @override
+  String get requestStatusPickedUp => 'Picked Up';
+
+  @override
+  String get requestStatusDeliveredBillPending => 'Delivered – Bill Pending';
+
+  @override
+  String get requestStatusDeliveredBillUploaded => 'Delivered – Bill Uploaded';
+
+  @override
+  String get requestStatusVerified => 'Verified';
+
+  @override
+  String get requestStatusRejected => 'Rejected';
+
+  @override
+  String get requestStatusCancelled => 'Cancelled';
+
+  @override
+  String get billGst => 'GST bill';
+
+  @override
+  String get billNonGst => 'Non-GST bill';
+
+  @override
+  String get billNone => 'No bill';
+
+  @override
+  String get paymentAdvance => 'Advance';
+
+  @override
+  String get paymentCredit => 'Credit';
+
+  @override
+  String get moveDelivery => 'Delivery';
+
+  @override
+  String get moveTransferOut => 'Transfer out';
+
+  @override
+  String get moveTransferIn => 'Transfer in';
+
+  @override
+  String get moveAdjustment => 'Correction';
+
+  @override
+  String get moveDisposal => 'Disposal';
+
+  @override
+  String get moveReturnIn => 'Returned from job work';
+
+  @override
+  String get transferRequested => 'Requested';
+
+  @override
+  String get transferPickedUp => 'In transit';
+
+  @override
+  String get transferReceived => 'Received';
+
+  @override
+  String get transferCancelled => 'Cancelled';
+
+  @override
+  String get requestNewTitle => 'New material request';
+
+  @override
+  String get requestEditTitle => 'Edit request';
+
+  @override
+  String get requestLocation => 'For (site or store)';
+
+  @override
+  String get requestUrgency => 'Urgency';
+
+  @override
+  String get requestItems => 'Items';
+
+  @override
+  String get requestAddItem => 'Add an item from the catalogue';
+
+  @override
+  String get requestQty => 'Quantity';
+
+  @override
+  String get requestQtyInvalid => 'Above 0, up to 3 decimals';
+
+  @override
+  String get requestRate => 'Rate';
+
+  @override
+  String get requestRemarks => 'Remarks';
+
+  @override
+  String get requestWhatIsNeeded =>
+      'What\'s needed (for example 10 bags of putty)';
+
+  @override
+  String get requestAddPhotoRequired => 'Add a photo *';
+
+  @override
+  String get requestSaveDraft => 'Save draft';
+
+  @override
+  String get requestSubmit => 'Submit for approval';
+
+  @override
+  String requestRecentCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Ordered $count times here in the last 14 days',
+      one: 'Ordered once here in the last 14 days',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String requestRecentLast(String rate, String unit) {
+    return 'last $rate/$unit';
+  }
+
+  @override
+  String requestRecentFrom(String vendor) {
+    return 'from $vendor';
+  }
+
+  @override
+  String get progressOrderMaterial => 'Order material';
 }
