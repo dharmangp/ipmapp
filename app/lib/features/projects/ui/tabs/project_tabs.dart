@@ -1,7 +1,12 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../models/project.dart';
+import 'comments_tab.dart';
+import 'files_tab.dart';
+import 'gallery_tab.dart';
 import 'issues_tab.dart';
+import 'project_settings_tab.dart';
+import 'project_team_tab.dart';
 import 'snags_tab.dart';
 import 'variations_tab.dart';
 
@@ -10,5 +15,10 @@ Widget projectTabBody(String tab, ProjectDetail project) => switch (tab) {
       'snags' => SnagsTab(project: project),
       'issues' => IssuesTab(project: project),
       'variations' => VariationsTab(project: project),
+      'gallery' => GalleryTab(project: project),
+      'files' => FilesTab(project: project),
+      'comments' => CommentsTab(project: project),
+      'team' => ProjectTeamTab(project: project),
+      'settings' => ProjectSettingsTab(project: project),
       _ => const SizedBox.shrink(),
     };

@@ -56,11 +56,12 @@ ProjectSummary fakeSummary(String id, String name,
       openSnags: 0,
     );
 
-ProjectDetail fakeDetail({List<Phase>? phases, bool canManage = true}) => ProjectDetail(
+ProjectDetail fakeDetail({List<Phase>? phases, bool canManage = true, ProjectStatus status = ProjectStatus.active}) =>
+    ProjectDetail(
       id: 'p1',
       firmId: 'f1',
       name: 'Sharma Residence',
-      status: ProjectStatus.active,
+      status: status,
       details: ProjectDetails(clientName: 'Mr Sharma', startDate: DateTime(2026, 12, 1)),
       pctComplete: 25,
       health: Health.amber,

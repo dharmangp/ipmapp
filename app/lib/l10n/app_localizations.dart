@@ -1120,6 +1120,96 @@ abstract class AppLocalizations {
   /// **'No variations yet.'**
   String get variationsEmpty;
 
+  /// No description provided for @galleryEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No photos yet. Photos added with progress updates, snags and issues appear here.'**
+  String get galleryEmpty;
+
+  /// No description provided for @filesUpload.
+  ///
+  /// In en, this message translates to:
+  /// **'Upload file'**
+  String get filesUpload;
+
+  /// No description provided for @filesEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No files yet. Upload drawings, quotations and other documents.'**
+  String get filesEmpty;
+
+  /// No description provided for @commentsEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No comments yet.'**
+  String get commentsEmpty;
+
+  /// No description provided for @commentsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Write a comment'**
+  String get commentsHint;
+
+  /// No description provided for @commentsSend.
+  ///
+  /// In en, this message translates to:
+  /// **'Send'**
+  String get commentsSend;
+
+  /// No description provided for @commentsFormerMember.
+  ///
+  /// In en, this message translates to:
+  /// **'Former member'**
+  String get commentsFormerMember;
+
+  /// No description provided for @projectTeamTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'On this project'**
+  String get projectTeamTitle;
+
+  /// No description provided for @projectTeamAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add from your team'**
+  String get projectTeamAdd;
+
+  /// No description provided for @projectTeamRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove from project'**
+  String get projectTeamRemove;
+
+  /// No description provided for @settingsStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Project status'**
+  String get settingsStatus;
+
+  /// No description provided for @settingsDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Project details'**
+  String get settingsDetails;
+
+  /// No description provided for @settingsStatusConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark as {status}?'**
+  String settingsStatusConfirm(String status);
+
+  /// No description provided for @settingsArchiveBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Archived projects are hidden from the active list and free a project slot. You can reactivate it later if a slot is free.'**
+  String get settingsArchiveBody;
+
+  /// No description provided for @settingsCompleteBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed projects free a project slot and stay visible under Completed.'**
+  String get settingsCompleteBody;
+
   /// No description provided for @tabPlan.
   ///
   /// In en, this message translates to:

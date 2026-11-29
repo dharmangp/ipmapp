@@ -606,6 +606,57 @@ class AppLocalizationsEn extends AppLocalizations {
   String get variationsEmpty => 'No variations yet.';
 
   @override
+  String get galleryEmpty =>
+      'No photos yet. Photos added with progress updates, snags and issues appear here.';
+
+  @override
+  String get filesUpload => 'Upload file';
+
+  @override
+  String get filesEmpty =>
+      'No files yet. Upload drawings, quotations and other documents.';
+
+  @override
+  String get commentsEmpty => 'No comments yet.';
+
+  @override
+  String get commentsHint => 'Write a comment';
+
+  @override
+  String get commentsSend => 'Send';
+
+  @override
+  String get commentsFormerMember => 'Former member';
+
+  @override
+  String get projectTeamTitle => 'On this project';
+
+  @override
+  String get projectTeamAdd => 'Add from your team';
+
+  @override
+  String get projectTeamRemove => 'Remove from project';
+
+  @override
+  String get settingsStatus => 'Project status';
+
+  @override
+  String get settingsDetails => 'Project details';
+
+  @override
+  String settingsStatusConfirm(String status) {
+    return 'Mark as $status?';
+  }
+
+  @override
+  String get settingsArchiveBody =>
+      'Archived projects are hidden from the active list and free a project slot. You can reactivate it later if a slot is free.';
+
+  @override
+  String get settingsCompleteBody =>
+      'Completed projects free a project slot and stay visible under Completed.';
+
+  @override
   String get tabPlan => 'Plan';
 
   @override
