@@ -132,7 +132,7 @@ class MaterialRequestSummary {
         locationName: (j['project_name'] ?? j['store_name'] ?? '') as String,
         requestedByName: j['requested_by_name'] as String?,
         lineCount: j['line_count'] as int? ?? 0,
-        totalPaise: (j['total_paise'] as num? ?? 0).toInt(),
+        totalPaise: (j['total_paise'] as num?)?.toInt(),
         createdAt: _ts(j['created_at']),
         waitingDays: j['waiting_days'] as int? ?? 0,
       );
@@ -146,7 +146,9 @@ class MaterialRequestSummary {
   final String locationName;
   final String? requestedByName;
   final int lineCount;
-  final int totalPaise;
+
+  /// Null when the caller may not see rates.
+  final int? totalPaise;
   final DateTime createdAt;
   final int waitingDays;
 
@@ -178,7 +180,7 @@ class RequestLine {
         itemName: j['item_name'] as String,
         unit: j['unit'] as String,
         qty: j['qty'] as num,
-        ratePaise: (j['rate_paise'] as num? ?? 0).toInt(),
+        ratePaise: (j['rate_paise'] as num?)?.toInt(),
         rateStatus: LineRateStatus.fromDb(j['rate_status'] as String? ?? 'pending'),
         vendorId: j['vendor_id'] as String?,
         vendorName: j['vendor_name'] as String?,
@@ -194,7 +196,9 @@ class RequestLine {
   final String itemName;
   final String unit;
   final num qty;
-  final int ratePaise;
+
+  /// Null when the caller may not see rates.
+  final int? ratePaise;
   final LineRateStatus rateStatus;
   final String? vendorId;
   final String? vendorName;
@@ -203,10 +207,12 @@ class RequestLine {
   final bool unavailable;
   final String? ffeItemId;
 
-  int get totalPaise => (qty * ratePaise).round();
+  int? get totalPaise => ratePaise == null ? null : (qty * ratePaise!).round();
 
   /// Back to the shape `update_request_draft` takes, keeping links.
-  LineInput toInput() => LineInput(itemId: itemId, qty: qty, ratePaise: ratePaise, issuedTo: issuedTo, ffeItemId: ffeItemId);
+  /// A hidden rate goes back as 0; the server keeps the stored rate for callers who can't see it.
+  LineInput toInput() =>
+      LineInput(itemId: itemId, qty: qty, ratePaise: ratePaise ?? 0, issuedTo: issuedTo, ffeItemId: ffeItemId);
 }
 
 class RequestFile {
@@ -296,6 +302,7 @@ class MaterialRequest {
     required this.lines,
     required this.files,
     required this.can,
+    this.canViewRates = true,
   });
 
   factory MaterialRequest.fromJson(Map<String, dynamic> j) => MaterialRequest(
@@ -326,6 +333,7 @@ class MaterialRequest {
         lines: [for (final l in (j['lines'] as List? ?? const [])) RequestLine.fromJson(l as Map<String, dynamic>)],
         files: [for (final f in (j['files'] as List? ?? const [])) RequestFile.fromJson(f as Map<String, dynamic>)],
         can: RequestRights.fromJson(j['can'] as Map<String, dynamic>?),
+        canViewRates: j['can_view_rates'] as bool? ?? true,
       );
 
   final String id;
@@ -356,9 +364,14 @@ class MaterialRequest {
   final List<RequestFile> files;
   final RequestRights can;
 
+  /// False when the server hid the rates from this caller.
+  final bool canViewRates;
+
   String get displayNumber => requestNumber(number);
 
-  int get totalPaise => lines.fold(0, (sum, l) => sum + l.totalPaise);
+  int? get totalPaise => !canViewRates || lines.any((l) => l.ratePaise == null)
+      ? null
+      : lines.fold<int>(0, (sum, l) => sum + l.totalPaise!);
 }
 
 /// A line as the create/update RPCs take it.

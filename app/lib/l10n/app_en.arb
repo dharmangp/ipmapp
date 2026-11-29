@@ -1034,5 +1034,16 @@
     }
   },
   "homeStockWatch": "Stock watch",
-  "homeOpenStock": "Open stock"
+  "homeOpenStock": "Open stock",
+  "ffeRoomCount": "{count, plural, =1{1 item} other{{count} items}}",
+  "@ffeRoomCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "stockAddItem": "Add item",
+  "stockAddItemPick": "Catalogue item",
+  "stockAddStock": "Add stock"
 }

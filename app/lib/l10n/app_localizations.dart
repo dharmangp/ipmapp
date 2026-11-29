@@ -3219,6 +3219,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Open stock'**
   String get homeOpenStock;
+
+  /// No description provided for @ffeRoomCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 item} other{{count} items}}'**
+  String ffeRoomCount(int count);
+
+  /// No description provided for @stockAddItem.
+  ///
+  /// In en, this message translates to:
+  /// **'Add item'**
+  String get stockAddItem;
+
+  /// No description provided for @stockAddItemPick.
+  ///
+  /// In en, this message translates to:
+  /// **'Catalogue item'**
+  String get stockAddItemPick;
+
+  /// No description provided for @stockAddStock.
+  ///
+  /// In en, this message translates to:
+  /// **'Add stock'**
+  String get stockAddStock;
 }
 
 class _AppLocalizationsDelegate

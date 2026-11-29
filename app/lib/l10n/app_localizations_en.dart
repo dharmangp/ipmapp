@@ -1851,4 +1851,24 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get homeOpenStock => 'Open stock';
+
+  @override
+  String ffeRoomCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count items',
+      one: '1 item',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get stockAddItem => 'Add item';
+
+  @override
+  String get stockAddItemPick => 'Catalogue item';
+
+  @override
+  String get stockAddStock => 'Add stock';
 }

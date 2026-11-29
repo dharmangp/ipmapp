@@ -262,6 +262,7 @@ class _MergeDialogState extends State<_MergeDialog> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final ok = _keep != null && _take.isNotEmpty;
+    final keepUnit = widget.items.where((i) => i.id == _keep).map((i) => i.unit.toLowerCase()).firstOrNull;
     return AlertDialog(
       title: Text(l10n.catalogueMerge),
       content: SizedBox(
@@ -284,7 +285,8 @@ class _MergeDialogState extends State<_MergeDialog> {
                       icon: Icon(_keep == it.id ? Icons.radio_button_checked : Icons.radio_button_unchecked),
                       onPressed: () => setState(() {
                         _keep = it.id;
-                        _take.remove(it.id);
+                        _take.removeWhere((id) => id == it.id ||
+                            widget.items.firstWhere((x) => x.id == id).unit.toLowerCase() != it.unit.toLowerCase());
                       }),
                     ),
                   ),
@@ -293,7 +295,9 @@ class _MergeDialogState extends State<_MergeDialog> {
                     child: Checkbox(
                       key: Key('merge.take.${it.id}'),
                       value: _take.contains(it.id),
-                      onChanged: _keep == it.id ? null : (v) => setState(() => v == true ? _take.add(it.id) : _take.remove(it.id)),
+                      onChanged: _keep == it.id || (keepUnit != null && it.unit.toLowerCase() != keepUnit)
+                          ? null
+                          : (v) => setState(() => v == true ? _take.add(it.id) : _take.remove(it.id)),
                     ),
                   ),
                   Expanded(child: Text([it.name, if (it.details.isNotEmpty) it.details, it.unit].join(' · '))),

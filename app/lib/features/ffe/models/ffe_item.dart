@@ -68,6 +68,7 @@ class FfeItem {
     this.activityIds = const [],
     this.requestId,
     this.requestNumber,
+    this.canViewRates = true,
   });
 
   factory FfeItem.fromJson(Map<String, dynamic> j) => FfeItem(
@@ -96,6 +97,7 @@ class FfeItem {
         activityIds: [for (final a in (j['activity_ids'] as List? ?? const [])) a as String],
         requestId: j['request_id'] as String?,
         requestNumber: j['request_number'] as int?,
+        canViewRates: j['can_view_rates'] as bool? ?? true,
       );
 
   final String id;
@@ -123,6 +125,9 @@ class FfeItem {
   final List<String> activityIds;
   final String? requestId;
   final int? requestNumber;
+
+  /// False when the server hid budget and actual rates from this caller.
+  final bool canViewRates;
 
   int get budgetTotalPaise => ((budgetRatePaise ?? 0) * qty).round();
   int get actualTotalPaise => ((actualRatePaise ?? 0) * qty).round();
@@ -167,13 +172,15 @@ class FfeSummaryRow {
         room: j['room'] as String,
         category: FfeCategory.fromDb(j['category'] as String),
         items: j['items'] as int,
-        budgetPaise: (j['budget_paise'] as num).toInt(),
-        actualPaise: (j['actual_paise'] as num).toInt(),
+        budgetPaise: (j['budget_paise'] as num?)?.toInt(),
+        actualPaise: (j['actual_paise'] as num?)?.toInt(),
       );
 
   final String room;
   final FfeCategory category;
   final int items;
-  final int budgetPaise;
-  final int actualPaise;
+
+  /// Null when the caller may not see rates.
+  final int? budgetPaise;
+  final int? actualPaise;
 }

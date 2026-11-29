@@ -83,7 +83,7 @@ class _RequestListState extends ConsumerState<RequestList> {
         subtitle: Text([
           requestStatusLabel(l10n, r.status),
           l10n.requestLineCount(r.lineCount),
-          if (r.totalPaise > 0) formatInr(r.totalPaise),
+          if ((r.totalPaise ?? 0) > 0) formatInr(r.totalPaise!),
           if (r.requestedByName != null) r.requestedByName!,
         ].join(' · ')),
         trailing: waiting

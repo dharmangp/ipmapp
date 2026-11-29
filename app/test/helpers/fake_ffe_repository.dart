@@ -10,7 +10,8 @@ FfeItem fakeFfe(String id, String name,
         FfeSupplyMode supplyMode = FfeSupplyMode.bought,
         FfeStatus status = FfeStatus.specified,
         int? budgetRatePaise,
-        num qty = 1}) =>
+        num qty = 1,
+        bool canViewRates = true}) =>
     FfeItem(
       id: id,
       projectId: 'p1',
@@ -22,6 +23,7 @@ FfeItem fakeFfe(String id, String name,
       supplyMode: supplyMode,
       budgetRatePaise: budgetRatePaise,
       status: status,
+      canViewRates: canViewRates,
     );
 
 /// Records calls; return values and errors are set per test.

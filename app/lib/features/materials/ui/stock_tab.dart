@@ -91,6 +91,19 @@ class _StockTabState extends ConsumerState<StockTab> {
         after: () => refreshStock(ref));
   }
 
+  Future<void> _addItem(String firmId, StockLocation loc) async {
+    final catalog = await ref.read(catalogProvider(firmId).future);
+    if (!mounted) return;
+    final result = await showDialog<(CatalogItem, bool)>(context: context, builder: (_) => _AddItemDialog(items: catalog));
+    if (result == null || !mounted) return;
+    final level = StockLevel(itemId: result.$1.id, name: result.$1.name, unit: result.$1.unit, qty: 0, low: false);
+    if (result.$2) {
+      await _adjust(loc, level);
+    } else {
+      await _setMinimum(loc, level);
+    }
+  }
+
   void _timeline(StockLocation loc, StockLevel level) {
     showModalBottomSheet<void>(
         context: context, isScrollControlled: true, builder: (_) => _TimelineSheet(level: level, location: loc));
@@ -134,16 +147,22 @@ class _StockTabState extends ConsumerState<StockTab> {
             onChanged: (v) => setState(() => _picked = v == null ? null : StockLocation.fromKey(v)),
           ),
         const SizedBox(height: 8),
-        if (canTransfer)
-          Align(
-            alignment: Alignment.centerRight,
-            child: OutlinedButton.icon(
+        Wrap(alignment: WrapAlignment.end, spacing: 8, runSpacing: 8, children: [
+          if (canAdjust)
+            OutlinedButton.icon(
+              key: const Key('stock.addItem'),
+              onPressed: () => _addItem(firmId, loc),
+              icon: const Icon(Icons.add),
+              label: Text(l10n.stockAddItem),
+            ),
+          if (canTransfer)
+            OutlinedButton.icon(
               key: const Key('stock.transfer'),
               onPressed: () => _transfer(firmId, loc, levels.value ?? const []),
               icon: const Icon(Icons.local_shipping_outlined),
               label: Text(l10n.stockTransfer),
             ),
-          ),
+        ]),
         asyncBody(context, levels, (rows) {
           if (rows.isEmpty) return Padding(padding: const EdgeInsets.all(24), child: Text(l10n.stockEmpty));
           return Column(children: [
@@ -236,6 +255,54 @@ class _StockTabState extends ConsumerState<StockTab> {
           ]),
         ],
       ]),
+    );
+  }
+}
+
+/// Pick a catalogue item, then add stock for it or set its minimum. Pops (item, addStock).
+class _AddItemDialog extends StatefulWidget {
+  const _AddItemDialog({required this.items});
+
+  final List<CatalogItem> items;
+
+  @override
+  State<_AddItemDialog> createState() => _AddItemDialogState();
+}
+
+class _AddItemDialogState extends State<_AddItemDialog> {
+  CatalogItem? _item;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    return AlertDialog(
+      title: Text(l10n.stockAddItem),
+      content: SizedBox(
+        width: 420,
+        child: DropdownButtonFormField<String>(
+          key: const Key('addItem.pick'),
+          isExpanded: true,
+          decoration: InputDecoration(labelText: l10n.stockAddItemPick),
+          items: [
+            for (final i in widget.items)
+              DropdownMenuItem(value: i.id, child: Text('${i.name} · ${i.unit}', overflow: TextOverflow.ellipsis)),
+          ],
+          onChanged: (v) => setState(() => _item = widget.items.firstWhere((i) => i.id == v)),
+        ),
+      ),
+      actions: [
+        TextButton(onPressed: () => Navigator.pop(context), child: Text(l10n.actionCancel)),
+        OutlinedButton(
+          key: const Key('addItem.minimum'),
+          onPressed: _item == null ? null : () => Navigator.pop(context, (_item!, false)),
+          child: Text(l10n.stockSetMinimum),
+        ),
+        FilledButton(
+          key: const Key('addItem.adjust'),
+          onPressed: _item == null ? null : () => Navigator.pop(context, (_item!, true)),
+          child: Text(l10n.stockAddStock),
+        ),
+      ],
     );
   }
 }

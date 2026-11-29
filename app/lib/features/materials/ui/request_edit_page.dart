@@ -69,6 +69,7 @@ class _RequestEditPageState extends ConsumerState<RequestEditPage> {
   bool _busy = false;
   bool _loadedExisting = false;
   RequestStatus? _existingStatus;
+  bool _showRates = true;
   String _searchKey = '0';
 
   @override
@@ -93,6 +94,7 @@ class _RequestEditPageState extends ConsumerState<RequestEditPage> {
   void _loadExisting(MaterialRequest r, List<CatalogItem> catalog) {
     _loadedExisting = true;
     _existingStatus = r.status;
+    _showRates = r.canViewRates;
     _location = r.location;
     _urgency = r.urgency;
     _remarks.text = r.remarks ?? '';
@@ -101,7 +103,7 @@ class _RequestEditPageState extends ConsumerState<RequestEditPage> {
           orElse: () => CatalogItem(id: l.itemId, name: l.itemName, unit: l.unit));
       _lines.add(_Line(item,
           qty: formatQty(l.qty, '').trim().replaceAll(',', ''),
-          rate: _Line._rupees(l.ratePaise),
+          rate: l.ratePaise == null ? '' : _Line._rupees(l.ratePaise!),
           ffeItemId: l.ffeItemId,
           issuedTo: l.issuedTo));
     }
@@ -357,6 +359,7 @@ class _RequestEditPageState extends ConsumerState<RequestEditPage> {
                 onChanged: (_) => setState(() {}),
               ),
             ),
+            if (_showRates) ...[
             const SizedBox(width: 12),
             SizedBox(
               width: 150,
@@ -368,8 +371,9 @@ class _RequestEditPageState extends ConsumerState<RequestEditPage> {
                 onChanged: (_) => setState(() {}),
               ),
             ),
+            ],
           ]),
-          if (recent != null && recent.recentCount > 0)
+          if (_showRates && recent != null && recent.recentCount > 0)
             Padding(
               padding: const EdgeInsets.only(top: 6, right: 8),
               child: Row(children: [

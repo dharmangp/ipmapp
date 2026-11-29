@@ -224,7 +224,9 @@ class _Body extends ConsumerWidget {
             child: ListTile(
               title: Text(l.itemName),
               subtitle: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                Text('${formatQty(l.qty, l.unit)} × ${formatInr(l.ratePaise)} = ${formatInr(l.totalPaise)}'),
+                Text(l.ratePaise == null
+                    ? formatQty(l.qty, l.unit)
+                    : '${formatQty(l.qty, l.unit)} × ${formatInr(l.ratePaise!)} = ${formatInr(l.totalPaise!)}'),
                 if (l.rateStatus == LineRateStatus.wrong)
                   Text(l10n.requestRateWrong, style: TextStyle(color: theme.colorScheme.error)),
                 if (l.vendorName != null) Text(l10n.requestVendor(l.vendorName!)),
@@ -314,7 +316,9 @@ class _ApproveSheetState extends State<_ApproveSheet> {
             for (final l in widget.request.lines)
               ListTile(
                 title: Text(l.itemName),
-                subtitle: Text('${formatQty(l.qty, l.unit)} × ${formatInr(l.ratePaise)}'),
+                subtitle: Text(l.ratePaise == null
+                    ? formatQty(l.qty, l.unit)
+                    : '${formatQty(l.qty, l.unit)} × ${formatInr(l.ratePaise!)}'),
                 trailing: Wrap(spacing: 4, children: [
                   ChoiceChip(
                     key: Key('rate.${l.id}.approved'),

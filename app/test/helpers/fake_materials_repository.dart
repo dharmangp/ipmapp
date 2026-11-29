@@ -8,7 +8,7 @@ import 'package:ipmapp/features/materials/models/stock.dart';
 const fakeCement = CatalogItem(id: 'cem', name: 'Cement OPC 53', unit: 'bag', brand: 'UltraTech', defaultRatePaise: 42000);
 const fakeTmt = CatalogItem(id: 'tmt', name: 'TMT 12mm', unit: 'kg');
 
-RequestLine fakeLine(String id, CatalogItem item, num qty, int ratePaise,
+RequestLine fakeLine(String id, CatalogItem item, num qty, int? ratePaise,
         {LineRateStatus rateStatus = LineRateStatus.pending, num? deliveredQty}) =>
     RequestLine(
       id: id,
@@ -30,6 +30,7 @@ MaterialRequest fakeRequest({
   List<RequestLine>? lines,
   RequestRights can = const RequestRights(),
   StockLocation location = const StockLocation.project('p1'),
+  bool canViewRates = true,
 }) =>
     MaterialRequest(
       id: id,
@@ -46,13 +47,15 @@ MaterialRequest fakeRequest({
       lines: lines ?? [fakeLine('l1', fakeCement, 50, 42000), fakeLine('l2', fakeTmt, 200, 6800)],
       files: const [],
       can: can,
+      canViewRates: canViewRates,
     );
 
 MaterialRequestSummary fakeRequestSummary(String id, int number,
         {RequestStatus status = RequestStatus.pendingApproval,
         int waitingDays = 0,
         StockLocation location = const StockLocation.project('p1'),
-        String locationName = 'Sharma Residence'}) =>
+        String locationName = 'Sharma Residence',
+        int? totalPaise = 3460000}) =>
     MaterialRequestSummary(
       id: id,
       number: number,
@@ -63,7 +66,7 @@ MaterialRequestSummary fakeRequestSummary(String id, int number,
       locationName: locationName,
       requestedByName: 'Ravi',
       lineCount: 2,
-      totalPaise: 3460000,
+      totalPaise: totalPaise,
       createdAt: DateTime(2026, 12, 2, 10),
       waitingDays: waitingDays,
     );

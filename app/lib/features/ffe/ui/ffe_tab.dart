@@ -240,7 +240,7 @@ class _FfeTabState extends ConsumerState<FfeTab> {
               onSelected: (_) => setState(() => _status = _status == s ? null : s),
             ),
         ]),
-        if (summary.isNotEmpty) _SummaryCard(rows: summary),
+        if (summary.isNotEmpty && summary.every((r) => r.budgetPaise != null)) _SummaryCard(rows: summary),
         asyncBody(context, items, (_) {
           if (all.isEmpty) return Padding(padding: const EdgeInsets.all(24), child: Text(l10n.ffeEmpty));
           final children = <Widget>[];
@@ -256,10 +256,12 @@ class _FfeTabState extends ConsumerState<FfeTab> {
               padding: const EdgeInsets.only(top: 16, bottom: 4),
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                 Text(e.key, style: Theme.of(context).textTheme.titleMedium),
-                Text([
-                  l10n.ffeRoomSummary(e.value.length, formatInr(budget)),
-                  if (actual > 0) l10n.ffeActualShort(formatInr(actual)),
-                ].join(' · ')),
+                Text(e.value.any((f) => !f.canViewRates)
+                    ? l10n.ffeRoomCount(e.value.length)
+                    : [
+                        l10n.ffeRoomSummary(e.value.length, formatInr(budget)),
+                        if (actual > 0) l10n.ffeActualShort(formatInr(actual)),
+                      ].join(' · ')),
               ]),
             ));
             for (final f in shown) {
@@ -294,10 +296,10 @@ class _SummaryCard extends StatelessWidget {
     final byCategory = <FfeCategory, (int, int)>{};
     for (final r in rows) {
       final v = byCategory[r.category] ?? (0, 0);
-      byCategory[r.category] = (v.$1 + r.budgetPaise, v.$2 + r.actualPaise);
+      byCategory[r.category] = (v.$1 + (r.budgetPaise ?? 0), v.$2 + (r.actualPaise ?? 0));
     }
-    final budget = rows.fold<int>(0, (s, r) => s + r.budgetPaise);
-    final actual = rows.fold<int>(0, (s, r) => s + r.actualPaise);
+    final budget = rows.fold<int>(0, (s, r) => s + (r.budgetPaise ?? 0));
+    final actual = rows.fold<int>(0, (s, r) => s + (r.actualPaise ?? 0));
     return Card(
       margin: const EdgeInsets.only(top: 12),
       child: ExpansionTile(
