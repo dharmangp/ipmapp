@@ -17,6 +17,7 @@ import '../../features/owner_console/ui/owner_firms_page.dart';
 import '../../features/owner_console/ui/platform_settings_page.dart';
 import '../../features/projects/ui/create_project_page.dart';
 import '../../features/projects/ui/project_detail_page.dart';
+import '../../features/projects/ui/templates_page.dart';
 import '../../features/projects/ui/projects_list_page.dart';
 import '../../features/team/ui/role_permissions_page.dart';
 import '../../features/team/ui/team_page.dart';
@@ -28,6 +29,7 @@ List<RouteBase> shellRoutes() => [
       GoRoute(path: '/', builder: (_, _) => const HomePage()),
       GoRoute(path: '/projects', builder: (_, _) => const ProjectsListPage()),
       GoRoute(path: '/projects/new', builder: (_, _) => const CreateProjectPage()),
+      GoRoute(path: '/projects/templates', builder: (_, _) => const TemplatesPage()),
       GoRoute(
         path: '/projects/:id',
         builder: (_, s) => ProjectDetailPage(

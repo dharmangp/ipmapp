@@ -404,6 +404,108 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String activitiesMoved(int count) {
+    return 'Moved $count activities to keep the order.';
+  }
+
+  @override
+  String activityEditTitle(String code) {
+    return 'Edit activity $code';
+  }
+
+  @override
+  String get activityName => 'Activity name';
+
+  @override
+  String get activityRooms => 'Rooms';
+
+  @override
+  String get activityRoomsHint =>
+      'Separate rooms with commas, e.g. Kitchen, Master Bedroom';
+
+  @override
+  String get activityOwner => 'Owner';
+
+  @override
+  String get activityNoOwner => 'No owner';
+
+  @override
+  String get activityNotes => 'Notes';
+
+  @override
+  String get activityOptional => 'Optional (can be skipped)';
+
+  @override
+  String get activityStart => 'Planned start';
+
+  @override
+  String get activityEnd => 'Planned end';
+
+  @override
+  String get activityDays => 'Days';
+
+  @override
+  String get activityDependsOn => 'Waits for';
+
+  @override
+  String get activitySubtaskName => 'New sub-task';
+
+  @override
+  String get activityAddSubtask => 'Add sub-task';
+
+  @override
+  String get activityMoveUp => 'Move up';
+
+  @override
+  String get activityMoveDown => 'Move down';
+
+  @override
+  String activityDeleteTitle(String name) {
+    return 'Delete $name?';
+  }
+
+  @override
+  String get activityDeleteBody =>
+      'Its sub-tasks and progress log are deleted too.';
+
+  @override
+  String get actionDelete => 'Delete';
+
+  @override
+  String get actionAdd => 'Add';
+
+  @override
+  String get planEditMode => 'Edit plan';
+
+  @override
+  String get planAddActivity => 'Add activity';
+
+  @override
+  String get planAddPhase => 'Add phase';
+
+  @override
+  String get planPhase => 'Phase';
+
+  @override
+  String get planSaveTemplate => 'Save as template';
+
+  @override
+  String get templateName => 'Template name';
+
+  @override
+  String get templatesBody =>
+      'New projects copy the default template. Save a project as a template from its Plan tab.';
+
+  @override
+  String get templateDefault => 'Default for new projects';
+
+  @override
+  String get templateMakeDefault => 'Make default';
+
+  @override
+  String get templateKeepOne => 'Keep at least one template.';
+
+  @override
   String get tabPlan => 'Plan';
 
   @override

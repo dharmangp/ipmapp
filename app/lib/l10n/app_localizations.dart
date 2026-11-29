@@ -760,6 +760,192 @@ abstract class AppLocalizations {
   /// **'Starts {date}'**
   String projectStarts(String date);
 
+  /// No description provided for @activitiesMoved.
+  ///
+  /// In en, this message translates to:
+  /// **'Moved {count} activities to keep the order.'**
+  String activitiesMoved(int count);
+
+  /// No description provided for @activityEditTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit activity {code}'**
+  String activityEditTitle(String code);
+
+  /// No description provided for @activityName.
+  ///
+  /// In en, this message translates to:
+  /// **'Activity name'**
+  String get activityName;
+
+  /// No description provided for @activityRooms.
+  ///
+  /// In en, this message translates to:
+  /// **'Rooms'**
+  String get activityRooms;
+
+  /// No description provided for @activityRoomsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Separate rooms with commas, e.g. Kitchen, Master Bedroom'**
+  String get activityRoomsHint;
+
+  /// No description provided for @activityOwner.
+  ///
+  /// In en, this message translates to:
+  /// **'Owner'**
+  String get activityOwner;
+
+  /// No description provided for @activityNoOwner.
+  ///
+  /// In en, this message translates to:
+  /// **'No owner'**
+  String get activityNoOwner;
+
+  /// No description provided for @activityNotes.
+  ///
+  /// In en, this message translates to:
+  /// **'Notes'**
+  String get activityNotes;
+
+  /// No description provided for @activityOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'Optional (can be skipped)'**
+  String get activityOptional;
+
+  /// No description provided for @activityStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Planned start'**
+  String get activityStart;
+
+  /// No description provided for @activityEnd.
+  ///
+  /// In en, this message translates to:
+  /// **'Planned end'**
+  String get activityEnd;
+
+  /// No description provided for @activityDays.
+  ///
+  /// In en, this message translates to:
+  /// **'Days'**
+  String get activityDays;
+
+  /// No description provided for @activityDependsOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Waits for'**
+  String get activityDependsOn;
+
+  /// No description provided for @activitySubtaskName.
+  ///
+  /// In en, this message translates to:
+  /// **'New sub-task'**
+  String get activitySubtaskName;
+
+  /// No description provided for @activityAddSubtask.
+  ///
+  /// In en, this message translates to:
+  /// **'Add sub-task'**
+  String get activityAddSubtask;
+
+  /// No description provided for @activityMoveUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Move up'**
+  String get activityMoveUp;
+
+  /// No description provided for @activityMoveDown.
+  ///
+  /// In en, this message translates to:
+  /// **'Move down'**
+  String get activityMoveDown;
+
+  /// No description provided for @activityDeleteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete {name}?'**
+  String activityDeleteTitle(String name);
+
+  /// No description provided for @activityDeleteBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Its sub-tasks and progress log are deleted too.'**
+  String get activityDeleteBody;
+
+  /// No description provided for @actionDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get actionDelete;
+
+  /// No description provided for @actionAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add'**
+  String get actionAdd;
+
+  /// No description provided for @planEditMode.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit plan'**
+  String get planEditMode;
+
+  /// No description provided for @planAddActivity.
+  ///
+  /// In en, this message translates to:
+  /// **'Add activity'**
+  String get planAddActivity;
+
+  /// No description provided for @planAddPhase.
+  ///
+  /// In en, this message translates to:
+  /// **'Add phase'**
+  String get planAddPhase;
+
+  /// No description provided for @planPhase.
+  ///
+  /// In en, this message translates to:
+  /// **'Phase'**
+  String get planPhase;
+
+  /// No description provided for @planSaveTemplate.
+  ///
+  /// In en, this message translates to:
+  /// **'Save as template'**
+  String get planSaveTemplate;
+
+  /// No description provided for @templateName.
+  ///
+  /// In en, this message translates to:
+  /// **'Template name'**
+  String get templateName;
+
+  /// No description provided for @templatesBody.
+  ///
+  /// In en, this message translates to:
+  /// **'New projects copy the default template. Save a project as a template from its Plan tab.'**
+  String get templatesBody;
+
+  /// No description provided for @templateDefault.
+  ///
+  /// In en, this message translates to:
+  /// **'Default for new projects'**
+  String get templateDefault;
+
+  /// No description provided for @templateMakeDefault.
+  ///
+  /// In en, this message translates to:
+  /// **'Make default'**
+  String get templateMakeDefault;
+
+  /// No description provided for @templateKeepOne.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep at least one template.'**
+  String get templateKeepOne;
+
   /// No description provided for @tabPlan.
   ///
   /// In en, this message translates to:
