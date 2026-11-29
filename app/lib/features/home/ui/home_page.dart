@@ -8,6 +8,8 @@ import '../../firm/state/firm_providers.dart';
 import '../../firm/state/session_controller.dart';
 import '../../firm/ui/firm_status_banner.dart';
 import '../../firm/ui/role_labels.dart';
+import '../../projects/state/projects_providers.dart';
+import '../../projects/ui/project_labels.dart';
 
 /// Stage 1 home: firm status, and shortcuts to Team and the owner console.
 class HomePage extends ConsumerWidget {
@@ -20,6 +22,10 @@ class HomePage extends ConsumerWidget {
     final firm = session.activeFirm;
     if (firm == null) return const SizedBox.shrink();
     final status = ref.watch(firmStatusSummaryProvider(firm.id));
+    final projects = ([...?ref.watch(projectsListProvider(firm.id)).value?.where((p) => p.status.usesSlot)]
+          ..sort((a, b) => b.health.index.compareTo(a.health.index)))
+        .take(3)
+        .toList();
     final theme = Theme.of(context);
 
     return ListView(
@@ -45,6 +51,13 @@ class HomePage extends ConsumerWidget {
           runSpacing: 12,
           children: [
             _Tile(
+              key: const Key('home.projects'),
+              icon: Icons.architecture_outlined,
+              title: l10n.navProjects,
+              body: l10n.homeProjectsTileBody,
+              onTap: () => context.go('/projects'),
+            ),
+            _Tile(
               key: const Key('home.team'),
               icon: Icons.group_outlined,
               title: l10n.navTeam,
@@ -61,6 +74,21 @@ class HomePage extends ConsumerWidget {
               ),
           ],
         ),
+        // The three projects that most need attention (red first).
+        if (projects.isNotEmpty) ...[
+          const SizedBox(height: 16),
+          for (final p in projects)
+            Card(
+              child: ListTile(
+                key: Key('home.project.${p.id}'),
+                leading: HealthDot(p.health),
+                title: Text(p.name),
+                subtitle: LinearProgressIndicator(value: p.pctComplete / 100),
+                trailing: Text('${p.pctComplete}%'),
+                onTap: () => context.go('/projects/${p.id}?tab=plan'),
+              ),
+            ),
+        ],
       ],
     );
   }

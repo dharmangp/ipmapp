@@ -79,5 +79,11 @@
 			</array>
 		</dict>
 	</array>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>IPMAPP uses your location to pin the project site.</string>
+	<key>NSCameraUsageDescription</key>
+	<string>IPMAPP uses the camera to add site photos.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>IPMAPP lets you add site photos from your library.</string>
 </dict>
 </plist>

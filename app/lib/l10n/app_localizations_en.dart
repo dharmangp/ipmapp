@@ -210,6 +210,162 @@ class AppLocalizationsEn extends AppLocalizations {
   String get navTeam => 'Team';
 
   @override
+  String get navProjects => 'Projects';
+
+  @override
+  String get projectsNew => 'New project';
+
+  @override
+  String get projectsCreate => 'Create project';
+
+  @override
+  String get projectsEmpty => 'No projects here yet.';
+
+  @override
+  String get projectsFilterActive => 'Active';
+
+  @override
+  String projectTarget(String date) {
+    return 'Target $date';
+  }
+
+  @override
+  String projectOpenSnags(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count open snags',
+      one: '1 open snag',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String projectOpenIssues(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count open issues',
+      one: '1 open issue',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get projectName => 'Project name';
+
+  @override
+  String get projectClientName => 'Client name';
+
+  @override
+  String get projectClientMobile => 'Client mobile';
+
+  @override
+  String get projectClientEmail => 'Client email';
+
+  @override
+  String get projectSiteAddress => 'Site address';
+
+  @override
+  String get projectLocationNotSet => 'Site location not set';
+
+  @override
+  String projectLocationSet(String lat, String lng) {
+    return 'Location set ✓ $lat, $lng';
+  }
+
+  @override
+  String get projectUseMyLocation => 'Use my current location';
+
+  @override
+  String get locationUnavailable =>
+      'Couldn\'t get your location. Check location permission and try again.';
+
+  @override
+  String get projectGeofence => 'Attendance radius (metres)';
+
+  @override
+  String get projectGeofenceRange => 'Use 20 to 1000 metres.';
+
+  @override
+  String get projectType => 'Project type';
+
+  @override
+  String get projectArea => 'Area (sq ft)';
+
+  @override
+  String get projectBudget => 'Budget';
+
+  @override
+  String get projectStartDate => 'Start date';
+
+  @override
+  String get projectTargetDate => 'Target date';
+
+  @override
+  String get projectTemplate => 'Template';
+
+  @override
+  String get projectTypeResidential => 'Residential';
+
+  @override
+  String get projectTypeCommercial => 'Commercial';
+
+  @override
+  String get projectTypeOffice => 'Office';
+
+  @override
+  String get projectTypeRetail => 'Retail';
+
+  @override
+  String get projectTypeHospitality => 'Hospitality';
+
+  @override
+  String get projectStatusPlanning => 'Planning';
+
+  @override
+  String get projectStatusActive => 'Active';
+
+  @override
+  String get projectStatusOnHold => 'On hold';
+
+  @override
+  String get projectStatusCompleted => 'Completed';
+
+  @override
+  String get projectStatusArchived => 'Archived';
+
+  @override
+  String get healthGreen => 'On track';
+
+  @override
+  String get healthAmber => 'Needs attention';
+
+  @override
+  String get healthRed => 'At risk';
+
+  @override
+  String get activityNotStarted => 'Not started';
+
+  @override
+  String get activityInProgress => 'In progress';
+
+  @override
+  String get activityOnHold => 'On hold';
+
+  @override
+  String get activityDone => 'Done';
+
+  @override
+  String get activitySkipped => 'Skipped';
+
+  @override
+  String get templatesTitle => 'Templates';
+
+  @override
+  String get homeProjectsTileBody => 'Plans, progress and snags.';
+
+  @override
   String get navOwnerConsole => 'Owner console';
 
   @override

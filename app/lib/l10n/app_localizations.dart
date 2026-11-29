@@ -442,6 +442,276 @@ abstract class AppLocalizations {
   /// **'Team'**
   String get navTeam;
 
+  /// No description provided for @navProjects.
+  ///
+  /// In en, this message translates to:
+  /// **'Projects'**
+  String get navProjects;
+
+  /// No description provided for @projectsNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New project'**
+  String get projectsNew;
+
+  /// No description provided for @projectsCreate.
+  ///
+  /// In en, this message translates to:
+  /// **'Create project'**
+  String get projectsCreate;
+
+  /// No description provided for @projectsEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No projects here yet.'**
+  String get projectsEmpty;
+
+  /// No description provided for @projectsFilterActive.
+  ///
+  /// In en, this message translates to:
+  /// **'Active'**
+  String get projectsFilterActive;
+
+  /// No description provided for @projectTarget.
+  ///
+  /// In en, this message translates to:
+  /// **'Target {date}'**
+  String projectTarget(String date);
+
+  /// No description provided for @projectOpenSnags.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 open snag} other{{count} open snags}}'**
+  String projectOpenSnags(int count);
+
+  /// No description provided for @projectOpenIssues.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 open issue} other{{count} open issues}}'**
+  String projectOpenIssues(int count);
+
+  /// No description provided for @projectName.
+  ///
+  /// In en, this message translates to:
+  /// **'Project name'**
+  String get projectName;
+
+  /// No description provided for @projectClientName.
+  ///
+  /// In en, this message translates to:
+  /// **'Client name'**
+  String get projectClientName;
+
+  /// No description provided for @projectClientMobile.
+  ///
+  /// In en, this message translates to:
+  /// **'Client mobile'**
+  String get projectClientMobile;
+
+  /// No description provided for @projectClientEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Client email'**
+  String get projectClientEmail;
+
+  /// No description provided for @projectSiteAddress.
+  ///
+  /// In en, this message translates to:
+  /// **'Site address'**
+  String get projectSiteAddress;
+
+  /// No description provided for @projectLocationNotSet.
+  ///
+  /// In en, this message translates to:
+  /// **'Site location not set'**
+  String get projectLocationNotSet;
+
+  /// No description provided for @projectLocationSet.
+  ///
+  /// In en, this message translates to:
+  /// **'Location set ✓ {lat}, {lng}'**
+  String projectLocationSet(String lat, String lng);
+
+  /// No description provided for @projectUseMyLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Use my current location'**
+  String get projectUseMyLocation;
+
+  /// No description provided for @locationUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t get your location. Check location permission and try again.'**
+  String get locationUnavailable;
+
+  /// No description provided for @projectGeofence.
+  ///
+  /// In en, this message translates to:
+  /// **'Attendance radius (metres)'**
+  String get projectGeofence;
+
+  /// No description provided for @projectGeofenceRange.
+  ///
+  /// In en, this message translates to:
+  /// **'Use 20 to 1000 metres.'**
+  String get projectGeofenceRange;
+
+  /// No description provided for @projectType.
+  ///
+  /// In en, this message translates to:
+  /// **'Project type'**
+  String get projectType;
+
+  /// No description provided for @projectArea.
+  ///
+  /// In en, this message translates to:
+  /// **'Area (sq ft)'**
+  String get projectArea;
+
+  /// No description provided for @projectBudget.
+  ///
+  /// In en, this message translates to:
+  /// **'Budget'**
+  String get projectBudget;
+
+  /// No description provided for @projectStartDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Start date'**
+  String get projectStartDate;
+
+  /// No description provided for @projectTargetDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Target date'**
+  String get projectTargetDate;
+
+  /// No description provided for @projectTemplate.
+  ///
+  /// In en, this message translates to:
+  /// **'Template'**
+  String get projectTemplate;
+
+  /// No description provided for @projectTypeResidential.
+  ///
+  /// In en, this message translates to:
+  /// **'Residential'**
+  String get projectTypeResidential;
+
+  /// No description provided for @projectTypeCommercial.
+  ///
+  /// In en, this message translates to:
+  /// **'Commercial'**
+  String get projectTypeCommercial;
+
+  /// No description provided for @projectTypeOffice.
+  ///
+  /// In en, this message translates to:
+  /// **'Office'**
+  String get projectTypeOffice;
+
+  /// No description provided for @projectTypeRetail.
+  ///
+  /// In en, this message translates to:
+  /// **'Retail'**
+  String get projectTypeRetail;
+
+  /// No description provided for @projectTypeHospitality.
+  ///
+  /// In en, this message translates to:
+  /// **'Hospitality'**
+  String get projectTypeHospitality;
+
+  /// No description provided for @projectStatusPlanning.
+  ///
+  /// In en, this message translates to:
+  /// **'Planning'**
+  String get projectStatusPlanning;
+
+  /// No description provided for @projectStatusActive.
+  ///
+  /// In en, this message translates to:
+  /// **'Active'**
+  String get projectStatusActive;
+
+  /// No description provided for @projectStatusOnHold.
+  ///
+  /// In en, this message translates to:
+  /// **'On hold'**
+  String get projectStatusOnHold;
+
+  /// No description provided for @projectStatusCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed'**
+  String get projectStatusCompleted;
+
+  /// No description provided for @projectStatusArchived.
+  ///
+  /// In en, this message translates to:
+  /// **'Archived'**
+  String get projectStatusArchived;
+
+  /// No description provided for @healthGreen.
+  ///
+  /// In en, this message translates to:
+  /// **'On track'**
+  String get healthGreen;
+
+  /// No description provided for @healthAmber.
+  ///
+  /// In en, this message translates to:
+  /// **'Needs attention'**
+  String get healthAmber;
+
+  /// No description provided for @healthRed.
+  ///
+  /// In en, this message translates to:
+  /// **'At risk'**
+  String get healthRed;
+
+  /// No description provided for @activityNotStarted.
+  ///
+  /// In en, this message translates to:
+  /// **'Not started'**
+  String get activityNotStarted;
+
+  /// No description provided for @activityInProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'In progress'**
+  String get activityInProgress;
+
+  /// No description provided for @activityOnHold.
+  ///
+  /// In en, this message translates to:
+  /// **'On hold'**
+  String get activityOnHold;
+
+  /// No description provided for @activityDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get activityDone;
+
+  /// No description provided for @activitySkipped.
+  ///
+  /// In en, this message translates to:
+  /// **'Skipped'**
+  String get activitySkipped;
+
+  /// No description provided for @templatesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Templates'**
+  String get templatesTitle;
+
+  /// No description provided for @homeProjectsTileBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Plans, progress and snags.'**
+  String get homeProjectsTileBody;
+
   /// No description provided for @navOwnerConsole.
   ///
   /// In en, this message translates to:

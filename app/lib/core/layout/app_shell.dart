@@ -21,6 +21,8 @@ class AppShell extends ConsumerWidget {
 
     final items = <(String path, NavDestination dest)>[
       ('/', NavDestination(icon: Icons.home_outlined, selectedIcon: Icons.home, label: l10n.navHome)),
+      ('/projects',
+          NavDestination(icon: Icons.architecture_outlined, selectedIcon: Icons.architecture, label: l10n.navProjects)),
       ('/team', NavDestination(icon: Icons.group_outlined, selectedIcon: Icons.group, label: l10n.navTeam)),
       if (session.isPlatformAdmin)
         ('/owner',
