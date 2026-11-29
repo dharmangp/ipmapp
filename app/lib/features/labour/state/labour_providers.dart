@@ -2,6 +2,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/supabase/supabase_providers.dart';
 import '../../firm/state/session_controller.dart';
+import '../../projects/data/projects_repository.dart';
+import '../../projects/ui/project_form.dart' show currentLocation;
 import '../data/labour_repository.dart';
 import '../logic/punch_queue.dart';
 import '../models/labour.dart';
@@ -64,3 +66,23 @@ void refreshLabour(WidgetRef ref) {
   ref.invalidate(planConflictsProvider);
   ref.invalidate(salarySheetProvider);
 }
+
+/// Where the device is. Overridden in tests.
+abstract interface class LocationSource {
+  /// Null when there is no fix (no permission, no signal, or more than 8 seconds).
+  Future<(double, double)?> current();
+}
+
+class DeviceLocationSource implements LocationSource {
+  @override
+  Future<(double, double)?> current() =>
+      currentLocation().timeout(const Duration(seconds: 8), onTimeout: () => null);
+}
+
+final locationSourceProvider = Provider<LocationSource>((_) => DeviceLocationSource());
+
+/// A project's site: (lat, lng, geofence metres), or null coordinates when the site has none.
+final projectSiteProvider = FutureProvider.family<(double?, double?, int), String>((ref, projectId) async {
+  final p = await ref.watch(projectsRepositoryProvider).getProject(projectId);
+  return (p.details.lat, p.details.lng, p.details.geofenceM);
+});

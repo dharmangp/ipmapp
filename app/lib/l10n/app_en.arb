@@ -1050,5 +1050,80 @@
   "errorAdvanceLimit": "That would take the advance over this person's limit.",
   "errorAlreadyPunchedIn": "You're already punched in.",
   "errorNotPunchedIn": "Punch in first.",
-  "errorInvalidTime": "Check the phone's date and time."
+  "errorInvalidTime": "Check the phone's date and time.",
+  "navLabour": "Labour",
+  "myAttendanceTitle": "My attendance",
+  "myNotLinked": "Your login isn't linked to a worker or contractor record yet. Ask your office.",
+  "myEarned": "Earned",
+  "myPaid": "Paid",
+  "myInProcess": "In process",
+  "myAdvance": "Advance",
+  "punchIn": "Punch in",
+  "punchOut": "Punch out",
+  "punchProject": "Site",
+  "punchLocating": "Getting your location…",
+  "punchNoFix": "No location fix. The punch will be marked.",
+  "punchOffSite": "You're {distance} m from the site.",
+  "@punchOffSite": {
+    "placeholders": {
+      "distance": {
+        "type": "int"
+      }
+    }
+  },
+  "punchAnywayIn": "Punch anyway ({seconds})",
+  "@punchAnywayIn": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "punchAnyway": "Punch anyway",
+  "punchSelfie": "Take a selfie *",
+  "punchWorkPhoto": "Photo of the work *",
+  "punchHeadcount": "How many workers came? *",
+  "punchPending": "Waiting to sync: {count}",
+  "@punchPending": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "punchFailed": "Not saved: {reason}",
+  "@punchFailed": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "punchedInSince": "Punched in at {time}",
+  "@punchedInSince": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "dayPresent": "Present",
+  "dayHalf": "Half day",
+  "dayPresent15": "1.5× day",
+  "dayPresent2": "2× day",
+  "dayPresentOt": "Present + OT",
+  "dayPaidLeave": "Paid leave",
+  "dayWeekOff": "Week off",
+  "dayHoliday": "Holiday",
+  "dayAbsent": "Absent",
+  "dayMissedPunchOut": "Missed punch-out",
+  "payModeBank": "Bank",
+  "payModeUpi": "UPI",
+  "payModeCash": "Cash",
+  "payModeCheque": "Cheque",
+  "payStatusRequested": "Requested",
+  "payStatusPending": "To pay",
+  "payStatusPendingVerification": "Paid – to confirm",
+  "payStatusConfirmed": "Confirmed",
+  "payStatusRejected": "Rejected"
 }

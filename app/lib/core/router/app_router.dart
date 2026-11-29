@@ -12,6 +12,7 @@ import '../../features/firm/ui/create_firm_page.dart';
 import '../../features/firm/ui/select_firm_page.dart';
 import '../../features/firm/ui/splash_page.dart';
 import '../../features/home/ui/home_page.dart';
+import '../../features/labour/ui/my_attendance_page.dart';
 import '../../features/materials/ui/materials_hub_page.dart';
 import '../../features/materials/ui/request_detail_page.dart';
 import '../../features/materials/ui/request_edit_page.dart';
@@ -60,6 +61,7 @@ List<RouteBase> shellRoutes() => [
         path: '/materials/requests/:id',
         builder: (_, s) => RequestDetailPage(requestId: s.pathParameters['id']!),
       ),
+      GoRoute(path: '/me/attendance', builder: (_, _) => const MyAttendancePage()),
       GoRoute(path: '/team', builder: (_, _) => const TeamPage()),
       GoRoute(path: '/team/permissions', builder: (_, _) => const _ActiveFirmPermissions()),
       GoRoute(path: '/owner', builder: (_, _) => const OwnerFirmsPage()),

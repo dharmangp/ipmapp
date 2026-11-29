@@ -3273,6 +3273,246 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Check the phone\'s date and time.'**
   String get errorInvalidTime;
+
+  /// No description provided for @navLabour.
+  ///
+  /// In en, this message translates to:
+  /// **'Labour'**
+  String get navLabour;
+
+  /// No description provided for @myAttendanceTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'My attendance'**
+  String get myAttendanceTitle;
+
+  /// No description provided for @myNotLinked.
+  ///
+  /// In en, this message translates to:
+  /// **'Your login isn\'t linked to a worker or contractor record yet. Ask your office.'**
+  String get myNotLinked;
+
+  /// No description provided for @myEarned.
+  ///
+  /// In en, this message translates to:
+  /// **'Earned'**
+  String get myEarned;
+
+  /// No description provided for @myPaid.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid'**
+  String get myPaid;
+
+  /// No description provided for @myInProcess.
+  ///
+  /// In en, this message translates to:
+  /// **'In process'**
+  String get myInProcess;
+
+  /// No description provided for @myAdvance.
+  ///
+  /// In en, this message translates to:
+  /// **'Advance'**
+  String get myAdvance;
+
+  /// No description provided for @punchIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Punch in'**
+  String get punchIn;
+
+  /// No description provided for @punchOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Punch out'**
+  String get punchOut;
+
+  /// No description provided for @punchProject.
+  ///
+  /// In en, this message translates to:
+  /// **'Site'**
+  String get punchProject;
+
+  /// No description provided for @punchLocating.
+  ///
+  /// In en, this message translates to:
+  /// **'Getting your location…'**
+  String get punchLocating;
+
+  /// No description provided for @punchNoFix.
+  ///
+  /// In en, this message translates to:
+  /// **'No location fix. The punch will be marked.'**
+  String get punchNoFix;
+
+  /// No description provided for @punchOffSite.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re {distance} m from the site.'**
+  String punchOffSite(int distance);
+
+  /// No description provided for @punchAnywayIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Punch anyway ({seconds})'**
+  String punchAnywayIn(int seconds);
+
+  /// No description provided for @punchAnyway.
+  ///
+  /// In en, this message translates to:
+  /// **'Punch anyway'**
+  String get punchAnyway;
+
+  /// No description provided for @punchSelfie.
+  ///
+  /// In en, this message translates to:
+  /// **'Take a selfie *'**
+  String get punchSelfie;
+
+  /// No description provided for @punchWorkPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo of the work *'**
+  String get punchWorkPhoto;
+
+  /// No description provided for @punchHeadcount.
+  ///
+  /// In en, this message translates to:
+  /// **'How many workers came? *'**
+  String get punchHeadcount;
+
+  /// No description provided for @punchPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting to sync: {count}'**
+  String punchPending(int count);
+
+  /// No description provided for @punchFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Not saved: {reason}'**
+  String punchFailed(String reason);
+
+  /// No description provided for @punchedInSince.
+  ///
+  /// In en, this message translates to:
+  /// **'Punched in at {time}'**
+  String punchedInSince(String time);
+
+  /// No description provided for @dayPresent.
+  ///
+  /// In en, this message translates to:
+  /// **'Present'**
+  String get dayPresent;
+
+  /// No description provided for @dayHalf.
+  ///
+  /// In en, this message translates to:
+  /// **'Half day'**
+  String get dayHalf;
+
+  /// No description provided for @dayPresent15.
+  ///
+  /// In en, this message translates to:
+  /// **'1.5× day'**
+  String get dayPresent15;
+
+  /// No description provided for @dayPresent2.
+  ///
+  /// In en, this message translates to:
+  /// **'2× day'**
+  String get dayPresent2;
+
+  /// No description provided for @dayPresentOt.
+  ///
+  /// In en, this message translates to:
+  /// **'Present + OT'**
+  String get dayPresentOt;
+
+  /// No description provided for @dayPaidLeave.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid leave'**
+  String get dayPaidLeave;
+
+  /// No description provided for @dayWeekOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Week off'**
+  String get dayWeekOff;
+
+  /// No description provided for @dayHoliday.
+  ///
+  /// In en, this message translates to:
+  /// **'Holiday'**
+  String get dayHoliday;
+
+  /// No description provided for @dayAbsent.
+  ///
+  /// In en, this message translates to:
+  /// **'Absent'**
+  String get dayAbsent;
+
+  /// No description provided for @dayMissedPunchOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Missed punch-out'**
+  String get dayMissedPunchOut;
+
+  /// No description provided for @payModeBank.
+  ///
+  /// In en, this message translates to:
+  /// **'Bank'**
+  String get payModeBank;
+
+  /// No description provided for @payModeUpi.
+  ///
+  /// In en, this message translates to:
+  /// **'UPI'**
+  String get payModeUpi;
+
+  /// No description provided for @payModeCash.
+  ///
+  /// In en, this message translates to:
+  /// **'Cash'**
+  String get payModeCash;
+
+  /// No description provided for @payModeCheque.
+  ///
+  /// In en, this message translates to:
+  /// **'Cheque'**
+  String get payModeCheque;
+
+  /// No description provided for @payStatusRequested.
+  ///
+  /// In en, this message translates to:
+  /// **'Requested'**
+  String get payStatusRequested;
+
+  /// No description provided for @payStatusPending.
+  ///
+  /// In en, this message translates to:
+  /// **'To pay'**
+  String get payStatusPending;
+
+  /// No description provided for @payStatusPendingVerification.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid – to confirm'**
+  String get payStatusPendingVerification;
+
+  /// No description provided for @payStatusConfirmed.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirmed'**
+  String get payStatusConfirmed;
+
+  /// No description provided for @payStatusRejected.
+  ///
+  /// In en, this message translates to:
+  /// **'Rejected'**
+  String get payStatusRejected;
 }
 
 class _AppLocalizationsDelegate

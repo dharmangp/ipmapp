@@ -1888,4 +1888,135 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get errorInvalidTime => 'Check the phone\'s date and time.';
+
+  @override
+  String get navLabour => 'Labour';
+
+  @override
+  String get myAttendanceTitle => 'My attendance';
+
+  @override
+  String get myNotLinked =>
+      'Your login isn\'t linked to a worker or contractor record yet. Ask your office.';
+
+  @override
+  String get myEarned => 'Earned';
+
+  @override
+  String get myPaid => 'Paid';
+
+  @override
+  String get myInProcess => 'In process';
+
+  @override
+  String get myAdvance => 'Advance';
+
+  @override
+  String get punchIn => 'Punch in';
+
+  @override
+  String get punchOut => 'Punch out';
+
+  @override
+  String get punchProject => 'Site';
+
+  @override
+  String get punchLocating => 'Getting your location…';
+
+  @override
+  String get punchNoFix => 'No location fix. The punch will be marked.';
+
+  @override
+  String punchOffSite(int distance) {
+    return 'You\'re $distance m from the site.';
+  }
+
+  @override
+  String punchAnywayIn(int seconds) {
+    return 'Punch anyway ($seconds)';
+  }
+
+  @override
+  String get punchAnyway => 'Punch anyway';
+
+  @override
+  String get punchSelfie => 'Take a selfie *';
+
+  @override
+  String get punchWorkPhoto => 'Photo of the work *';
+
+  @override
+  String get punchHeadcount => 'How many workers came? *';
+
+  @override
+  String punchPending(int count) {
+    return 'Waiting to sync: $count';
+  }
+
+  @override
+  String punchFailed(String reason) {
+    return 'Not saved: $reason';
+  }
+
+  @override
+  String punchedInSince(String time) {
+    return 'Punched in at $time';
+  }
+
+  @override
+  String get dayPresent => 'Present';
+
+  @override
+  String get dayHalf => 'Half day';
+
+  @override
+  String get dayPresent15 => '1.5× day';
+
+  @override
+  String get dayPresent2 => '2× day';
+
+  @override
+  String get dayPresentOt => 'Present + OT';
+
+  @override
+  String get dayPaidLeave => 'Paid leave';
+
+  @override
+  String get dayWeekOff => 'Week off';
+
+  @override
+  String get dayHoliday => 'Holiday';
+
+  @override
+  String get dayAbsent => 'Absent';
+
+  @override
+  String get dayMissedPunchOut => 'Missed punch-out';
+
+  @override
+  String get payModeBank => 'Bank';
+
+  @override
+  String get payModeUpi => 'UPI';
+
+  @override
+  String get payModeCash => 'Cash';
+
+  @override
+  String get payModeCheque => 'Cheque';
+
+  @override
+  String get payStatusRequested => 'Requested';
+
+  @override
+  String get payStatusPending => 'To pay';
+
+  @override
+  String get payStatusPendingVerification => 'Paid – to confirm';
+
+  @override
+  String get payStatusConfirmed => 'Confirmed';
+
+  @override
+  String get payStatusRejected => 'Rejected';
 }
