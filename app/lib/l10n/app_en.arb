@@ -1045,5 +1045,10 @@
   },
   "stockAddItem": "Add item",
   "stockAddItemPick": "Catalogue item",
-  "stockAddStock": "Add stock"
+  "stockAddStock": "Add stock",
+  "errorPeriodSettled": "That date is in a settled period and is locked.",
+  "errorAdvanceLimit": "That would take the advance over this person's limit.",
+  "errorAlreadyPunchedIn": "You're already punched in.",
+  "errorNotPunchedIn": "Punch in first.",
+  "errorInvalidTime": "Check the phone's date and time."
 }

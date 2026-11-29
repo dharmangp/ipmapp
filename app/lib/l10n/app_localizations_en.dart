@@ -1871,4 +1871,21 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get stockAddStock => 'Add stock';
+
+  @override
+  String get errorPeriodSettled =>
+      'That date is in a settled period and is locked.';
+
+  @override
+  String get errorAdvanceLimit =>
+      'That would take the advance over this person\'s limit.';
+
+  @override
+  String get errorAlreadyPunchedIn => 'You\'re already punched in.';
+
+  @override
+  String get errorNotPunchedIn => 'Punch in first.';
+
+  @override
+  String get errorInvalidTime => 'Check the phone\'s date and time.';
 }

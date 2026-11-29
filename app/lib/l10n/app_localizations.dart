@@ -3243,6 +3243,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Add stock'**
   String get stockAddStock;
+
+  /// No description provided for @errorPeriodSettled.
+  ///
+  /// In en, this message translates to:
+  /// **'That date is in a settled period and is locked.'**
+  String get errorPeriodSettled;
+
+  /// No description provided for @errorAdvanceLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'That would take the advance over this person\'s limit.'**
+  String get errorAdvanceLimit;
+
+  /// No description provided for @errorAlreadyPunchedIn.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re already punched in.'**
+  String get errorAlreadyPunchedIn;
+
+  /// No description provided for @errorNotPunchedIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Punch in first.'**
+  String get errorNotPunchedIn;
+
+  /// No description provided for @errorInvalidTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Check the phone\'s date and time.'**
+  String get errorInvalidTime;
 }
 
 class _AppLocalizationsDelegate

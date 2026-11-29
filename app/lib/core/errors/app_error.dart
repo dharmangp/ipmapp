@@ -17,6 +17,11 @@ enum AppErrorCode {
   invalidDates('invalid_dates'),
   insufficientStock('insufficient_stock'),
   invalidState('invalid_state'),
+  periodSettled('period_settled'),
+  advanceLimit('advance_limit'),
+  alreadyPunchedIn('already_punched_in'),
+  notPunchedIn('not_punched_in'),
+  invalidTime('invalid_time'),
   network(null),
   unknown(null);
 
@@ -69,6 +74,11 @@ String appErrorMessage(AppLocalizations l10n, AppErrorCode code) => switch (code
       AppErrorCode.invalidDates => l10n.errorInvalidDates,
       AppErrorCode.insufficientStock => l10n.errorInsufficientStock,
       AppErrorCode.invalidState => l10n.errorInvalidState,
+      AppErrorCode.periodSettled => l10n.errorPeriodSettled,
+      AppErrorCode.advanceLimit => l10n.errorAdvanceLimit,
+      AppErrorCode.alreadyPunchedIn => l10n.errorAlreadyPunchedIn,
+      AppErrorCode.notPunchedIn => l10n.errorNotPunchedIn,
+      AppErrorCode.invalidTime => l10n.errorInvalidTime,
       AppErrorCode.network => l10n.errorNetwork,
       AppErrorCode.unknown => l10n.errorUnknown,
     };
