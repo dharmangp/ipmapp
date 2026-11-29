@@ -49,6 +49,9 @@ dependencies:
   geolocator: ^14.0.1
   url_launcher: ^6.3.3
   uuid: ^4.6.0
+  archive: ^4.7.1
+  xml: ^7.1.0
+  pdf: ^3.13.1
 
 dev_dependencies:
   flutter_test:

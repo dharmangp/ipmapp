@@ -318,5 +318,19 @@
   "platformSettingsBody": "Printed on subscription GST invoices. The state decides CGST/SGST or IGST.",
   "settingsLegalName": "Legal name",
   "settingsGstin": "GSTIN",
-  "settingsStateCode": "State code (2 digits)"
+  "settingsStateCode": "State code (2 digits)",
+  "importTitle": "Import from Excel",
+  "importBadFile": "This file isn't an Excel (.xlsx) workbook.",
+  "importSheet": "Sheet",
+  "importHeaderRow": "Header row",
+  "importRowN": "Row {n}",
+  "@importRowN": {"placeholders": {"n": {"type": "int"}}},
+  "importNotUsed": "— not used —",
+  "importRequiredHint": "* required",
+  "importPreview": "Preview",
+  "importNoRows": "No rows to import yet. Match the columns above.",
+  "importRowsButton": "{count, plural, =1{Import 1 row} other{Import {count} rows}}",
+  "@importRowsButton": {"placeholders": {"count": {"type": "int"}}},
+  "importDone": "{count, plural, =0{Nothing new imported.} =1{Imported 1 row.} other{Imported {count} rows.}}",
+  "@importDone": {"placeholders": {"count": {"type": "int"}}}
 }

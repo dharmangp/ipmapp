@@ -1773,6 +1773,72 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'State code (2 digits)'**
   String get settingsStateCode;
+
+  /// No description provided for @importTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Import from Excel'**
+  String get importTitle;
+
+  /// No description provided for @importBadFile.
+  ///
+  /// In en, this message translates to:
+  /// **'This file isn\'t an Excel (.xlsx) workbook.'**
+  String get importBadFile;
+
+  /// No description provided for @importSheet.
+  ///
+  /// In en, this message translates to:
+  /// **'Sheet'**
+  String get importSheet;
+
+  /// No description provided for @importHeaderRow.
+  ///
+  /// In en, this message translates to:
+  /// **'Header row'**
+  String get importHeaderRow;
+
+  /// No description provided for @importRowN.
+  ///
+  /// In en, this message translates to:
+  /// **'Row {n}'**
+  String importRowN(int n);
+
+  /// No description provided for @importNotUsed.
+  ///
+  /// In en, this message translates to:
+  /// **'— not used —'**
+  String get importNotUsed;
+
+  /// No description provided for @importRequiredHint.
+  ///
+  /// In en, this message translates to:
+  /// **'* required'**
+  String get importRequiredHint;
+
+  /// No description provided for @importPreview.
+  ///
+  /// In en, this message translates to:
+  /// **'Preview'**
+  String get importPreview;
+
+  /// No description provided for @importNoRows.
+  ///
+  /// In en, this message translates to:
+  /// **'No rows to import yet. Match the columns above.'**
+  String get importNoRows;
+
+  /// No description provided for @importRowsButton.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Import 1 row} other{Import {count} rows}}'**
+  String importRowsButton(int count);
+
+  /// No description provided for @importDone.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{Nothing new imported.} =1{Imported 1 row.} other{Imported {count} rows.}}'**
+  String importDone(int count);
 }
 
 class _AppLocalizationsDelegate

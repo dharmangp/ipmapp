@@ -982,4 +982,56 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingsStateCode => 'State code (2 digits)';
+
+  @override
+  String get importTitle => 'Import from Excel';
+
+  @override
+  String get importBadFile => 'This file isn\'t an Excel (.xlsx) workbook.';
+
+  @override
+  String get importSheet => 'Sheet';
+
+  @override
+  String get importHeaderRow => 'Header row';
+
+  @override
+  String importRowN(int n) {
+    return 'Row $n';
+  }
+
+  @override
+  String get importNotUsed => '— not used —';
+
+  @override
+  String get importRequiredHint => '* required';
+
+  @override
+  String get importPreview => 'Preview';
+
+  @override
+  String get importNoRows => 'No rows to import yet. Match the columns above.';
+
+  @override
+  String importRowsButton(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Import $count rows',
+      one: 'Import 1 row',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String importDone(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Imported $count rows.',
+      one: 'Imported 1 row.',
+      zero: 'Nothing new imported.',
+    );
+    return '$_temp0';
+  }
 }
