@@ -2146,4 +2146,138 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get planAddChowk => 'Add chowk labour';
+
+  @override
+  String get peopleSearch => 'Search people or trade';
+
+  @override
+  String get peopleAddWorker => 'Add worker';
+
+  @override
+  String get peopleEditWorker => 'Edit worker';
+
+  @override
+  String get peopleAddContractor => 'Add contractor';
+
+  @override
+  String get peopleEmpty => 'No workers or contractors yet.';
+
+  @override
+  String peopleDaily(String amount) {
+    return '$amount/day';
+  }
+
+  @override
+  String peopleMonthly(String amount) {
+    return '$amount/month';
+  }
+
+  @override
+  String get peopleTrade => 'Trade';
+
+  @override
+  String get peopleDailyWage => 'Daily wage';
+
+  @override
+  String get peopleMonthlySalary => 'Monthly salary';
+
+  @override
+  String get peopleOtRate => 'OT rate per hour';
+
+  @override
+  String get peopleAllowances => 'Allowances per month';
+
+  @override
+  String get peopleDeductions => 'Deductions per month';
+
+  @override
+  String get peopleMaxAdvance => 'Maximum advance';
+
+  @override
+  String get peopleWeeklyOff => 'Weekly off';
+
+  @override
+  String get peopleLogin => 'Login (for self punching)';
+
+  @override
+  String get peopleNoLogin => 'No login – marked by the site';
+
+  @override
+  String get peoplePay => 'Pay / advance';
+
+  @override
+  String get peopleSettle => 'Settle up to…';
+
+  @override
+  String get wdSun => 'Sun';
+
+  @override
+  String get wdMon => 'Mon';
+
+  @override
+  String get wdTue => 'Tue';
+
+  @override
+  String get wdWed => 'Wed';
+
+  @override
+  String get wdThu => 'Thu';
+
+  @override
+  String get wdFri => 'Fri';
+
+  @override
+  String get wdSat => 'Sat';
+
+  @override
+  String get payKindWage => 'Wage';
+
+  @override
+  String get payKindAdvance => 'Advance';
+
+  @override
+  String get payAmount => 'Amount';
+
+  @override
+  String get payReference => 'Reference (UTR, cheque no.)';
+
+  @override
+  String get payMarkPaid => 'Mark paid';
+
+  @override
+  String get payConfirm => 'Confirm';
+
+  @override
+  String get payFilterToPay => 'To pay';
+
+  @override
+  String get payFilterToConfirm => 'To confirm';
+
+  @override
+  String get payEmpty => 'No payments here.';
+
+  @override
+  String get payStageRunning => 'Running bill';
+
+  @override
+  String get payStageFinal => 'Final bill';
+
+  @override
+  String get settleUpTo => 'Settle up to';
+
+  @override
+  String get settleWriteOff => 'Write off the balance';
+
+  @override
+  String get settleHelp =>
+      'Days and payments up to this date are locked. The balance carries forward unless written off.';
+
+  @override
+  String get chowkAdd => 'Add chowk labour';
+
+  @override
+  String get chowkRate => 'Rate per person per day (₹)';
+
+  @override
+  String get chowkDays => 'Days';
 }

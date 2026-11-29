@@ -1231,5 +1231,62 @@
   "planContractor": "Contractor",
   "planChowkTrade": "Chowk labour trade",
   "planChowkCount": "Count",
-  "planAddChowk": "Add chowk labour"
+  "planAddChowk": "Add chowk labour",
+  "peopleSearch": "Search people or trade",
+  "peopleAddWorker": "Add worker",
+  "peopleEditWorker": "Edit worker",
+  "peopleAddContractor": "Add contractor",
+  "peopleEmpty": "No workers or contractors yet.",
+  "peopleDaily": "{amount}/day",
+  "@peopleDaily": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "peopleMonthly": "{amount}/month",
+  "@peopleMonthly": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "peopleTrade": "Trade",
+  "peopleDailyWage": "Daily wage",
+  "peopleMonthlySalary": "Monthly salary",
+  "peopleOtRate": "OT rate per hour",
+  "peopleAllowances": "Allowances per month",
+  "peopleDeductions": "Deductions per month",
+  "peopleMaxAdvance": "Maximum advance",
+  "peopleWeeklyOff": "Weekly off",
+  "peopleLogin": "Login (for self punching)",
+  "peopleNoLogin": "No login – marked by the site",
+  "peoplePay": "Pay / advance",
+  "peopleSettle": "Settle up to…",
+  "wdSun": "Sun",
+  "wdMon": "Mon",
+  "wdTue": "Tue",
+  "wdWed": "Wed",
+  "wdThu": "Thu",
+  "wdFri": "Fri",
+  "wdSat": "Sat",
+  "payKindWage": "Wage",
+  "payKindAdvance": "Advance",
+  "payAmount": "Amount",
+  "payReference": "Reference (UTR, cheque no.)",
+  "payMarkPaid": "Mark paid",
+  "payConfirm": "Confirm",
+  "payFilterToPay": "To pay",
+  "payFilterToConfirm": "To confirm",
+  "payEmpty": "No payments here.",
+  "payStageRunning": "Running bill",
+  "payStageFinal": "Final bill",
+  "settleUpTo": "Settle up to",
+  "settleWriteOff": "Write off the balance",
+  "settleHelp": "Days and payments up to this date are locked. The balance carries forward unless written off.",
+  "chowkAdd": "Add chowk labour",
+  "chowkRate": "Rate per person per day (₹)",
+  "chowkDays": "Days"
 }

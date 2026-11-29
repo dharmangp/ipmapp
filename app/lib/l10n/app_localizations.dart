@@ -3717,6 +3717,264 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Add chowk labour'**
   String get planAddChowk;
+
+  /// No description provided for @peopleSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Search people or trade'**
+  String get peopleSearch;
+
+  /// No description provided for @peopleAddWorker.
+  ///
+  /// In en, this message translates to:
+  /// **'Add worker'**
+  String get peopleAddWorker;
+
+  /// No description provided for @peopleEditWorker.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit worker'**
+  String get peopleEditWorker;
+
+  /// No description provided for @peopleAddContractor.
+  ///
+  /// In en, this message translates to:
+  /// **'Add contractor'**
+  String get peopleAddContractor;
+
+  /// No description provided for @peopleEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No workers or contractors yet.'**
+  String get peopleEmpty;
+
+  /// No description provided for @peopleDaily.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount}/day'**
+  String peopleDaily(String amount);
+
+  /// No description provided for @peopleMonthly.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount}/month'**
+  String peopleMonthly(String amount);
+
+  /// No description provided for @peopleTrade.
+  ///
+  /// In en, this message translates to:
+  /// **'Trade'**
+  String get peopleTrade;
+
+  /// No description provided for @peopleDailyWage.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily wage'**
+  String get peopleDailyWage;
+
+  /// No description provided for @peopleMonthlySalary.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly salary'**
+  String get peopleMonthlySalary;
+
+  /// No description provided for @peopleOtRate.
+  ///
+  /// In en, this message translates to:
+  /// **'OT rate per hour'**
+  String get peopleOtRate;
+
+  /// No description provided for @peopleAllowances.
+  ///
+  /// In en, this message translates to:
+  /// **'Allowances per month'**
+  String get peopleAllowances;
+
+  /// No description provided for @peopleDeductions.
+  ///
+  /// In en, this message translates to:
+  /// **'Deductions per month'**
+  String get peopleDeductions;
+
+  /// No description provided for @peopleMaxAdvance.
+  ///
+  /// In en, this message translates to:
+  /// **'Maximum advance'**
+  String get peopleMaxAdvance;
+
+  /// No description provided for @peopleWeeklyOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Weekly off'**
+  String get peopleWeeklyOff;
+
+  /// No description provided for @peopleLogin.
+  ///
+  /// In en, this message translates to:
+  /// **'Login (for self punching)'**
+  String get peopleLogin;
+
+  /// No description provided for @peopleNoLogin.
+  ///
+  /// In en, this message translates to:
+  /// **'No login – marked by the site'**
+  String get peopleNoLogin;
+
+  /// No description provided for @peoplePay.
+  ///
+  /// In en, this message translates to:
+  /// **'Pay / advance'**
+  String get peoplePay;
+
+  /// No description provided for @peopleSettle.
+  ///
+  /// In en, this message translates to:
+  /// **'Settle up to…'**
+  String get peopleSettle;
+
+  /// No description provided for @wdSun.
+  ///
+  /// In en, this message translates to:
+  /// **'Sun'**
+  String get wdSun;
+
+  /// No description provided for @wdMon.
+  ///
+  /// In en, this message translates to:
+  /// **'Mon'**
+  String get wdMon;
+
+  /// No description provided for @wdTue.
+  ///
+  /// In en, this message translates to:
+  /// **'Tue'**
+  String get wdTue;
+
+  /// No description provided for @wdWed.
+  ///
+  /// In en, this message translates to:
+  /// **'Wed'**
+  String get wdWed;
+
+  /// No description provided for @wdThu.
+  ///
+  /// In en, this message translates to:
+  /// **'Thu'**
+  String get wdThu;
+
+  /// No description provided for @wdFri.
+  ///
+  /// In en, this message translates to:
+  /// **'Fri'**
+  String get wdFri;
+
+  /// No description provided for @wdSat.
+  ///
+  /// In en, this message translates to:
+  /// **'Sat'**
+  String get wdSat;
+
+  /// No description provided for @payKindWage.
+  ///
+  /// In en, this message translates to:
+  /// **'Wage'**
+  String get payKindWage;
+
+  /// No description provided for @payKindAdvance.
+  ///
+  /// In en, this message translates to:
+  /// **'Advance'**
+  String get payKindAdvance;
+
+  /// No description provided for @payAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount'**
+  String get payAmount;
+
+  /// No description provided for @payReference.
+  ///
+  /// In en, this message translates to:
+  /// **'Reference (UTR, cheque no.)'**
+  String get payReference;
+
+  /// No description provided for @payMarkPaid.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark paid'**
+  String get payMarkPaid;
+
+  /// No description provided for @payConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm'**
+  String get payConfirm;
+
+  /// No description provided for @payFilterToPay.
+  ///
+  /// In en, this message translates to:
+  /// **'To pay'**
+  String get payFilterToPay;
+
+  /// No description provided for @payFilterToConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'To confirm'**
+  String get payFilterToConfirm;
+
+  /// No description provided for @payEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No payments here.'**
+  String get payEmpty;
+
+  /// No description provided for @payStageRunning.
+  ///
+  /// In en, this message translates to:
+  /// **'Running bill'**
+  String get payStageRunning;
+
+  /// No description provided for @payStageFinal.
+  ///
+  /// In en, this message translates to:
+  /// **'Final bill'**
+  String get payStageFinal;
+
+  /// No description provided for @settleUpTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Settle up to'**
+  String get settleUpTo;
+
+  /// No description provided for @settleWriteOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Write off the balance'**
+  String get settleWriteOff;
+
+  /// No description provided for @settleHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Days and payments up to this date are locked. The balance carries forward unless written off.'**
+  String get settleHelp;
+
+  /// No description provided for @chowkAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add chowk labour'**
+  String get chowkAdd;
+
+  /// No description provided for @chowkRate.
+  ///
+  /// In en, this message translates to:
+  /// **'Rate per person per day (₹)'**
+  String get chowkRate;
+
+  /// No description provided for @chowkDays.
+  ///
+  /// In en, this message translates to:
+  /// **'Days'**
+  String get chowkDays;
 }
 
 class _AppLocalizationsDelegate
