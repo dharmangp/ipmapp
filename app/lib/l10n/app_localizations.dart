@@ -3975,6 +3975,132 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Days'**
   String get chowkDays;
+
+  /// No description provided for @navMyAttendance.
+  ///
+  /// In en, this message translates to:
+  /// **'Attendance'**
+  String get navMyAttendance;
+
+  /// No description provided for @salaryGenerate.
+  ///
+  /// In en, this message translates to:
+  /// **'Generate sheet'**
+  String get salaryGenerate;
+
+  /// No description provided for @salaryRegenerate.
+  ///
+  /// In en, this message translates to:
+  /// **'Regenerate'**
+  String get salaryRegenerate;
+
+  /// No description provided for @salaryMarkPaid.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark paid'**
+  String get salaryMarkPaid;
+
+  /// No description provided for @salaryStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'{status, select, draft{Draft} approved{Approved} paid{Paid} other{{status}}}'**
+  String salaryStatus(String status);
+
+  /// No description provided for @salaryNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No sheet for this month yet.'**
+  String get salaryNone;
+
+  /// No description provided for @salaryUnits.
+  ///
+  /// In en, this message translates to:
+  /// **'Days'**
+  String get salaryUnits;
+
+  /// No description provided for @salaryGross.
+  ///
+  /// In en, this message translates to:
+  /// **'Gross'**
+  String get salaryGross;
+
+  /// No description provided for @salaryOt.
+  ///
+  /// In en, this message translates to:
+  /// **'OT'**
+  String get salaryOt;
+
+  /// No description provided for @salaryAdvance.
+  ///
+  /// In en, this message translates to:
+  /// **'Advance recovered'**
+  String get salaryAdvance;
+
+  /// No description provided for @salaryPaidInMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Already paid'**
+  String get salaryPaidInMonth;
+
+  /// No description provided for @salaryNet.
+  ///
+  /// In en, this message translates to:
+  /// **'Net'**
+  String get salaryNet;
+
+  /// No description provided for @salaryPayslip.
+  ///
+  /// In en, this message translates to:
+  /// **'Payslip'**
+  String get salaryPayslip;
+
+  /// No description provided for @salaryTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Total net {amount}'**
+  String salaryTotal(String amount);
+
+  /// No description provided for @pdfPayslipTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Payslip · {name} · {month}'**
+  String pdfPayslipTitle(String name, String month);
+
+  /// No description provided for @pdfReportTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Attendance · {name} · {month}'**
+  String pdfReportTitle(String name, String month);
+
+  /// No description provided for @pdfLedgerTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Ledger · {name}'**
+  String pdfLedgerTitle(String name);
+
+  /// No description provided for @pdfBalance.
+  ///
+  /// In en, this message translates to:
+  /// **'Balance'**
+  String get pdfBalance;
+
+  /// No description provided for @homeOffSite.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 off-site punch today} other{{count} off-site punches today}}'**
+  String homeOffSite(int count);
+
+  /// No description provided for @homeMissed.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 missed punch-out} other{{count} missed punch-outs}}'**
+  String homeMissed(int count);
+
+  /// No description provided for @homeDoubleBookings.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 double booking tomorrow} other{{count} double bookings tomorrow}}'**
+  String homeDoubleBookings(int count);
 }
 
 class _AppLocalizationsDelegate

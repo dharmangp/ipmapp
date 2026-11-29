@@ -58,6 +58,9 @@ abstract interface class LabourRepository {
   Future<int> setDayPlan(String firmId, DateTime date, String projectId, List<Map<String, Object?>> entries);
   Future<List<PlanEntry>> dayPlan(String firmId, DateTime date);
   Future<List<PlanConflict>> planConflicts(String firmId, DateTime date);
+
+  /// Off-site punches today, unconfirmed missed punch-outs in the last 7 days, double bookings tomorrow.
+  Future<LabourAlerts> labourAlerts(String firmId);
 }
 
 final labourRepositoryProvider = Provider<LabourRepository>((ref) {
@@ -266,4 +269,28 @@ class SupabaseLabourRepository implements LabourRepository {
   @override
   Future<List<PlanConflict>> planConflicts(String firmId, DateTime date) =>
       _rows('plan_conflicts', {'p_firm': firmId, 'p_date': dbDay(date)}, PlanConflict.fromJson);
+
+  @override
+  Future<LabourAlerts> labourAlerts(String firmId) => guarded(() async {
+        final now = DateTime.now();
+        final today = DateTime(now.year, now.month, now.day);
+        final offSite = await _client
+            .from('punches')
+            .select('id')
+            .eq('firm_id', firmId)
+            .eq('off_site', true)
+            .gte('at', today.toUtc().toIso8601String());
+        final missed = await _client
+            .from('attendance_days')
+            .select('id')
+            .eq('firm_id', firmId)
+            .eq('day_type', 'missed_punch_out')
+            .eq('set_by_office', false)
+            .gte('date', dbDay(today.subtract(const Duration(days: 7))));
+        final conflicts = await planConflicts(firmId, today.add(const Duration(days: 1)));
+        return LabourAlerts(
+            offSiteToday: (offSite as List).length,
+            missedPunchOuts: (missed as List).length,
+            doubleBookingsTomorrow: conflicts.length);
+      });
 }

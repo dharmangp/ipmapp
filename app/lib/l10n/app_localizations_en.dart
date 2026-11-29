@@ -2280,4 +2280,107 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get chowkDays => 'Days';
+
+  @override
+  String get navMyAttendance => 'Attendance';
+
+  @override
+  String get salaryGenerate => 'Generate sheet';
+
+  @override
+  String get salaryRegenerate => 'Regenerate';
+
+  @override
+  String get salaryMarkPaid => 'Mark paid';
+
+  @override
+  String salaryStatus(String status) {
+    String _temp0 = intl.Intl.selectLogic(status, {
+      'draft': 'Draft',
+      'approved': 'Approved',
+      'paid': 'Paid',
+      'other': '$status',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get salaryNone => 'No sheet for this month yet.';
+
+  @override
+  String get salaryUnits => 'Days';
+
+  @override
+  String get salaryGross => 'Gross';
+
+  @override
+  String get salaryOt => 'OT';
+
+  @override
+  String get salaryAdvance => 'Advance recovered';
+
+  @override
+  String get salaryPaidInMonth => 'Already paid';
+
+  @override
+  String get salaryNet => 'Net';
+
+  @override
+  String get salaryPayslip => 'Payslip';
+
+  @override
+  String salaryTotal(String amount) {
+    return 'Total net $amount';
+  }
+
+  @override
+  String pdfPayslipTitle(String name, String month) {
+    return 'Payslip · $name · $month';
+  }
+
+  @override
+  String pdfReportTitle(String name, String month) {
+    return 'Attendance · $name · $month';
+  }
+
+  @override
+  String pdfLedgerTitle(String name) {
+    return 'Ledger · $name';
+  }
+
+  @override
+  String get pdfBalance => 'Balance';
+
+  @override
+  String homeOffSite(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count off-site punches today',
+      one: '1 off-site punch today',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String homeMissed(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count missed punch-outs',
+      one: '1 missed punch-out',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String homeDoubleBookings(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count double bookings tomorrow',
+      one: '1 double booking tomorrow',
+    );
+    return '$_temp0';
+  }
 }

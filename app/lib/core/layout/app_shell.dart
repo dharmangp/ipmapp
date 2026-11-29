@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../features/firm/models/app_role.dart';
 import '../../features/firm/state/session_controller.dart';
 import '../../features/firm/ui/firm_switcher.dart';
 import '../../l10n/app_localizations.dart';
@@ -25,6 +26,11 @@ class AppShell extends ConsumerWidget {
           NavDestination(icon: Icons.architecture_outlined, selectedIcon: Icons.architecture, label: l10n.navProjects)),
       ('/materials',
           NavDestination(icon: Icons.inventory_2_outlined, selectedIcon: Icons.inventory_2, label: l10n.navMaterials)),
+      if (session.activeFirm?.roles.any((r) => r.isCore) ?? false)
+        ('/labour', NavDestination(icon: Icons.engineering_outlined, selectedIcon: Icons.engineering, label: l10n.navLabour)),
+      if (session.activeFirm?.roles.any((r) => r == AppRole.labour || r == AppRole.contractor) ?? false)
+        ('/me/attendance',
+            NavDestination(icon: Icons.fingerprint_outlined, selectedIcon: Icons.fingerprint, label: l10n.navMyAttendance)),
       ('/team', NavDestination(icon: Icons.group_outlined, selectedIcon: Icons.group, label: l10n.navTeam)),
       if (session.isPlatformAdmin)
         ('/owner',

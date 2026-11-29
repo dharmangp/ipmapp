@@ -86,3 +86,6 @@ final projectSiteProvider = FutureProvider.family<(double?, double?, int), Strin
   final p = await ref.watch(projectsRepositoryProvider).getProject(projectId);
   return (p.details.lat, p.details.lng, p.details.geofenceM);
 });
+
+final labourAlertsProvider =
+    FutureProvider.family<LabourAlerts, String>((ref, firmId) => ref.watch(labourRepositoryProvider).labourAlerts(firmId));

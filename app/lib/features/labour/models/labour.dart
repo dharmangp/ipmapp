@@ -554,3 +554,14 @@ class PlanConflict {
   final String name;
   final List<String> projectNames;
 }
+
+/// Counts for the Home alert card.
+class LabourAlerts {
+  const LabourAlerts({required this.offSiteToday, required this.missedPunchOuts, required this.doubleBookingsTomorrow});
+
+  final int offSiteToday;
+  final int missedPunchOuts;
+  final int doubleBookingsTomorrow;
+
+  bool get isEmpty => offSiteToday == 0 && missedPunchOuts == 0 && doubleBookingsTomorrow == 0;
+}

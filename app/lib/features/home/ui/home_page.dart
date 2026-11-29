@@ -9,6 +9,7 @@ import '../../firm/state/session_controller.dart';
 import '../../firm/ui/firm_status_banner.dart';
 import '../../firm/ui/role_labels.dart';
 import '../../../core/money/quantity.dart';
+import '../../labour/state/labour_providers.dart';
 import '../../materials/data/materials_repository.dart';
 import '../../materials/state/materials_providers.dart';
 import '../../projects/state/projects_providers.dart';
@@ -85,6 +86,7 @@ class HomePage extends ConsumerWidget {
               ),
           ],
         ),
+        _LabourAlertsCard(firmId: firm.id),
         _ApprovalsCard(firmId: firm.id),
         _StockWatchCard(firmId: firm.id),
         // The three projects that most need attention (red first).
@@ -103,6 +105,39 @@ class HomePage extends ConsumerWidget {
             ),
         ],
       ],
+    );
+  }
+}
+
+/// Off-site punches today, missed punch-outs and tomorrow's double bookings, for site and labour roles.
+class _LabourAlertsCard extends ConsumerWidget {
+  const _LabourAlertsCard({required this.firmId});
+
+  final String firmId;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context);
+    bool can(String k) => ref.watch(myPermissionProvider(k)).value ?? false;
+    if (!(can('attendance.mark') || can('labour.manage') || can('plan.manage'))) return const SizedBox.shrink();
+    final a = ref.watch(labourAlertsProvider(firmId)).value;
+    if (a == null || a.isEmpty) return const SizedBox.shrink();
+    final error = Theme.of(context).colorScheme.error;
+    return Padding(
+      padding: const EdgeInsets.only(top: 16),
+      child: Card(
+        key: const Key('home.labourAlerts'),
+        child: ListTile(
+          leading: Icon(Icons.warning_amber_outlined, color: error),
+          title: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            if (a.offSiteToday > 0) Text(l10n.homeOffSite(a.offSiteToday)),
+            if (a.missedPunchOuts > 0) Text(l10n.homeMissed(a.missedPunchOuts)),
+            if (a.doubleBookingsTomorrow > 0) Text(l10n.homeDoubleBookings(a.doubleBookingsTomorrow)),
+          ]),
+          trailing: const Icon(Icons.chevron_right),
+          onTap: () => context.go('/labour'),
+        ),
+      ),
     );
   }
 }

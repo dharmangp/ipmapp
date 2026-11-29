@@ -1288,5 +1288,88 @@
   "settleHelp": "Days and payments up to this date are locked. The balance carries forward unless written off.",
   "chowkAdd": "Add chowk labour",
   "chowkRate": "Rate per person per day (₹)",
-  "chowkDays": "Days"
+  "chowkDays": "Days",
+  "navMyAttendance": "Attendance",
+  "salaryGenerate": "Generate sheet",
+  "salaryRegenerate": "Regenerate",
+  "salaryMarkPaid": "Mark paid",
+  "salaryStatus": "{status, select, draft{Draft} approved{Approved} paid{Paid} other{{status}}}",
+  "@salaryStatus": {
+    "placeholders": {
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "salaryNone": "No sheet for this month yet.",
+  "salaryUnits": "Days",
+  "salaryGross": "Gross",
+  "salaryOt": "OT",
+  "salaryAdvance": "Advance recovered",
+  "salaryPaidInMonth": "Already paid",
+  "salaryNet": "Net",
+  "salaryPayslip": "Payslip",
+  "salaryTotal": "Total net {amount}",
+  "@salaryTotal": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "pdfPayslipTitle": "Payslip · {name} · {month}",
+  "@pdfPayslipTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "month": {
+        "type": "String"
+      }
+    }
+  },
+  "pdfReportTitle": "Attendance · {name} · {month}",
+  "@pdfReportTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "month": {
+        "type": "String"
+      }
+    }
+  },
+  "pdfLedgerTitle": "Ledger · {name}",
+  "@pdfLedgerTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "pdfBalance": "Balance",
+  "homeOffSite": "{count, plural, =1{1 off-site punch today} other{{count} off-site punches today}}",
+  "@homeOffSite": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "homeMissed": "{count, plural, =1{1 missed punch-out} other{{count} missed punch-outs}}",
+  "@homeMissed": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "homeDoubleBookings": "{count, plural, =1{1 double booking tomorrow} other{{count} double bookings tomorrow}}",
+  "@homeDoubleBookings": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
 }
