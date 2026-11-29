@@ -1125,5 +1125,111 @@
   "payStatusPending": "To pay",
   "payStatusPendingVerification": "Paid – to confirm",
   "payStatusConfirmed": "Confirmed",
-  "payStatusRejected": "Rejected"
+  "payStatusRejected": "Rejected",
+  "labourTabToday": "Today",
+  "labourTabPlan": "Plan",
+  "labourTabPeople": "People",
+  "labourTabPayments": "Payments",
+  "labourTabSalary": "Salary",
+  "boardEmpty": "Nobody has punched in or been planned here.",
+  "boardPlanned": "Planned",
+  "boardCrew": "crew",
+  "boardOffSite": "Off-site {distance} m",
+  "@boardOffSite": {
+    "placeholders": {
+      "distance": {
+        "type": "int"
+      }
+    }
+  },
+  "boardWrongSite": "Wrong site",
+  "boardNoFix": "No location",
+  "boardHeadcount": "{count} people",
+  "@boardHeadcount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "boardHeadcountConfirmed": "{count} people · confirmed {confirmed}",
+  "@boardHeadcountConfirmed": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "confirmed": {
+        "type": "int"
+      }
+    }
+  },
+  "boardConfirmHeadcount": "Confirm headcount",
+  "boardFlagged": "Flagged",
+  "boardOtPending": "OT {hours} h · not added",
+  "@boardOtPending": {
+    "placeholders": {
+      "hours": {
+        "type": "double"
+      }
+    }
+  },
+  "boardOtApproved": "OT {hours} h",
+  "@boardOtApproved": {
+    "placeholders": {
+      "hours": {
+        "type": "double"
+      }
+    }
+  },
+  "boardCorrect": "Correct",
+  "boardCorrectTitle": "Correct {name}",
+  "@boardCorrectTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "boardOtHours": "OT hours",
+  "boardApproveOt": "Approve OT",
+  "boardClearFlag": "Clear flag",
+  "boardMarkCrew": "Mark crew",
+  "boardGroupPhoto": "Group photo *",
+  "boardMarkCount": "{count, plural, =0{Mark} =1{Mark 1 person} other{Mark {count} people}}",
+  "@boardMarkCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "planConflict": "{name} is booked at {places}",
+  "@planConflict": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "places": {
+        "type": "String"
+      }
+    }
+  },
+  "planAnd": "and",
+  "planEmpty": "Nobody planned here yet.",
+  "planChowk": "{trade} × {count}",
+  "@planChowk": {
+    "placeholders": {
+      "trade": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "planEdit": "Edit plan",
+  "planContractor": "Contractor",
+  "planChowkTrade": "Chowk labour trade",
+  "planChowkCount": "Count",
+  "planAddChowk": "Add chowk labour"
 }

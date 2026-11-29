@@ -2019,4 +2019,131 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get payStatusRejected => 'Rejected';
+
+  @override
+  String get labourTabToday => 'Today';
+
+  @override
+  String get labourTabPlan => 'Plan';
+
+  @override
+  String get labourTabPeople => 'People';
+
+  @override
+  String get labourTabPayments => 'Payments';
+
+  @override
+  String get labourTabSalary => 'Salary';
+
+  @override
+  String get boardEmpty => 'Nobody has punched in or been planned here.';
+
+  @override
+  String get boardPlanned => 'Planned';
+
+  @override
+  String get boardCrew => 'crew';
+
+  @override
+  String boardOffSite(int distance) {
+    return 'Off-site $distance m';
+  }
+
+  @override
+  String get boardWrongSite => 'Wrong site';
+
+  @override
+  String get boardNoFix => 'No location';
+
+  @override
+  String boardHeadcount(int count) {
+    return '$count people';
+  }
+
+  @override
+  String boardHeadcountConfirmed(int count, int confirmed) {
+    return '$count people · confirmed $confirmed';
+  }
+
+  @override
+  String get boardConfirmHeadcount => 'Confirm headcount';
+
+  @override
+  String get boardFlagged => 'Flagged';
+
+  @override
+  String boardOtPending(double hours) {
+    return 'OT $hours h · not added';
+  }
+
+  @override
+  String boardOtApproved(double hours) {
+    return 'OT $hours h';
+  }
+
+  @override
+  String get boardCorrect => 'Correct';
+
+  @override
+  String boardCorrectTitle(String name) {
+    return 'Correct $name';
+  }
+
+  @override
+  String get boardOtHours => 'OT hours';
+
+  @override
+  String get boardApproveOt => 'Approve OT';
+
+  @override
+  String get boardClearFlag => 'Clear flag';
+
+  @override
+  String get boardMarkCrew => 'Mark crew';
+
+  @override
+  String get boardGroupPhoto => 'Group photo *';
+
+  @override
+  String boardMarkCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Mark $count people',
+      one: 'Mark 1 person',
+      zero: 'Mark',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String planConflict(String name, String places) {
+    return '$name is booked at $places';
+  }
+
+  @override
+  String get planAnd => 'and';
+
+  @override
+  String get planEmpty => 'Nobody planned here yet.';
+
+  @override
+  String planChowk(String trade, int count) {
+    return '$trade × $count';
+  }
+
+  @override
+  String get planEdit => 'Edit plan';
+
+  @override
+  String get planContractor => 'Contractor';
+
+  @override
+  String get planChowkTrade => 'Chowk labour trade';
+
+  @override
+  String get planChowkCount => 'Count';
+
+  @override
+  String get planAddChowk => 'Add chowk labour';
 }

@@ -3513,6 +3513,210 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Rejected'**
   String get payStatusRejected;
+
+  /// No description provided for @labourTabToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get labourTabToday;
+
+  /// No description provided for @labourTabPlan.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan'**
+  String get labourTabPlan;
+
+  /// No description provided for @labourTabPeople.
+  ///
+  /// In en, this message translates to:
+  /// **'People'**
+  String get labourTabPeople;
+
+  /// No description provided for @labourTabPayments.
+  ///
+  /// In en, this message translates to:
+  /// **'Payments'**
+  String get labourTabPayments;
+
+  /// No description provided for @labourTabSalary.
+  ///
+  /// In en, this message translates to:
+  /// **'Salary'**
+  String get labourTabSalary;
+
+  /// No description provided for @boardEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Nobody has punched in or been planned here.'**
+  String get boardEmpty;
+
+  /// No description provided for @boardPlanned.
+  ///
+  /// In en, this message translates to:
+  /// **'Planned'**
+  String get boardPlanned;
+
+  /// No description provided for @boardCrew.
+  ///
+  /// In en, this message translates to:
+  /// **'crew'**
+  String get boardCrew;
+
+  /// No description provided for @boardOffSite.
+  ///
+  /// In en, this message translates to:
+  /// **'Off-site {distance} m'**
+  String boardOffSite(int distance);
+
+  /// No description provided for @boardWrongSite.
+  ///
+  /// In en, this message translates to:
+  /// **'Wrong site'**
+  String get boardWrongSite;
+
+  /// No description provided for @boardNoFix.
+  ///
+  /// In en, this message translates to:
+  /// **'No location'**
+  String get boardNoFix;
+
+  /// No description provided for @boardHeadcount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} people'**
+  String boardHeadcount(int count);
+
+  /// No description provided for @boardHeadcountConfirmed.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} people · confirmed {confirmed}'**
+  String boardHeadcountConfirmed(int count, int confirmed);
+
+  /// No description provided for @boardConfirmHeadcount.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm headcount'**
+  String get boardConfirmHeadcount;
+
+  /// No description provided for @boardFlagged.
+  ///
+  /// In en, this message translates to:
+  /// **'Flagged'**
+  String get boardFlagged;
+
+  /// No description provided for @boardOtPending.
+  ///
+  /// In en, this message translates to:
+  /// **'OT {hours} h · not added'**
+  String boardOtPending(double hours);
+
+  /// No description provided for @boardOtApproved.
+  ///
+  /// In en, this message translates to:
+  /// **'OT {hours} h'**
+  String boardOtApproved(double hours);
+
+  /// No description provided for @boardCorrect.
+  ///
+  /// In en, this message translates to:
+  /// **'Correct'**
+  String get boardCorrect;
+
+  /// No description provided for @boardCorrectTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Correct {name}'**
+  String boardCorrectTitle(String name);
+
+  /// No description provided for @boardOtHours.
+  ///
+  /// In en, this message translates to:
+  /// **'OT hours'**
+  String get boardOtHours;
+
+  /// No description provided for @boardApproveOt.
+  ///
+  /// In en, this message translates to:
+  /// **'Approve OT'**
+  String get boardApproveOt;
+
+  /// No description provided for @boardClearFlag.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear flag'**
+  String get boardClearFlag;
+
+  /// No description provided for @boardMarkCrew.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark crew'**
+  String get boardMarkCrew;
+
+  /// No description provided for @boardGroupPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Group photo *'**
+  String get boardGroupPhoto;
+
+  /// No description provided for @boardMarkCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{Mark} =1{Mark 1 person} other{Mark {count} people}}'**
+  String boardMarkCount(int count);
+
+  /// No description provided for @planConflict.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is booked at {places}'**
+  String planConflict(String name, String places);
+
+  /// No description provided for @planAnd.
+  ///
+  /// In en, this message translates to:
+  /// **'and'**
+  String get planAnd;
+
+  /// No description provided for @planEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Nobody planned here yet.'**
+  String get planEmpty;
+
+  /// No description provided for @planChowk.
+  ///
+  /// In en, this message translates to:
+  /// **'{trade} × {count}'**
+  String planChowk(String trade, int count);
+
+  /// No description provided for @planEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit plan'**
+  String get planEdit;
+
+  /// No description provided for @planContractor.
+  ///
+  /// In en, this message translates to:
+  /// **'Contractor'**
+  String get planContractor;
+
+  /// No description provided for @planChowkTrade.
+  ///
+  /// In en, this message translates to:
+  /// **'Chowk labour trade'**
+  String get planChowkTrade;
+
+  /// No description provided for @planChowkCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Count'**
+  String get planChowkCount;
+
+  /// No description provided for @planAddChowk.
+  ///
+  /// In en, this message translates to:
+  /// **'Add chowk labour'**
+  String get planAddChowk;
 }
 
 class _AppLocalizationsDelegate
