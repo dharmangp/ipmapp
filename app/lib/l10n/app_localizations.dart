@@ -178,6 +178,24 @@ abstract class AppLocalizations {
   /// **'Check the dates: the end can\'t be before the start.'**
   String get errorInvalidDates;
 
+  /// No description provided for @errorInsufficientStock.
+  ///
+  /// In en, this message translates to:
+  /// **'Not enough stock there for that.'**
+  String get errorInsufficientStock;
+
+  /// No description provided for @errorInsufficientStockAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Not enough stock at {location} for that.'**
+  String errorInsufficientStockAt(String location);
+
+  /// No description provided for @errorInvalidState.
+  ///
+  /// In en, this message translates to:
+  /// **'This request has moved on. Refresh and try again.'**
+  String get errorInvalidState;
+
   /// No description provided for @errorFileTooLarge.
   ///
   /// In en, this message translates to:

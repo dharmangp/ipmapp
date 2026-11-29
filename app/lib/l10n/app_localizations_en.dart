@@ -60,6 +60,18 @@ class AppLocalizationsEn extends AppLocalizations {
       'Check the dates: the end can\'t be before the start.';
 
   @override
+  String get errorInsufficientStock => 'Not enough stock there for that.';
+
+  @override
+  String errorInsufficientStockAt(String location) {
+    return 'Not enough stock at $location for that.';
+  }
+
+  @override
+  String get errorInvalidState =>
+      'This request has moved on. Refresh and try again.';
+
+  @override
   String get errorFileTooLarge => 'Files must be 20 MB or smaller.';
 
   @override

@@ -15,6 +15,8 @@ enum AppErrorCode {
   dependencyCycle('dependency_cycle'),
   openSnags('open_snags'),
   invalidDates('invalid_dates'),
+  insufficientStock('insufficient_stock'),
+  invalidState('invalid_state'),
   network(null),
   unknown(null);
 
@@ -65,6 +67,8 @@ String appErrorMessage(AppLocalizations l10n, AppErrorCode code) => switch (code
       AppErrorCode.dependencyCycle => l10n.errorDependencyCycle,
       AppErrorCode.openSnags => l10n.errorOpenSnags,
       AppErrorCode.invalidDates => l10n.errorInvalidDates,
+      AppErrorCode.insufficientStock => l10n.errorInsufficientStock,
+      AppErrorCode.invalidState => l10n.errorInvalidState,
       AppErrorCode.network => l10n.errorNetwork,
       AppErrorCode.unknown => l10n.errorUnknown,
     };

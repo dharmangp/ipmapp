@@ -18,6 +18,8 @@ void main() {
       'dependency_cycle': AppErrorCode.dependencyCycle,
       'open_snags': AppErrorCode.openSnags,
       'invalid_dates': AppErrorCode.invalidDates,
+      'insufficient_stock': AppErrorCode.insufficientStock,
+      'invalid_state': AppErrorCode.invalidState,
     };
     cases.forEach((message, code) {
       expect(appErrorFrom(PostgrestException(message: message)), code, reason: message);
