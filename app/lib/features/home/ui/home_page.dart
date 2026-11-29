@@ -8,7 +8,11 @@ import '../../firm/state/firm_providers.dart';
 import '../../firm/state/session_controller.dart';
 import '../../firm/ui/firm_status_banner.dart';
 import '../../firm/ui/role_labels.dart';
+import '../../../core/money/quantity.dart';
+import '../../materials/data/materials_repository.dart';
+import '../../materials/state/materials_providers.dart';
 import '../../projects/state/projects_providers.dart';
+import '../../team/state/team_providers.dart';
 import '../../projects/ui/project_labels.dart';
 
 /// Stage 1 home: firm status, and shortcuts to Team and the owner console.
@@ -58,6 +62,13 @@ class HomePage extends ConsumerWidget {
               onTap: () => context.go('/projects'),
             ),
             _Tile(
+              key: const Key('home.materials'),
+              icon: Icons.inventory_2_outlined,
+              title: l10n.navMaterials,
+              body: l10n.homeMaterialsTileBody,
+              onTap: () => context.go('/materials'),
+            ),
+            _Tile(
               key: const Key('home.team'),
               icon: Icons.group_outlined,
               title: l10n.navTeam,
@@ -74,6 +85,8 @@ class HomePage extends ConsumerWidget {
               ),
           ],
         ),
+        _ApprovalsCard(firmId: firm.id),
+        _StockWatchCard(firmId: firm.id),
         // The three projects that most need attention (red first).
         if (projects.isNotEmpty) ...[
           const SizedBox(height: 16),
@@ -90,6 +103,75 @@ class HomePage extends ConsumerWidget {
             ),
         ],
       ],
+    );
+  }
+}
+
+/// "3 requests waiting for approval · oldest 4 days", for approvers. Hidden when nothing waits.
+class _ApprovalsCard extends ConsumerWidget {
+  const _ApprovalsCard({required this.firmId});
+
+  final String firmId;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context);
+    if (!(ref.watch(myPermissionProvider('approvals.approve')).value ?? false)) return const SizedBox.shrink();
+    final pending = ref.watch(requestsProvider((firmId, RequestFilter.toApprove))).value ?? const [];
+    if (pending.isEmpty) return const SizedBox.shrink();
+    final oldest = pending.fold<int>(0, (m, r) => r.waitingDays > m ? r.waitingDays : m);
+    return Padding(
+      padding: const EdgeInsets.only(top: 16),
+      child: Card(
+        key: const Key('home.approvals'),
+        child: ListTile(
+          leading: const Icon(Icons.fact_check_outlined),
+          title: Text([
+            l10n.homeApprovalsWaiting(pending.length),
+            if (oldest >= 2) l10n.homeApprovalsOldest(oldest),
+          ].join(' · ')),
+          trailing: const Icon(Icons.chevron_right),
+          onTap: () => context.go('/materials?tab=approvals'),
+        ),
+      ),
+    );
+  }
+}
+
+/// The signed-in person's watched items, low ones first in red. Hidden when nothing is watched.
+class _StockWatchCard extends ConsumerWidget {
+  const _StockWatchCard({required this.firmId});
+
+  final String firmId;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context);
+    final rows = [...?ref.watch(myStockWatchProvider(firmId)).value]..sort((a, b) => (b.low ? 1 : 0) - (a.low ? 1 : 0));
+    if (rows.isEmpty) return const SizedBox.shrink();
+    final error = Theme.of(context).colorScheme.error;
+    return Padding(
+      padding: const EdgeInsets.only(top: 16),
+      child: Card(
+        key: const Key('home.stockWatch'),
+        child: Padding(
+          padding: const EdgeInsets.all(16),
+          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Text(l10n.homeStockWatch, style: Theme.of(context).textTheme.titleMedium),
+            const SizedBox(height: 8),
+            for (final r in rows.take(8))
+              Padding(
+                padding: const EdgeInsets.only(bottom: 4),
+                child: Text('${r.name} · ${r.locationName} · ${formatQty(r.qty, r.unit)}',
+                    style: r.low ? TextStyle(color: error, fontWeight: FontWeight.w600) : null),
+              ),
+            Align(
+              alignment: Alignment.centerRight,
+              child: TextButton(onPressed: () => context.go('/materials?tab=stock'), child: Text(l10n.homeOpenStock)),
+            ),
+          ]),
+        ),
+      ),
     );
   }
 }

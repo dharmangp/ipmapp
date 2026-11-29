@@ -3075,6 +3075,150 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Mark {status}'**
   String ffeMarkAs(String status);
+
+  /// No description provided for @tabFfe.
+  ///
+  /// In en, this message translates to:
+  /// **'FF&E'**
+  String get tabFfe;
+
+  /// No description provided for @materialsTabSuppliers.
+  ///
+  /// In en, this message translates to:
+  /// **'Stores & Vendors'**
+  String get materialsTabSuppliers;
+
+  /// No description provided for @projectSiteStock.
+  ///
+  /// In en, this message translates to:
+  /// **'Site stock'**
+  String get projectSiteStock;
+
+  /// No description provided for @storesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Stores'**
+  String get storesTitle;
+
+  /// No description provided for @storeAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add store'**
+  String get storeAdd;
+
+  /// No description provided for @storeEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit store'**
+  String get storeEdit;
+
+  /// No description provided for @storesEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No stores yet.'**
+  String get storesEmpty;
+
+  /// No description provided for @storeName.
+  ///
+  /// In en, this message translates to:
+  /// **'Store name'**
+  String get storeName;
+
+  /// No description provided for @storeAddress.
+  ///
+  /// In en, this message translates to:
+  /// **'Address'**
+  String get storeAddress;
+
+  /// No description provided for @storeUseLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Use my location'**
+  String get storeUseLocation;
+
+  /// No description provided for @storeRadiusLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Check-in radius'**
+  String get storeRadiusLabel;
+
+  /// No description provided for @storeRadius.
+  ///
+  /// In en, this message translates to:
+  /// **'{metres} m radius'**
+  String storeRadius(int metres);
+
+  /// No description provided for @storeActive.
+  ///
+  /// In en, this message translates to:
+  /// **'In use'**
+  String get storeActive;
+
+  /// No description provided for @storeInactive.
+  ///
+  /// In en, this message translates to:
+  /// **'Not in use'**
+  String get storeInactive;
+
+  /// No description provided for @vendorsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Vendors'**
+  String get vendorsTitle;
+
+  /// No description provided for @vendorsEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No vendors yet.'**
+  String get vendorsEmpty;
+
+  /// No description provided for @vendorEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit vendor'**
+  String get vendorEdit;
+
+  /// No description provided for @vendorPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone'**
+  String get vendorPhone;
+
+  /// No description provided for @vendorGstin.
+  ///
+  /// In en, this message translates to:
+  /// **'GSTIN'**
+  String get vendorGstin;
+
+  /// No description provided for @homeMaterialsTileBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Requests, stock and the catalogue'**
+  String get homeMaterialsTileBody;
+
+  /// No description provided for @homeApprovalsWaiting.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 request waiting for approval} other{{count} requests waiting for approval}}'**
+  String homeApprovalsWaiting(int count);
+
+  /// No description provided for @homeApprovalsOldest.
+  ///
+  /// In en, this message translates to:
+  /// **'oldest {days} days'**
+  String homeApprovalsOldest(int days);
+
+  /// No description provided for @homeStockWatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Stock watch'**
+  String get homeStockWatch;
+
+  /// No description provided for @homeOpenStock.
+  ///
+  /// In en, this message translates to:
+  /// **'Open stock'**
+  String get homeOpenStock;
 }
 
 class _AppLocalizationsDelegate

@@ -989,5 +989,50 @@
         "type": "String"
       }
     }
-  }
+  },
+  "tabFfe": "FF&E",
+  "materialsTabSuppliers": "Stores & Vendors",
+  "projectSiteStock": "Site stock",
+  "storesTitle": "Stores",
+  "storeAdd": "Add store",
+  "storeEdit": "Edit store",
+  "storesEmpty": "No stores yet.",
+  "storeName": "Store name",
+  "storeAddress": "Address",
+  "storeUseLocation": "Use my location",
+  "storeRadiusLabel": "Check-in radius",
+  "storeRadius": "{metres} m radius",
+  "@storeRadius": {
+    "placeholders": {
+      "metres": {
+        "type": "int"
+      }
+    }
+  },
+  "storeActive": "In use",
+  "storeInactive": "Not in use",
+  "vendorsTitle": "Vendors",
+  "vendorsEmpty": "No vendors yet.",
+  "vendorEdit": "Edit vendor",
+  "vendorPhone": "Phone",
+  "vendorGstin": "GSTIN",
+  "homeMaterialsTileBody": "Requests, stock and the catalogue",
+  "homeApprovalsWaiting": "{count, plural, =1{1 request waiting for approval} other{{count} requests waiting for approval}}",
+  "@homeApprovalsWaiting": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "homeApprovalsOldest": "oldest {days} days",
+  "@homeApprovalsOldest": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "homeStockWatch": "Stock watch",
+  "homeOpenStock": "Open stock"
 }

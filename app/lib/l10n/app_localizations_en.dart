@@ -1767,4 +1767,88 @@ class AppLocalizationsEn extends AppLocalizations {
   String ffeMarkAs(String status) {
     return 'Mark $status';
   }
+
+  @override
+  String get tabFfe => 'FF&E';
+
+  @override
+  String get materialsTabSuppliers => 'Stores & Vendors';
+
+  @override
+  String get projectSiteStock => 'Site stock';
+
+  @override
+  String get storesTitle => 'Stores';
+
+  @override
+  String get storeAdd => 'Add store';
+
+  @override
+  String get storeEdit => 'Edit store';
+
+  @override
+  String get storesEmpty => 'No stores yet.';
+
+  @override
+  String get storeName => 'Store name';
+
+  @override
+  String get storeAddress => 'Address';
+
+  @override
+  String get storeUseLocation => 'Use my location';
+
+  @override
+  String get storeRadiusLabel => 'Check-in radius';
+
+  @override
+  String storeRadius(int metres) {
+    return '$metres m radius';
+  }
+
+  @override
+  String get storeActive => 'In use';
+
+  @override
+  String get storeInactive => 'Not in use';
+
+  @override
+  String get vendorsTitle => 'Vendors';
+
+  @override
+  String get vendorsEmpty => 'No vendors yet.';
+
+  @override
+  String get vendorEdit => 'Edit vendor';
+
+  @override
+  String get vendorPhone => 'Phone';
+
+  @override
+  String get vendorGstin => 'GSTIN';
+
+  @override
+  String get homeMaterialsTileBody => 'Requests, stock and the catalogue';
+
+  @override
+  String homeApprovalsWaiting(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count requests waiting for approval',
+      one: '1 request waiting for approval',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String homeApprovalsOldest(int days) {
+    return 'oldest $days days';
+  }
+
+  @override
+  String get homeStockWatch => 'Stock watch';
+
+  @override
+  String get homeOpenStock => 'Open stock';
 }
