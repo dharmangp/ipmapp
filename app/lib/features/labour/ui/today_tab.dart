@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:uuid/uuid.dart';
 
 import '../../../l10n/app_localizations.dart';
 import '../../firm/models/app_role.dart';
@@ -295,7 +296,7 @@ class _CrewSheetState extends ConsumerState<_CrewSheet> {
     final fix = await ref.read(locationSourceProvider).current();
     if (!mounted) return;
     final n = await runMaterialsAction(context, () async {
-      final path = await repo.uploadPunchPhoto(firmId, 'crew-${DateTime.now().millisecondsSinceEpoch}', 0, _photo!.bytes);
+      final path = await repo.uploadPunchPhoto(firmId, const Uuid().v4(), 0, _photo!.bytes); // storage paths need a UUID folder
       return repo.markCrewAttendance(widget.projectId, _picked.toList(), widget.date, _type, path, fix?.$1, fix?.$2);
     });
     if (!mounted) return;
