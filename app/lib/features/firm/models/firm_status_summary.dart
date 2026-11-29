@@ -36,6 +36,8 @@ class FirmStatusSummary {
     required this.graceEndsAt,
     required this.coreUsers,
     required this.coreUserLimit,
+    this.activeProjects = 0,
+    this.activeProjectLimit,
   });
 
   factory FirmStatusSummary.fromJson(Map<String, dynamic> j) => FirmStatusSummary(
@@ -46,6 +48,8 @@ class FirmStatusSummary {
         graceEndsAt: j['grace_ends_at'] == null ? null : DateTime.parse(j['grace_ends_at'] as String).toLocal(),
         coreUsers: j['core_users'] as int,
         coreUserLimit: j['core_user_limit'] as int?,
+        activeProjects: (j['active_projects'] as int?) ?? 0,
+        activeProjectLimit: j['active_project_limit'] as int?,
       );
 
   final FirmStatus status;
@@ -57,4 +61,10 @@ class FirmStatusSummary {
 
   /// Null means unlimited (free-forever).
   final int? coreUserLimit;
+
+  /// Projects counting toward the plan limit (planning, active, on hold).
+  final int activeProjects;
+
+  /// Null means unlimited (free-forever).
+  final int? activeProjectLimit;
 }

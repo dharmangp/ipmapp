@@ -736,6 +736,30 @@ abstract class AppLocalizations {
   /// **'Members'**
   String get ownerColMembers;
 
+  /// No description provided for @ownerColProjects.
+  ///
+  /// In en, this message translates to:
+  /// **'Projects'**
+  String get ownerColProjects;
+
+  /// No description provided for @ownerProjectsShort.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 project} other{{count} projects}}'**
+  String ownerProjectsShort(int count);
+
+  /// No description provided for @projectsSeats.
+  ///
+  /// In en, this message translates to:
+  /// **'Projects {used} / {limit}'**
+  String projectsSeats(int used, int limit);
+
+  /// No description provided for @projectsSeatsUnlimited.
+  ///
+  /// In en, this message translates to:
+  /// **'Projects {used} / unlimited'**
+  String projectsSeatsUnlimited(int used);
+
   /// No description provided for @ownerColStorage.
   ///
   /// In en, this message translates to:

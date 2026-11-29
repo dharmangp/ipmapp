@@ -7,6 +7,7 @@ OwnerFirm ownerFirm(String id, String name, FirmStatus status) => OwnerFirm(
       status: status,
       planId: 'starter',
       coreUsers: 1,
+      activeProjects: 2,
       membersTotal: 2,
       storageBytes: 5 * 1024 * 1024,
       ownerEmail: '$id@x.in',

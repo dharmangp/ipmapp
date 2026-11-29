@@ -97,6 +97,13 @@ class TeamPage extends ConsumerWidget {
                   key: const Key('team.seats'),
                 ),
               ),
+            if (status != null)
+              Text(
+                status.activeProjectLimit == null
+                    ? l10n.projectsSeatsUnlimited(status.activeProjects)
+                    : l10n.projectsSeats(status.activeProjects, status.activeProjectLimit!),
+                key: const Key('team.projects'),
+              ),
             if (members.hasError)
               Text(appErrorMessage(l10n, appErrorFrom(members.error!)))
             else if (!members.hasValue)

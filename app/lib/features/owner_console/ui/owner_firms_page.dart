@@ -56,6 +56,7 @@ class _OwnerFirmsPageState extends ConsumerState<OwnerFirmsPage> {
               DataColumn(label: Text(l10n.ownerColStatus)),
               DataColumn(label: Text(l10n.ownerColPlan)),
               DataColumn(label: Text(l10n.ownerColCoreUsers), numeric: true),
+              DataColumn(label: Text(l10n.ownerColProjects), numeric: true),
               DataColumn(label: Text(l10n.ownerColMembers), numeric: true),
               DataColumn(label: Text(l10n.ownerColStorage), numeric: true),
               DataColumn(label: Text(l10n.ownerColOwner)),
@@ -72,6 +73,7 @@ class _OwnerFirmsPageState extends ConsumerState<OwnerFirmsPage> {
                     DataCell(FirmStatusChip(f.status)),
                     DataCell(Text(f.planId)),
                     DataCell(Text('${f.coreUsers}')),
+                    DataCell(Text('${f.activeProjects}', key: Key('owner.projects.${f.id}'))),
                     DataCell(Text('${f.membersTotal}')),
                     DataCell(Text(formatMegabytes(f.storageBytes))),
                     DataCell(Text(f.ownerEmail ?? '—')),
@@ -93,6 +95,7 @@ class _OwnerFirmsPageState extends ConsumerState<OwnerFirmsPage> {
                   subtitle: Text([
                     f.planId,
                     l10n.ownerCoreUsersShort(f.coreUsers),
+                    l10n.ownerProjectsShort(f.activeProjects),
                     '${formatMegabytes(f.storageBytes)} MB',
                     if (f.ownerEmail != null) f.ownerEmail!,
                   ].join(' · ')),

@@ -366,6 +366,30 @@ class AppLocalizationsEn extends AppLocalizations {
   String get ownerColMembers => 'Members';
 
   @override
+  String get ownerColProjects => 'Projects';
+
+  @override
+  String ownerProjectsShort(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count projects',
+      one: '1 project',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String projectsSeats(int used, int limit) {
+    return 'Projects $used / $limit';
+  }
+
+  @override
+  String projectsSeatsUnlimited(int used) {
+    return 'Projects $used / unlimited';
+  }
+
+  @override
   String get ownerColStorage => 'Storage (MB)';
 
   @override

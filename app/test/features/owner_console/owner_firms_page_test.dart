@@ -35,6 +35,19 @@ void main() {
     expect(find.byKey(const Key('owner.firm.f3')), findsNothing);
   });
 
+  testWidgets('wide table shows a Projects column with active projects', (tester) async {
+    await pumpRouted(
+      tester,
+      initial: '/',
+      size: const Size(1600, 1000),
+      routes: [GoRoute(path: '/', builder: (_, _) => const Scaffold(body: OwnerFirmsPage())), stubRoute('/owner/firms/:id')],
+      overrides: [ownerConsoleRepositoryProvider.overrideWithValue(repo)],
+    );
+    expect(find.text('Projects'), findsOneWidget);
+    expect(find.byKey(const Key('owner.projects.f1')), findsOneWidget);
+    expect(tester.widget<Text>(find.byKey(const Key('owner.projects.f1'))).data, '2');
+  });
+
   testWidgets('search narrows the list by name', (tester) async {
     await pumpPage(tester, const OwnerFirmsPage());
     await tester.enterText(find.byKey(const Key('owner.search')), 'kapoor');

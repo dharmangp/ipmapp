@@ -13,6 +13,7 @@ class OwnerFirm {
     required this.status,
     required this.planId,
     required this.coreUsers,
+    required this.activeProjects,
     required this.membersTotal,
     required this.storageBytes,
     required this.ownerEmail,
@@ -26,6 +27,7 @@ class OwnerFirm {
         status: FirmStatus.fromDb(j['status'] as String),
         planId: j['plan_id'] as String,
         coreUsers: j['core_users'] as int,
+        activeProjects: j['active_projects'] as int,
         membersTotal: j['members_total'] as int,
         storageBytes: (j['storage_bytes'] as num).toInt(),
         ownerEmail: j['owner_email'] as String?,
@@ -38,6 +40,9 @@ class OwnerFirm {
   final FirmStatus status;
   final String planId;
   final int coreUsers;
+
+  /// Projects counting toward the plan limit (planning, active, on hold).
+  final int activeProjects;
   final int membersTotal;
   final int storageBytes;
   final String? ownerEmail;
