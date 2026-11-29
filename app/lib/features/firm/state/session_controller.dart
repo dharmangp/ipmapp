@@ -10,6 +10,17 @@ import 'session_snapshot.dart';
 final sessionControllerProvider =
     NotifierProvider<SessionController, SessionSnapshot>(SessionController.new);
 
+/// Counts sign-ins and sign-outs. Data repositories watch it, so results cached for one user are dropped
+/// before the next person signs in on the same device, even if nothing was listening in between.
+final signedInScopeProvider = NotifierProvider<SessionEpoch, int>(SessionEpoch.new);
+
+class SessionEpoch extends Notifier<int> {
+  @override
+  int build() => 0;
+
+  void bump() => state++;
+}
+
 /// Owns the signed-in user's firm list and active firm. Routing reads it.
 class SessionController extends Notifier<SessionSnapshot> {
   Completer<void> _ready = Completer<void>();
@@ -21,6 +32,7 @@ class SessionController extends Notifier<SessionSnapshot> {
   SessionSnapshot build() {
     final auth = ref.watch(authRepositoryProvider);
     final sub = auth.signedInChanges().listen((signedIn) {
+      ref.read(signedInScopeProvider.notifier).bump();
       if (signedIn) {
         unawaited(reload());
       } else {

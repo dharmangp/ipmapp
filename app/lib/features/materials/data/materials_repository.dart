@@ -6,6 +6,7 @@ import 'package:uuid/uuid.dart';
 
 import '../../../core/supabase/supabase_providers.dart';
 import '../../firm/data/firm_repository.dart' show guarded;
+import '../../firm/state/session_controller.dart';
 import '../../projects/data/projects_repository.dart' show projectFilesBucket;
 import '../models/catalog.dart';
 import '../models/request.dart';
@@ -82,8 +83,10 @@ abstract interface class MaterialsRepository {
   Future<String> signedUrl(String path);
 }
 
-final materialsRepositoryProvider =
-    Provider<MaterialsRepository>((ref) => SupabaseMaterialsRepository(ref.watch(supabaseClientProvider)));
+final materialsRepositoryProvider = Provider<MaterialsRepository>((ref) {
+  ref.watch(signedInScopeProvider);
+  return SupabaseMaterialsRepository(ref.watch(supabaseClientProvider));
+});
 
 class SupabaseMaterialsRepository implements MaterialsRepository {
   SupabaseMaterialsRepository(this._client);

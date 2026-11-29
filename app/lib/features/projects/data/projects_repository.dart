@@ -6,6 +6,7 @@ import 'package:uuid/uuid.dart';
 
 import '../../../core/supabase/supabase_providers.dart';
 import '../../firm/data/firm_repository.dart' show guarded;
+import '../../firm/state/session_controller.dart';
 import '../logic/file_paths.dart';
 import '../models/activity.dart';
 import '../models/project.dart';
@@ -66,8 +67,10 @@ abstract interface class ProjectsRepository {
   Future<void> deleteTemplate(String templateId);
 }
 
-final projectsRepositoryProvider =
-    Provider<ProjectsRepository>((ref) => SupabaseProjectsRepository(ref.watch(supabaseClientProvider)));
+final projectsRepositoryProvider = Provider<ProjectsRepository>((ref) {
+  ref.watch(signedInScopeProvider);
+  return SupabaseProjectsRepository(ref.watch(supabaseClientProvider));
+});
 
 class SupabaseProjectsRepository implements ProjectsRepository {
   SupabaseProjectsRepository(this._client);

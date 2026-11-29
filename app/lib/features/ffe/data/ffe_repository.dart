@@ -6,6 +6,7 @@ import 'package:uuid/uuid.dart';
 
 import '../../../core/supabase/supabase_providers.dart';
 import '../../firm/data/firm_repository.dart' show guarded;
+import '../../firm/state/session_controller.dart';
 import '../../materials/models/request.dart' show RequestUrgency;
 import '../../projects/data/projects_repository.dart' show projectFilesBucket;
 import '../../projects/logic/file_paths.dart';
@@ -28,7 +29,10 @@ abstract interface class FfeRepository {
   Future<String> uploadFfeImage(String firmId, String projectId, Uint8List bytes, String name, String? mime);
 }
 
-final ffeRepositoryProvider = Provider<FfeRepository>((ref) => SupabaseFfeRepository(ref.watch(supabaseClientProvider)));
+final ffeRepositoryProvider = Provider<FfeRepository>((ref) {
+  ref.watch(signedInScopeProvider);
+  return SupabaseFfeRepository(ref.watch(supabaseClientProvider));
+});
 
 class SupabaseFfeRepository implements FfeRepository {
   SupabaseFfeRepository(this._client);
