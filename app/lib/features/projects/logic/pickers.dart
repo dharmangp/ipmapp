@@ -1,0 +1,70 @@
+import 'dart:typed_data';
+
+import 'package:file_picker/file_picker.dart';
+import 'package:flutter/foundation.dart' show defaultTargetPlatform, kIsWeb, TargetPlatform;
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:image_picker/image_picker.dart';
+
+class PickedFile {
+  const PickedFile({required this.name, required this.bytes, required this.mime});
+
+  final String name;
+  final Uint8List bytes;
+  final String? mime;
+}
+
+const _mimeByExt = {
+  'jpg': 'image/jpeg',
+  'jpeg': 'image/jpeg',
+  'png': 'image/png',
+  'webp': 'image/webp',
+  'heic': 'image/heic',
+  'gif': 'image/gif',
+  'pdf': 'application/pdf',
+  'doc': 'application/msword',
+  'docx': 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+  'xls': 'application/vnd.ms-excel',
+  'xlsx': 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+  'dwg': 'image/vnd.dwg',
+  'txt': 'text/plain',
+};
+
+String? mimeForName(String name) {
+  final dot = name.lastIndexOf('.');
+  return dot < 0 ? null : _mimeByExt[name.substring(dot + 1).toLowerCase()];
+}
+
+/// Photo and document picking. Phones use the camera or gallery (compressed: 1920 px, quality 80);
+/// desktop and web use the file dialog.
+class Pickers {
+  bool get _isPhone => !kIsWeb && (defaultTargetPlatform == TargetPlatform.android || defaultTargetPlatform == TargetPlatform.iOS);
+
+  Future<List<PickedFile>> photos({bool camera = false, int max = 10}) async {
+    if (_isPhone) {
+      final picker = ImagePicker();
+      final picked = camera
+          ? [?await picker.pickImage(source: ImageSource.camera, maxWidth: 1920, imageQuality: 80)]
+          : await picker.pickMultiImage(maxWidth: 1920, imageQuality: 80, limit: max);
+      return [
+        for (final x in picked.take(max))
+          PickedFile(name: x.name, bytes: await x.readAsBytes(), mime: x.mimeType ?? mimeForName(x.name)),
+      ];
+    }
+    final files = await FilePicker.pickFiles(type: FileType.image);
+    return [
+      for (final f in files.take(max)) PickedFile(name: f.name, bytes: await f.readAsBytes(), mime: mimeForName(f.name)),
+    ];
+  }
+
+  Future<PickedFile?> document() async {
+    final files = await FilePicker.pickFiles();
+    if (files.isEmpty) return null;
+    final f = files.first;
+    return PickedFile(name: f.name, bytes: await f.readAsBytes(), mime: mimeForName(f.name));
+  }
+
+  /// Size before reading the whole file, so oversized files can be refused early.
+  Future<int?> sizeOf(PlatformFile f) => f.length();
+}
+
+final pickersProvider = Provider<Pickers>((_) => Pickers());

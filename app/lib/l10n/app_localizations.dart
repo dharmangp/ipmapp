@@ -706,6 +706,114 @@ abstract class AppLocalizations {
   /// **'Templates'**
   String get templatesTitle;
 
+  /// No description provided for @activityOverdue.
+  ///
+  /// In en, this message translates to:
+  /// **'Overdue'**
+  String get activityOverdue;
+
+  /// No description provided for @phaseLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Phase {n}'**
+  String phaseLabel(int n);
+
+  /// No description provided for @openSnagList.
+  ///
+  /// In en, this message translates to:
+  /// **'Open snag list'**
+  String get openSnagList;
+
+  /// No description provided for @progressPercent.
+  ///
+  /// In en, this message translates to:
+  /// **'Progress {pct}%'**
+  String progressPercent(int pct);
+
+  /// No description provided for @progressNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Note (optional)'**
+  String get progressNote;
+
+  /// No description provided for @progressAddPhotos.
+  ///
+  /// In en, this message translates to:
+  /// **'Add photos'**
+  String get progressAddPhotos;
+
+  /// No description provided for @progressPhotosChosen.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 photo} other{{count} photos}}'**
+  String progressPhotosChosen(int count);
+
+  /// No description provided for @progressLog.
+  ///
+  /// In en, this message translates to:
+  /// **'Progress log'**
+  String get progressLog;
+
+  /// No description provided for @projectStarts.
+  ///
+  /// In en, this message translates to:
+  /// **'Starts {date}'**
+  String projectStarts(String date);
+
+  /// No description provided for @tabPlan.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan'**
+  String get tabPlan;
+
+  /// No description provided for @tabSnags.
+  ///
+  /// In en, this message translates to:
+  /// **'Snags'**
+  String get tabSnags;
+
+  /// No description provided for @tabIssues.
+  ///
+  /// In en, this message translates to:
+  /// **'Issues'**
+  String get tabIssues;
+
+  /// No description provided for @tabVariations.
+  ///
+  /// In en, this message translates to:
+  /// **'Variations'**
+  String get tabVariations;
+
+  /// No description provided for @tabGallery.
+  ///
+  /// In en, this message translates to:
+  /// **'Gallery'**
+  String get tabGallery;
+
+  /// No description provided for @tabFiles.
+  ///
+  /// In en, this message translates to:
+  /// **'Files'**
+  String get tabFiles;
+
+  /// No description provided for @tabComments.
+  ///
+  /// In en, this message translates to:
+  /// **'Comments'**
+  String get tabComments;
+
+  /// No description provided for @tabTeam.
+  ///
+  /// In en, this message translates to:
+  /// **'Team'**
+  String get tabTeam;
+
+  /// No description provided for @tabSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings'**
+  String get tabSettings;
+
   /// No description provided for @homeProjectsTileBody.
   ///
   /// In en, this message translates to:

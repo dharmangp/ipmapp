@@ -363,6 +363,74 @@ class AppLocalizationsEn extends AppLocalizations {
   String get templatesTitle => 'Templates';
 
   @override
+  String get activityOverdue => 'Overdue';
+
+  @override
+  String phaseLabel(int n) {
+    return 'Phase $n';
+  }
+
+  @override
+  String get openSnagList => 'Open snag list';
+
+  @override
+  String progressPercent(int pct) {
+    return 'Progress $pct%';
+  }
+
+  @override
+  String get progressNote => 'Note (optional)';
+
+  @override
+  String get progressAddPhotos => 'Add photos';
+
+  @override
+  String progressPhotosChosen(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count photos',
+      one: '1 photo',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get progressLog => 'Progress log';
+
+  @override
+  String projectStarts(String date) {
+    return 'Starts $date';
+  }
+
+  @override
+  String get tabPlan => 'Plan';
+
+  @override
+  String get tabSnags => 'Snags';
+
+  @override
+  String get tabIssues => 'Issues';
+
+  @override
+  String get tabVariations => 'Variations';
+
+  @override
+  String get tabGallery => 'Gallery';
+
+  @override
+  String get tabFiles => 'Files';
+
+  @override
+  String get tabComments => 'Comments';
+
+  @override
+  String get tabTeam => 'Team';
+
+  @override
+  String get tabSettings => 'Settings';
+
+  @override
   String get homeProjectsTileBody => 'Plans, progress and snags.';
 
   @override
