@@ -892,6 +892,24 @@ abstract class AppLocalizations {
   /// **'Edit plan'**
   String get planEditMode;
 
+  /// No description provided for @planViewChecklist.
+  ///
+  /// In en, this message translates to:
+  /// **'Checklist'**
+  String get planViewChecklist;
+
+  /// No description provided for @planViewTimeline.
+  ///
+  /// In en, this message translates to:
+  /// **'Timeline'**
+  String get planViewTimeline;
+
+  /// No description provided for @ganttZoom.
+  ///
+  /// In en, this message translates to:
+  /// **'Zoom'**
+  String get ganttZoom;
+
   /// No description provided for @planAddActivity.
   ///
   /// In en, this message translates to:

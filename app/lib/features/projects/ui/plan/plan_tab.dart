@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../../../core/errors/app_error.dart';
 import '../../../../l10n/app_localizations.dart';
@@ -9,6 +10,7 @@ import '../../models/project.dart';
 import '../../state/projects_providers.dart';
 import 'activity_editor_sheet.dart';
 import 'checklist_view.dart';
+import 'gantt_view.dart';
 
 /// The plan tab: checklist (progress) or, for managers, edit mode.
 class PlanTab extends ConsumerStatefulWidget {
@@ -22,7 +24,30 @@ class PlanTab extends ConsumerStatefulWidget {
 }
 
 class _PlanTabState extends ConsumerState<PlanTab> {
+  static const _viewKey = 'plan_view';
+
   bool _editing = false;
+
+  /// null until chosen: then the default depends on width (timeline at ≥ 1024 px).
+  bool? _timeline;
+
+  @override
+  void initState() {
+    super.initState();
+    () async {
+      try {
+        final v = await SharedPreferencesAsync().getString(_viewKey);
+        if (v != null && mounted) setState(() => _timeline = v == 'timeline');
+      } catch (_) {
+        // Preference storage unavailable (tests, private mode): keep the default.
+      }
+    }();
+  }
+
+  void _setView(bool timeline) {
+    setState(() => _timeline = timeline);
+    SharedPreferencesAsync().setString(_viewKey, timeline ? 'timeline' : 'checklist').ignore();
+  }
 
   ProjectDetail get p => widget.project;
 
@@ -59,22 +84,29 @@ class _PlanTabState extends ConsumerState<PlanTab> {
       builder: (c) => StatefulBuilder(
         builder: (c, set) => AlertDialog(
           title: Text(l10n.planAddActivity),
-          content: Column(mainAxisSize: MainAxisSize.min, children: [
-            DropdownButtonFormField<String>(
-              key: const Key('addActivity.phase'),
-              initialValue: phaseId,
-              decoration: InputDecoration(labelText: l10n.planPhase),
-              items: [for (final ph in p.phases) DropdownMenuItem(value: ph.id, child: Text(ph.name))],
-              onChanged: (v) => set(() => phaseId = v),
-            ),
-            TextField(key: const Key('addActivity.name'), controller: name, decoration: InputDecoration(labelText: l10n.activityName)),
-            TextField(
-              key: const Key('addActivity.days'),
-              controller: days,
-              keyboardType: TextInputType.number,
-              decoration: InputDecoration(labelText: l10n.activityDays),
-            ),
-          ]),
+          content: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              DropdownButtonFormField<String>(
+                key: const Key('addActivity.phase'),
+                initialValue: phaseId,
+                decoration: InputDecoration(labelText: l10n.planPhase),
+                items: [for (final ph in p.phases) DropdownMenuItem(value: ph.id, child: Text(ph.name))],
+                onChanged: (v) => set(() => phaseId = v),
+              ),
+              TextField(
+                key: const Key('addActivity.name'),
+                controller: name,
+                decoration: InputDecoration(labelText: l10n.activityName),
+              ),
+              TextField(
+                key: const Key('addActivity.days'),
+                controller: days,
+                keyboardType: TextInputType.number,
+                decoration: InputDecoration(labelText: l10n.activityDays),
+              ),
+            ],
+          ),
           actions: [
             TextButton(onPressed: () => Navigator.pop(c, false), child: Text(l10n.actionCancel)),
             FilledButton(onPressed: () => Navigator.pop(c, true), child: Text(l10n.actionAdd)),
@@ -95,7 +127,12 @@ class _PlanTabState extends ConsumerState<PlanTab> {
       context: context,
       builder: (ctx) => AlertDialog(
         title: Text(title),
-        content: TextField(key: const Key('ask.text'), controller: c, autofocus: true, decoration: InputDecoration(labelText: label)),
+        content: TextField(
+          key: const Key('ask.text'),
+          controller: c,
+          autofocus: true,
+          decoration: InputDecoration(labelText: label),
+        ),
         actions: [
           TextButton(onPressed: () => Navigator.pop(ctx, false), child: Text(l10n.actionCancel)),
           FilledButton(onPressed: () => Navigator.pop(ctx, true), child: Text(l10n.actionSave)),
@@ -108,51 +145,79 @@ class _PlanTabState extends ConsumerState<PlanTab> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    final toolbar = p.canManage
-        ? Padding(
-            padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
-            child: Wrap(spacing: 8, runSpacing: 4, crossAxisAlignment: WrapCrossAlignment.center, children: [
-              FilterChip(
-                key: const Key('plan.edit'),
-                avatar: const Icon(Icons.edit_outlined, size: 18),
-                label: Text(l10n.planEditMode),
-                selected: _editing,
-                onSelected: (v) => setState(() => _editing = v),
-              ),
-              if (_editing) ...[
-                OutlinedButton.icon(key: const Key('plan.addActivity'), onPressed: _addActivity, icon: const Icon(Icons.add), label: Text(l10n.planAddActivity)),
-                OutlinedButton.icon(
-                  key: const Key('plan.addPhase'),
-                  onPressed: () async {
-                    final name = await _askText(l10n.planAddPhase, l10n.planPhase);
-                    if (name != null) await _guard(() => ref.read(projectsRepositoryProvider).addPhase(p.id, name));
-                  },
-                  icon: const Icon(Icons.playlist_add),
-                  label: Text(l10n.planAddPhase),
-                ),
-                OutlinedButton.icon(
-                  key: const Key('plan.saveTemplate'),
-                  onPressed: () async {
-                    final name = await _askText(l10n.planSaveTemplate, l10n.templateName);
-                    if (name == null) return;
-                    await _guard(() async {
-                      await ref.read(projectsRepositoryProvider).saveAsTemplate(p.id, name);
-                      ref.invalidate(templatesProvider(p.firmId));
-                    });
-                  },
-                  icon: const Icon(Icons.copy_all_outlined),
-                  label: Text(l10n.planSaveTemplate),
-                ),
-              ],
-            ]),
-          )
-        : null;
+    final timeline = _timeline ?? MediaQuery.sizeOf(context).width >= 1024;
+    final viewToggle = SegmentedButton<bool>(
+      key: const Key('plan.view'),
+      segments: [
+        ButtonSegment(value: false, icon: const Icon(Icons.checklist), label: Text(l10n.planViewChecklist)),
+        ButtonSegment(value: true, icon: const Icon(Icons.view_timeline_outlined), label: Text(l10n.planViewTimeline)),
+      ],
+      selected: {timeline},
+      onSelectionChanged: (s) => _setView(s.first),
+    );
+    final toolbar = Padding(
+      padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
+      child: Wrap(
+        spacing: 8,
+        runSpacing: 4,
+        crossAxisAlignment: WrapCrossAlignment.center,
+        children: [
+          viewToggle,
+          if (p.canManage && !timeline)
+            FilterChip(
+              key: const Key('plan.edit'),
+              avatar: const Icon(Icons.edit_outlined, size: 18),
+              label: Text(l10n.planEditMode),
+              selected: _editing,
+              onSelected: (v) => setState(() => _editing = v),
+            ),
+          if (p.canManage && _editing && !timeline) ...[
+            OutlinedButton.icon(
+              key: const Key('plan.addActivity'),
+              onPressed: _addActivity,
+              icon: const Icon(Icons.add),
+              label: Text(l10n.planAddActivity),
+            ),
+            OutlinedButton.icon(
+              key: const Key('plan.addPhase'),
+              onPressed: () async {
+                final name = await _askText(l10n.planAddPhase, l10n.planPhase);
+                if (name != null) await _guard(() => ref.read(projectsRepositoryProvider).addPhase(p.id, name));
+              },
+              icon: const Icon(Icons.playlist_add),
+              label: Text(l10n.planAddPhase),
+            ),
+            OutlinedButton.icon(
+              key: const Key('plan.saveTemplate'),
+              onPressed: () async {
+                final name = await _askText(l10n.planSaveTemplate, l10n.templateName);
+                if (name == null) return;
+                await _guard(() async {
+                  await ref.read(projectsRepositoryProvider).saveAsTemplate(p.id, name);
+                  ref.invalidate(templatesProvider(p.firmId));
+                });
+              },
+              icon: const Icon(Icons.copy_all_outlined),
+              label: Text(l10n.planSaveTemplate),
+            ),
+          ],
+        ],
+      ),
+    );
 
+    if (timeline) {
+      return Column(
+        children: [
+          toolbar,
+          Expanded(child: GanttView(project: p)),
+        ],
+      );
+    }
     return ChecklistView(
       project: p,
       header: toolbar,
       onOpenSnags: widget.onOpenSnags,
-      onEditActivity: _editing ? _edit : null,
+      onEditActivity: _editing && p.canManage ? _edit : null,
     );
   }
 }

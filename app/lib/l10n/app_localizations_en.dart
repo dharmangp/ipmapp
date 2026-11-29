@@ -478,6 +478,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get planEditMode => 'Edit plan';
 
   @override
+  String get planViewChecklist => 'Checklist';
+
+  @override
+  String get planViewTimeline => 'Timeline';
+
+  @override
+  String get ganttZoom => 'Zoom';
+
+  @override
   String get planAddActivity => 'Add activity';
 
   @override
