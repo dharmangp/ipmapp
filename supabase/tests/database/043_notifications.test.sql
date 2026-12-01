@@ -35,7 +35,7 @@ select public.set_notification_pref(current_setting('t.f')::uuid, 'budget_crosse
 
 select tests.clear_authentication();
 select public.notify(current_setting('t.f')::uuid, tests.get_user_id('adm@x.in'), 'low_stock', 'Sand low', null, '/materials', null, 'k2');
-select is((select to_email || ' ' || status from public.email_outbox), 'adm@x.in queued', 'email on: one email queued');
+select is((select to_email || ' ' || status from public.email_outbox where firm_id = current_setting('t.f')::uuid), 'adm@x.in queued', 'email on: one email queued');
 select ok(not public.notify(current_setting('t.f')::uuid, tests.get_user_id('adm@x.in'), 'budget_crossed', 'Over', null, '/', null, 'k3'),
   'in-app off: nothing inserted');
 

@@ -51,15 +51,15 @@ select is((select count(*)::int from public.email_outbox where attachment_path i
   'one email per recipient, with the PDF');
 
 -- Review Focus 4
-select is((select count(*)::int from public.claim_email_batch(10)), 2, 'claim both');
-select is((select count(*)::int from public.claim_email_batch(10)), 0, 'leased rows are not claimed twice');
-select public.mark_email(id, 'failed', null, 'boom') from public.email_outbox;
+select is((select count(*)::int from public.claim_email_batch(10) e where e.firm_id = current_setting('t.f')::uuid), 2, 'claim both');
+select is((select count(*)::int from public.claim_email_batch(10) e where e.firm_id = current_setting('t.f')::uuid), 0, 'leased rows are not claimed twice');
+select public.mark_email(id, 'failed', null, 'boom') from public.email_outbox where firm_id = current_setting('t.f')::uuid;
 do $$ begin
   for i in 1..4 loop
     perform public.mark_email(e.id, 'failed', null, 'boom') from public.claim_email_batch(10) e;
   end loop;
 end $$;
-select is((select count(*)::int from public.email_outbox where status = 'failed' and attempts = 5), 2, 'gives up after 5 tries');
+select is((select count(*)::int from public.email_outbox where firm_id = current_setting('t.f')::uuid and status = 'failed' and attempts = 5), 2, 'gives up after 5 tries');
 
 select * from finish();
 rollback;
