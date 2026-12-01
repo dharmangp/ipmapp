@@ -3133,4 +3133,150 @@ class AppLocalizationsEn extends AppLocalizations {
   String vendorSettleUpTo(String date) {
     return 'Up to $date';
   }
+
+  @override
+  String get errorAlreadySubmitted =>
+      'This report is already submitted. Reopen it first.';
+
+  @override
+  String get dprTitle => 'Daily progress report';
+
+  @override
+  String get dprSectionManpower => 'Manpower';
+
+  @override
+  String get dprSectionWork => 'Work done';
+
+  @override
+  String get dprSectionMaterial => 'Material received and used';
+
+  @override
+  String get dprSectionIssues => 'Issues and hindrances';
+
+  @override
+  String get dprSectionSafety => 'Safety';
+
+  @override
+  String get dprSectionTomorrow => 'Tomorrow\'s plan';
+
+  @override
+  String dprPlannedPresent(int planned, int present) {
+    return 'Planned $planned · Present $present';
+  }
+
+  @override
+  String dprSubmittedBy(String name, String when) {
+    return 'Submitted by $name on $when';
+  }
+
+  @override
+  String get dprStatusDraft => 'Draft';
+
+  @override
+  String get dprStatusSubmitted => 'Submitted';
+
+  @override
+  String get dprWeather => 'Weather';
+
+  @override
+  String get dprManpowerNote => 'Manpower note';
+
+  @override
+  String get dprHindrances => 'Hindrances';
+
+  @override
+  String get dprSafetyNotes => 'Safety notes';
+
+  @override
+  String get dprTomorrowNote => 'Notes for tomorrow';
+
+  @override
+  String get dprNothing => 'Nothing recorded';
+
+  @override
+  String get dprNotMarked => 'Not marked';
+
+  @override
+  String get dprYes => 'Yes';
+
+  @override
+  String get dprReceived => 'Received';
+
+  @override
+  String get dprUsed => 'Used';
+
+  @override
+  String get dprNewToday => 'new today';
+
+  @override
+  String get dprColName => 'Name';
+
+  @override
+  String get dprColPlanned => 'Planned';
+
+  @override
+  String get dprColAttendance => 'Attendance';
+
+  @override
+  String get dprColActivity => 'Activity';
+
+  @override
+  String get dprColProgress => 'Progress';
+
+  @override
+  String get dprColNote => 'Note';
+
+  @override
+  String get dprColBy => 'By';
+
+  @override
+  String get dprColPhotos => 'Photos';
+
+  @override
+  String get dprColMovement => 'Movement';
+
+  @override
+  String get dprColItem => 'Item';
+
+  @override
+  String get dprColQty => 'Qty';
+
+  @override
+  String get dprColTransport => 'Transport and machines';
+
+  @override
+  String get dprColStatus => 'Status';
+
+  @override
+  String get dprColIssue => 'Issue';
+
+  @override
+  String get dprColOwner => 'Owner';
+
+  @override
+  String get dprColKind => 'Kind';
+
+  @override
+  String get dprKindWorker => 'Worker';
+
+  @override
+  String get dprKindContractor => 'Contractor';
+
+  @override
+  String get dprKindChowk => 'Chowk';
+
+  @override
+  String get alertBudgetCrossed => 'Budget crossed';
+
+  @override
+  String get alertOffSitePunch => 'Off-site punch';
+
+  @override
+  String get alertMissedPunchOut => 'Missed punch-out';
+
+  @override
+  String get alertLowStock => 'Low stock';
+
+  @override
+  String get alertOverdueSnag => 'Overdue snag';
 }

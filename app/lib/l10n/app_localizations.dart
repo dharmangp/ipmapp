@@ -5481,6 +5481,288 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Up to {date}'**
   String vendorSettleUpTo(String date);
+
+  /// No description provided for @errorAlreadySubmitted.
+  ///
+  /// In en, this message translates to:
+  /// **'This report is already submitted. Reopen it first.'**
+  String get errorAlreadySubmitted;
+
+  /// No description provided for @dprTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily progress report'**
+  String get dprTitle;
+
+  /// No description provided for @dprSectionManpower.
+  ///
+  /// In en, this message translates to:
+  /// **'Manpower'**
+  String get dprSectionManpower;
+
+  /// No description provided for @dprSectionWork.
+  ///
+  /// In en, this message translates to:
+  /// **'Work done'**
+  String get dprSectionWork;
+
+  /// No description provided for @dprSectionMaterial.
+  ///
+  /// In en, this message translates to:
+  /// **'Material received and used'**
+  String get dprSectionMaterial;
+
+  /// No description provided for @dprSectionIssues.
+  ///
+  /// In en, this message translates to:
+  /// **'Issues and hindrances'**
+  String get dprSectionIssues;
+
+  /// No description provided for @dprSectionSafety.
+  ///
+  /// In en, this message translates to:
+  /// **'Safety'**
+  String get dprSectionSafety;
+
+  /// No description provided for @dprSectionTomorrow.
+  ///
+  /// In en, this message translates to:
+  /// **'Tomorrow\'s plan'**
+  String get dprSectionTomorrow;
+
+  /// No description provided for @dprPlannedPresent.
+  ///
+  /// In en, this message translates to:
+  /// **'Planned {planned} · Present {present}'**
+  String dprPlannedPresent(int planned, int present);
+
+  /// No description provided for @dprSubmittedBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Submitted by {name} on {when}'**
+  String dprSubmittedBy(String name, String when);
+
+  /// No description provided for @dprStatusDraft.
+  ///
+  /// In en, this message translates to:
+  /// **'Draft'**
+  String get dprStatusDraft;
+
+  /// No description provided for @dprStatusSubmitted.
+  ///
+  /// In en, this message translates to:
+  /// **'Submitted'**
+  String get dprStatusSubmitted;
+
+  /// No description provided for @dprWeather.
+  ///
+  /// In en, this message translates to:
+  /// **'Weather'**
+  String get dprWeather;
+
+  /// No description provided for @dprManpowerNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Manpower note'**
+  String get dprManpowerNote;
+
+  /// No description provided for @dprHindrances.
+  ///
+  /// In en, this message translates to:
+  /// **'Hindrances'**
+  String get dprHindrances;
+
+  /// No description provided for @dprSafetyNotes.
+  ///
+  /// In en, this message translates to:
+  /// **'Safety notes'**
+  String get dprSafetyNotes;
+
+  /// No description provided for @dprTomorrowNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Notes for tomorrow'**
+  String get dprTomorrowNote;
+
+  /// No description provided for @dprNothing.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing recorded'**
+  String get dprNothing;
+
+  /// No description provided for @dprNotMarked.
+  ///
+  /// In en, this message translates to:
+  /// **'Not marked'**
+  String get dprNotMarked;
+
+  /// No description provided for @dprYes.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes'**
+  String get dprYes;
+
+  /// No description provided for @dprReceived.
+  ///
+  /// In en, this message translates to:
+  /// **'Received'**
+  String get dprReceived;
+
+  /// No description provided for @dprUsed.
+  ///
+  /// In en, this message translates to:
+  /// **'Used'**
+  String get dprUsed;
+
+  /// No description provided for @dprNewToday.
+  ///
+  /// In en, this message translates to:
+  /// **'new today'**
+  String get dprNewToday;
+
+  /// No description provided for @dprColName.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get dprColName;
+
+  /// No description provided for @dprColPlanned.
+  ///
+  /// In en, this message translates to:
+  /// **'Planned'**
+  String get dprColPlanned;
+
+  /// No description provided for @dprColAttendance.
+  ///
+  /// In en, this message translates to:
+  /// **'Attendance'**
+  String get dprColAttendance;
+
+  /// No description provided for @dprColActivity.
+  ///
+  /// In en, this message translates to:
+  /// **'Activity'**
+  String get dprColActivity;
+
+  /// No description provided for @dprColProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'Progress'**
+  String get dprColProgress;
+
+  /// No description provided for @dprColNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Note'**
+  String get dprColNote;
+
+  /// No description provided for @dprColBy.
+  ///
+  /// In en, this message translates to:
+  /// **'By'**
+  String get dprColBy;
+
+  /// No description provided for @dprColPhotos.
+  ///
+  /// In en, this message translates to:
+  /// **'Photos'**
+  String get dprColPhotos;
+
+  /// No description provided for @dprColMovement.
+  ///
+  /// In en, this message translates to:
+  /// **'Movement'**
+  String get dprColMovement;
+
+  /// No description provided for @dprColItem.
+  ///
+  /// In en, this message translates to:
+  /// **'Item'**
+  String get dprColItem;
+
+  /// No description provided for @dprColQty.
+  ///
+  /// In en, this message translates to:
+  /// **'Qty'**
+  String get dprColQty;
+
+  /// No description provided for @dprColTransport.
+  ///
+  /// In en, this message translates to:
+  /// **'Transport and machines'**
+  String get dprColTransport;
+
+  /// No description provided for @dprColStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Status'**
+  String get dprColStatus;
+
+  /// No description provided for @dprColIssue.
+  ///
+  /// In en, this message translates to:
+  /// **'Issue'**
+  String get dprColIssue;
+
+  /// No description provided for @dprColOwner.
+  ///
+  /// In en, this message translates to:
+  /// **'Owner'**
+  String get dprColOwner;
+
+  /// No description provided for @dprColKind.
+  ///
+  /// In en, this message translates to:
+  /// **'Kind'**
+  String get dprColKind;
+
+  /// No description provided for @dprKindWorker.
+  ///
+  /// In en, this message translates to:
+  /// **'Worker'**
+  String get dprKindWorker;
+
+  /// No description provided for @dprKindContractor.
+  ///
+  /// In en, this message translates to:
+  /// **'Contractor'**
+  String get dprKindContractor;
+
+  /// No description provided for @dprKindChowk.
+  ///
+  /// In en, this message translates to:
+  /// **'Chowk'**
+  String get dprKindChowk;
+
+  /// No description provided for @alertBudgetCrossed.
+  ///
+  /// In en, this message translates to:
+  /// **'Budget crossed'**
+  String get alertBudgetCrossed;
+
+  /// No description provided for @alertOffSitePunch.
+  ///
+  /// In en, this message translates to:
+  /// **'Off-site punch'**
+  String get alertOffSitePunch;
+
+  /// No description provided for @alertMissedPunchOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Missed punch-out'**
+  String get alertMissedPunchOut;
+
+  /// No description provided for @alertLowStock.
+  ///
+  /// In en, this message translates to:
+  /// **'Low stock'**
+  String get alertLowStock;
+
+  /// No description provided for @alertOverdueSnag.
+  ///
+  /// In en, this message translates to:
+  /// **'Overdue snag'**
+  String get alertOverdueSnag;
 }
 
 class _AppLocalizationsDelegate

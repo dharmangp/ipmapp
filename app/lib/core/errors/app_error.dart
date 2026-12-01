@@ -26,6 +26,7 @@ enum AppErrorCode {
   invoiceLocked('invoice_locked'),
   overAllocated('over_allocated'),
   duplicateBill('duplicate_bill'),
+  alreadySubmitted('already_submitted'),
   network(null),
   unknown(null);
 
@@ -87,6 +88,7 @@ String appErrorMessage(AppLocalizations l10n, AppErrorCode code) => switch (code
       AppErrorCode.invoiceLocked => l10n.errorInvoiceLocked,
       AppErrorCode.overAllocated => l10n.errorOverAllocated,
       AppErrorCode.duplicateBill => l10n.errorDuplicateBill,
+      AppErrorCode.alreadySubmitted => l10n.errorAlreadySubmitted,
       AppErrorCode.network => l10n.errorNetwork,
       AppErrorCode.unknown => l10n.errorUnknown,
     };

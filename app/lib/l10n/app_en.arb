@@ -1796,5 +1796,72 @@
         "type": "String"
       }
     }
-  }
+  },
+  "errorAlreadySubmitted": "This report is already submitted. Reopen it first.",
+  "dprTitle": "Daily progress report",
+  "dprSectionManpower": "Manpower",
+  "dprSectionWork": "Work done",
+  "dprSectionMaterial": "Material received and used",
+  "dprSectionIssues": "Issues and hindrances",
+  "dprSectionSafety": "Safety",
+  "dprSectionTomorrow": "Tomorrow's plan",
+  "dprPlannedPresent": "Planned {planned} · Present {present}",
+  "@dprPlannedPresent": {
+    "placeholders": {
+      "planned": {
+        "type": "int"
+      },
+      "present": {
+        "type": "int"
+      }
+    }
+  },
+  "dprSubmittedBy": "Submitted by {name} on {when}",
+  "@dprSubmittedBy": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "dprStatusDraft": "Draft",
+  "dprStatusSubmitted": "Submitted",
+  "dprWeather": "Weather",
+  "dprManpowerNote": "Manpower note",
+  "dprHindrances": "Hindrances",
+  "dprSafetyNotes": "Safety notes",
+  "dprTomorrowNote": "Notes for tomorrow",
+  "dprNothing": "Nothing recorded",
+  "dprNotMarked": "Not marked",
+  "dprYes": "Yes",
+  "dprReceived": "Received",
+  "dprUsed": "Used",
+  "dprNewToday": "new today",
+  "dprColName": "Name",
+  "dprColPlanned": "Planned",
+  "dprColAttendance": "Attendance",
+  "dprColActivity": "Activity",
+  "dprColProgress": "Progress",
+  "dprColNote": "Note",
+  "dprColBy": "By",
+  "dprColPhotos": "Photos",
+  "dprColMovement": "Movement",
+  "dprColItem": "Item",
+  "dprColQty": "Qty",
+  "dprColTransport": "Transport and machines",
+  "dprColStatus": "Status",
+  "dprColIssue": "Issue",
+  "dprColOwner": "Owner",
+  "dprColKind": "Kind",
+  "dprKindWorker": "Worker",
+  "dprKindContractor": "Contractor",
+  "dprKindChowk": "Chowk",
+  "alertBudgetCrossed": "Budget crossed",
+  "alertOffSitePunch": "Off-site punch",
+  "alertMissedPunchOut": "Missed punch-out",
+  "alertLowStock": "Low stock",
+  "alertOverdueSnag": "Overdue snag"
 }
