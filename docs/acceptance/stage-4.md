@@ -14,7 +14,7 @@ Run on 1 Dec 2026 against the local Supabase stack, on branch `stage-4-labour`.
 
 Local test team in "Mehta Interiors" (free forever): Asha (admin), the accountant, Sunil (site engineer), Ramesh (labour, linked to the worker Ramesh) and Ganesh (contractor, linked to "Ganesh POP Works"). The phone-less worker "Mohan Mason" has no login. Projects: Sharma Residence (site at 19.1, 72.85) and Kapoor Villa.
 
-Each step called the same database functions the app calls, signed in as the person named (note 1). The script is kept in the plan workspace as `accept4.sql`.
+Each step called the same database functions the app calls, signed in as the person named (note 1). The script is kept locally, not committed, at `.superpowers/ledgers/stage-4/accept4.sql`.
 
 | # | Check | Result |
 |---|---|---|
