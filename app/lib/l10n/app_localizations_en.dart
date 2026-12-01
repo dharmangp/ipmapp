@@ -2403,4 +2403,122 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get peopleReportPdf => 'This month\'s attendance PDF';
+
+  @override
+  String get errorFirmProfileIncomplete =>
+      'Add the firm\'s GSTIN, state and address in Firm settings first.';
+
+  @override
+  String get errorInvoiceLocked =>
+      'An issued invoice can\'t be edited. Cancel it or raise a credit note.';
+
+  @override
+  String get errorOverAllocated => 'That is more than what\'s due.';
+
+  @override
+  String get errorDuplicateBill =>
+      'This vendor\'s bill number is already entered.';
+
+  @override
+  String get ledgerColDate => 'Date';
+
+  @override
+  String get ledgerColRef => 'Ref';
+
+  @override
+  String get ledgerColDescription => 'Description';
+
+  @override
+  String get ledgerColDebit => 'Debit';
+
+  @override
+  String get ledgerColCredit => 'Credit';
+
+  @override
+  String get ledgerColBalance => 'Balance';
+
+  @override
+  String get invTaxInvoice => 'Tax Invoice';
+
+  @override
+  String get invProforma => 'Proforma Invoice';
+
+  @override
+  String get invCreditNote => 'Credit Note';
+
+  @override
+  String get invReceipt => 'Receipt';
+
+  @override
+  String get invNumber => 'No.';
+
+  @override
+  String get invDate => 'Date';
+
+  @override
+  String get invDueDate => 'Due';
+
+  @override
+  String get invBillTo => 'Bill to';
+
+  @override
+  String get invPlaceOfSupply => 'Place of supply';
+
+  @override
+  String get invGstin => 'GSTIN';
+
+  @override
+  String get invColItem => 'Item';
+
+  @override
+  String get invColHsn => 'HSN/SAC';
+
+  @override
+  String get invColQty => 'Qty';
+
+  @override
+  String get invColRate => 'Rate';
+
+  @override
+  String get invColGst => 'GST';
+
+  @override
+  String get invColAmount => 'Amount';
+
+  @override
+  String get invTaxable => 'Taxable value';
+
+  @override
+  String get invCgst => 'CGST';
+
+  @override
+  String get invSgst => 'SGST';
+
+  @override
+  String get invIgst => 'IGST';
+
+  @override
+  String get invRoundOff => 'Round off';
+
+  @override
+  String get invTotal => 'Total';
+
+  @override
+  String get invAmountWords => 'Amount in words';
+
+  @override
+  String get invBankDetails => 'Bank details';
+
+  @override
+  String get invTerms => 'Terms';
+
+  @override
+  String invAgainst(String number) {
+    return 'Against $number';
+  }
+
+  @override
+  String invReceivedFrom(String name, String amount) {
+    return 'Received from $name the sum of $amount';
+  }
 }

@@ -1377,5 +1377,59 @@
   "payVoid": "Void",
   "payVoidTitle": "Void this payment?",
   "peopleLedgerPdf": "Ledger PDF",
-  "peopleReportPdf": "This month's attendance PDF"
+  "peopleReportPdf": "This month's attendance PDF",
+  "errorFirmProfileIncomplete": "Add the firm's GSTIN, state and address in Firm settings first.",
+  "errorInvoiceLocked": "An issued invoice can't be edited. Cancel it or raise a credit note.",
+  "errorOverAllocated": "That is more than what's due.",
+  "errorDuplicateBill": "This vendor's bill number is already entered.",
+  "ledgerColDate": "Date",
+  "ledgerColRef": "Ref",
+  "ledgerColDescription": "Description",
+  "ledgerColDebit": "Debit",
+  "ledgerColCredit": "Credit",
+  "ledgerColBalance": "Balance",
+  "invTaxInvoice": "Tax Invoice",
+  "invProforma": "Proforma Invoice",
+  "invCreditNote": "Credit Note",
+  "invReceipt": "Receipt",
+  "invNumber": "No.",
+  "invDate": "Date",
+  "invDueDate": "Due",
+  "invBillTo": "Bill to",
+  "invPlaceOfSupply": "Place of supply",
+  "invGstin": "GSTIN",
+  "invColItem": "Item",
+  "invColHsn": "HSN/SAC",
+  "invColQty": "Qty",
+  "invColRate": "Rate",
+  "invColGst": "GST",
+  "invColAmount": "Amount",
+  "invTaxable": "Taxable value",
+  "invCgst": "CGST",
+  "invSgst": "SGST",
+  "invIgst": "IGST",
+  "invRoundOff": "Round off",
+  "invTotal": "Total",
+  "invAmountWords": "Amount in words",
+  "invBankDetails": "Bank details",
+  "invTerms": "Terms",
+  "invAgainst": "Against {number}",
+  "@invAgainst": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "invReceivedFrom": "Received from {name} the sum of {amount}",
+  "@invReceivedFrom": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  }
 }

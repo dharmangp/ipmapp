@@ -22,6 +22,10 @@ enum AppErrorCode {
   alreadyPunchedIn('already_punched_in'),
   notPunchedIn('not_punched_in'),
   invalidTime('invalid_time'),
+  firmProfileIncomplete('firm_profile_incomplete'),
+  invoiceLocked('invoice_locked'),
+  overAllocated('over_allocated'),
+  duplicateBill('duplicate_bill'),
   network(null),
   unknown(null);
 
@@ -79,6 +83,10 @@ String appErrorMessage(AppLocalizations l10n, AppErrorCode code) => switch (code
       AppErrorCode.alreadyPunchedIn => l10n.errorAlreadyPunchedIn,
       AppErrorCode.notPunchedIn => l10n.errorNotPunchedIn,
       AppErrorCode.invalidTime => l10n.errorInvalidTime,
+      AppErrorCode.firmProfileIncomplete => l10n.errorFirmProfileIncomplete,
+      AppErrorCode.invoiceLocked => l10n.errorInvoiceLocked,
+      AppErrorCode.overAllocated => l10n.errorOverAllocated,
+      AppErrorCode.duplicateBill => l10n.errorDuplicateBill,
       AppErrorCode.network => l10n.errorNetwork,
       AppErrorCode.unknown => l10n.errorUnknown,
     };

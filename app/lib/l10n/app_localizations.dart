@@ -4137,6 +4137,228 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This month\'s attendance PDF'**
   String get peopleReportPdf;
+
+  /// No description provided for @errorFirmProfileIncomplete.
+  ///
+  /// In en, this message translates to:
+  /// **'Add the firm\'s GSTIN, state and address in Firm settings first.'**
+  String get errorFirmProfileIncomplete;
+
+  /// No description provided for @errorInvoiceLocked.
+  ///
+  /// In en, this message translates to:
+  /// **'An issued invoice can\'t be edited. Cancel it or raise a credit note.'**
+  String get errorInvoiceLocked;
+
+  /// No description provided for @errorOverAllocated.
+  ///
+  /// In en, this message translates to:
+  /// **'That is more than what\'s due.'**
+  String get errorOverAllocated;
+
+  /// No description provided for @errorDuplicateBill.
+  ///
+  /// In en, this message translates to:
+  /// **'This vendor\'s bill number is already entered.'**
+  String get errorDuplicateBill;
+
+  /// No description provided for @ledgerColDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Date'**
+  String get ledgerColDate;
+
+  /// No description provided for @ledgerColRef.
+  ///
+  /// In en, this message translates to:
+  /// **'Ref'**
+  String get ledgerColRef;
+
+  /// No description provided for @ledgerColDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Description'**
+  String get ledgerColDescription;
+
+  /// No description provided for @ledgerColDebit.
+  ///
+  /// In en, this message translates to:
+  /// **'Debit'**
+  String get ledgerColDebit;
+
+  /// No description provided for @ledgerColCredit.
+  ///
+  /// In en, this message translates to:
+  /// **'Credit'**
+  String get ledgerColCredit;
+
+  /// No description provided for @ledgerColBalance.
+  ///
+  /// In en, this message translates to:
+  /// **'Balance'**
+  String get ledgerColBalance;
+
+  /// No description provided for @invTaxInvoice.
+  ///
+  /// In en, this message translates to:
+  /// **'Tax Invoice'**
+  String get invTaxInvoice;
+
+  /// No description provided for @invProforma.
+  ///
+  /// In en, this message translates to:
+  /// **'Proforma Invoice'**
+  String get invProforma;
+
+  /// No description provided for @invCreditNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Credit Note'**
+  String get invCreditNote;
+
+  /// No description provided for @invReceipt.
+  ///
+  /// In en, this message translates to:
+  /// **'Receipt'**
+  String get invReceipt;
+
+  /// No description provided for @invNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'No.'**
+  String get invNumber;
+
+  /// No description provided for @invDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Date'**
+  String get invDate;
+
+  /// No description provided for @invDueDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Due'**
+  String get invDueDate;
+
+  /// No description provided for @invBillTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Bill to'**
+  String get invBillTo;
+
+  /// No description provided for @invPlaceOfSupply.
+  ///
+  /// In en, this message translates to:
+  /// **'Place of supply'**
+  String get invPlaceOfSupply;
+
+  /// No description provided for @invGstin.
+  ///
+  /// In en, this message translates to:
+  /// **'GSTIN'**
+  String get invGstin;
+
+  /// No description provided for @invColItem.
+  ///
+  /// In en, this message translates to:
+  /// **'Item'**
+  String get invColItem;
+
+  /// No description provided for @invColHsn.
+  ///
+  /// In en, this message translates to:
+  /// **'HSN/SAC'**
+  String get invColHsn;
+
+  /// No description provided for @invColQty.
+  ///
+  /// In en, this message translates to:
+  /// **'Qty'**
+  String get invColQty;
+
+  /// No description provided for @invColRate.
+  ///
+  /// In en, this message translates to:
+  /// **'Rate'**
+  String get invColRate;
+
+  /// No description provided for @invColGst.
+  ///
+  /// In en, this message translates to:
+  /// **'GST'**
+  String get invColGst;
+
+  /// No description provided for @invColAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount'**
+  String get invColAmount;
+
+  /// No description provided for @invTaxable.
+  ///
+  /// In en, this message translates to:
+  /// **'Taxable value'**
+  String get invTaxable;
+
+  /// No description provided for @invCgst.
+  ///
+  /// In en, this message translates to:
+  /// **'CGST'**
+  String get invCgst;
+
+  /// No description provided for @invSgst.
+  ///
+  /// In en, this message translates to:
+  /// **'SGST'**
+  String get invSgst;
+
+  /// No description provided for @invIgst.
+  ///
+  /// In en, this message translates to:
+  /// **'IGST'**
+  String get invIgst;
+
+  /// No description provided for @invRoundOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Round off'**
+  String get invRoundOff;
+
+  /// No description provided for @invTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Total'**
+  String get invTotal;
+
+  /// No description provided for @invAmountWords.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount in words'**
+  String get invAmountWords;
+
+  /// No description provided for @invBankDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Bank details'**
+  String get invBankDetails;
+
+  /// No description provided for @invTerms.
+  ///
+  /// In en, this message translates to:
+  /// **'Terms'**
+  String get invTerms;
+
+  /// No description provided for @invAgainst.
+  ///
+  /// In en, this message translates to:
+  /// **'Against {number}'**
+  String invAgainst(String number);
+
+  /// No description provided for @invReceivedFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'Received from {name} the sum of {amount}'**
+  String invReceivedFrom(String name, String amount);
 }
 
 class _AppLocalizationsDelegate
