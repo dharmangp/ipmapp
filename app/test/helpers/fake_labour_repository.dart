@@ -12,8 +12,12 @@ class FakeLabourRepository implements LabourRepository {
   int count(String name) => calls[name]?.length ?? 0;
   List<Object?> last(String name) => calls[name]!.last;
 
+  /// Awaited before each upload, so a test can hold a flush mid-way.
+  Future<void> Function()? beforeUpload;
+
   @override
   Future<String> uploadPunchPhoto(String firmId, String punchId, int index, Uint8List bytes) async {
+    await beforeUpload?.call();
     calls.putIfAbsent('uploadPunchPhoto', () => []).add([firmId, punchId, index]);
     return '$firmId/attendance/$punchId/$index.jpg';
   }

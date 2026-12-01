@@ -95,18 +95,33 @@ class SharedPrefsQueueStore implements QueueStore {
   }
 }
 
+/// Thrown when too many punches are already waiting on this device.
+class PunchQueueFull implements Exception {
+  const PunchQueueFull();
+}
+
 /// Holds punches until the server has them: uploads the photos, then calls `record_punch`.
 /// A network failure keeps the punch for the next try; a refusal moves it to the failed list.
+/// Every change to the store goes through one lock, and a sync removes or marks items by id, so a punch
+/// queued while a sync is running is never overwritten.
 class PunchQueue {
   PunchQueue(this._repo, this._store);
 
+  static const maxPending = 20;
   final LabourRepository _repo;
   final QueueStore _store;
   final _changes = StreamController<int>.broadcast();
+  Future<void> _lock = Future.value();
   Future<int>? _running;
 
   /// Emits the number of punches still waiting whenever it changes.
   Stream<int> get pending => _changes.stream;
+
+  Future<T> _locked<T>(Future<T> Function() body) {
+    final result = _lock.then((_) => body());
+    _lock = result.then((_) {}, onError: (_) {});
+    return result;
+  }
 
   Future<List<PendingPunch>> _all() async => [for (final j in await _store.load()) PendingPunch.fromStored(j)];
 
@@ -117,34 +132,39 @@ class PunchQueue {
 
   Future<int> pendingCount() async => (await _all()).where((p) => p.error == null).length;
 
+  /// Punches still waiting to sync, oldest first.
+  Future<List<PendingPunch>> queued() async => (await _all()).where((p) => p.error == null).toList();
+
   Future<List<PendingPunch>> failed() async => (await _all()).where((p) => p.error != null).toList();
 
-  Future<void> enqueue(PendingPunch punch) async => _write([...await _all(), punch]);
+  /// Throws [PunchQueueFull] when [maxPending] punches are already waiting.
+  Future<void> enqueue(PendingPunch punch) => _locked(() async {
+        final items = await _all();
+        if (items.where((p) => p.error == null).length >= maxPending) throw const PunchQueueFull();
+        await _write([...items, punch]);
+      });
 
-  Future<void> dismissFailed(String id) async => _write([for (final p in await _all()) if (p.id != id) p]);
+  Future<void> dismissFailed(String id) => _locked(() async => _write([for (final p in await _all()) if (p.id != id) p]));
 
   /// Sends what's waiting, oldest first. Returns how many reached the server. Concurrent calls share one run.
   Future<int> flush() => _running ??= _flush().whenComplete(() => _running = null);
 
   Future<int> _flush() async {
-    var items = await _all();
     var sent = 0;
-    for (final p in [...items]) {
-      if (p.error != null) continue;
+    for (final p in await queued()) {
       try {
         final paths = <String>[
           for (var i = 0; i < p.photos.length; i++) await _repo.uploadPunchPhoto(p.firmId, p.id, i, p.photos[i]),
         ];
         await _repo.recordPunch({...p.json, 'photo_paths': paths});
-        items = [for (final x in items) if (x.id != p.id) x];
+        await _locked(() async => _write([for (final x in await _all()) if (x.id != p.id) x]));
         sent++;
       } catch (e) {
         final code = appErrorFrom(e);
         if (code == AppErrorCode.network || code == AppErrorCode.unknown) break; // try again later
-        items = [for (final x in items) x.id == p.id ? x.failedWith(code) : x];
+        await _locked(() async => _write([for (final x in await _all()) x.id == p.id ? x.failedWith(code) : x]));
       }
     }
-    await _write(items);
     return sent;
   }
 }

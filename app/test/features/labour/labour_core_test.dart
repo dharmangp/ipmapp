@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
@@ -67,7 +68,22 @@ void main() {
       expect(repo.calls['uploadPunchPhoto']!.map((a) => a[1]).toSet(), {'pu1'});
     });
 
-    test('a refusal moves the punch to failed with its code', () async {
+    test('Review C1: a punch queued while a flush is running is kept', () async {
+      final gate = Completer<void>();
+      final repo = FakeLabourRepository();
+      repo.results['recordPunch'] = () async => 'ok';
+      repo.beforeUpload = () => gate.future;
+      final queue = PunchQueue(repo, MemoryQueueStore());
+      await queue.enqueue(punch('in1'));
+      final running = queue.flush();
+      await Future<void>.delayed(Duration.zero);
+      await queue.enqueue(punch('out1'));
+      gate.complete();
+      expect(await running, 1);
+      expect(await queue.pendingCount(), 1, reason: 'the punch-out queued mid-flush must not be lost');
+    });
+
+        test('a refusal moves the punch to failed with its code', () async {
       final repo = FakeLabourRepository()..failNext['recordPunch'] = const AppException(AppErrorCode.notPunchedIn);
       final queue = PunchQueue(repo, MemoryQueueStore());
       await queue.enqueue(punch('pu2'));
