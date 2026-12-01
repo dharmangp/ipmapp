@@ -80,7 +80,9 @@ select tests.authenticate_as(tests.get_user_id('ac@x.in'));
 select is(public.issue_invoice(public.save_invoice_draft((select j || jsonb_build_object('kind', 'credit_note', 'original_invoice_id', current_setting('t.i1'),
   'lines', jsonb_build_array(jsonb_build_object('description', 'Discount', 'qty', 1, 'rate_paise', 1000000, 'gst_rate', 18))) from inv)), '2026-11-26'),
   'CN/2026-27/0001', 'credit note numbered in its own series');
+select tests.clear_authentication();
 select is(public.invoice_balance(current_setting('t.i1')::uuid), 10620000::bigint, 'credit note reduces the balance');
+select tests.authenticate_as(tests.get_user_id('ac@x.in'));
 select throws_ok(format($$ select public.save_invoice_draft(%L) $$, (select j || jsonb_build_object('kind', 'credit_note',
   'original_invoice_id', current_setting('t.i1')) from inv)), 'P0001', 'over_allocated', 'credit note above the balance refused');
 

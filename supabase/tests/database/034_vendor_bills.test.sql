@@ -75,7 +75,9 @@ select throws_ok(format($$ select public.record_purchase_bill(%L) $$,
 -- Pay ₹10,000 against it.
 select set_config('t.pay1', public.create_vendor_payment(current_setting('t.va')::uuid, 1000000,
   jsonb_build_object('00000000-0000-0000-0000-0000000000b1', 1000000), current_setting('t.p')::uuid, null)::text, true);
+select tests.clear_authentication();
 select is(public.bill_outstanding('00000000-0000-0000-0000-0000000000b1'), 522200::bigint, 'outstanding after allocation');
+select tests.authenticate_as(tests.get_user_id('ac@x.in'));
 select throws_ok(format($$ select public.create_vendor_payment(%L, 600000, %L, null, null) $$, current_setting('t.va'),
   jsonb_build_object('00000000-0000-0000-0000-0000000000b1', 600000)), 'P0001', 'over_allocated', 'cannot allocate more than outstanding');
 select public.mark_payment_paid(current_setting('t.pay1')::uuid, current_setting('t.today')::date, 'upi', 'UTR123');
@@ -90,7 +92,9 @@ select tests.authenticate_as(tests.get_user_id('ac@x.in'));
 select set_config('t.pay2', public.create_vendor_payment(current_setting('t.va')::uuid, 100000,
   jsonb_build_object('00000000-0000-0000-0000-0000000000b1', 100000), null, null)::text, true);
 select public.reject_payment(current_setting('t.pay2')::uuid, 'Wrong vendor');
+select tests.clear_authentication();
 select is(public.bill_outstanding('00000000-0000-0000-0000-0000000000b1'), 522200::bigint, 'a rejected payment frees its allocation');
+select tests.authenticate_as(tests.get_user_id('ac@x.in'));
 
 select is((select outstanding_paise from public.vendor_payment_queue(current_setting('t.f')::uuid) where bill_no = 'A-17'), 522200::bigint,
   'the bill is in the payment queue');
