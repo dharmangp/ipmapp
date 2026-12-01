@@ -12,8 +12,11 @@ import '../../features/firm/ui/create_firm_page.dart';
 import '../../features/firm/ui/select_firm_page.dart';
 import '../../features/firm/ui/splash_page.dart';
 import '../../features/home/ui/home_page.dart';
+import '../../features/accounts/ui/firm_profile_page.dart';
+import '../../features/accounts/ui/invoice_page.dart';
 import '../../features/accounts/ui/ledger_page.dart';
 import '../../features/accounts/ui/money_hub_page.dart';
+import '../../features/accounts/ui/public_invoice_page.dart';
 import '../../features/labour/ui/labour_hub_page.dart';
 import '../../features/labour/ui/my_attendance_page.dart';
 import '../../features/materials/ui/materials_hub_page.dart';
@@ -68,6 +71,16 @@ List<RouteBase> shellRoutes() => [
       GoRoute(path: '/labour', builder: (_, s) => LabourHubPage(tab: LabourHubPage.tabFrom(s.uri.queryParameters['tab']))),
       GoRoute(path: '/money', builder: (_, s) => MoneyHubPage(tab: MoneyHubPage.tabFrom(s.uri.queryParameters['tab']))),
       GoRoute(
+        path: '/money/invoice/:id',
+        builder: (_, s) => InvoicePage(
+          key: ValueKey(s.uri.toString()),
+          invoiceId: s.pathParameters['id']!,
+          projectId: s.uri.queryParameters['project'],
+          originalId: s.uri.queryParameters['original'],
+        ),
+      ),
+      GoRoute(path: '/settings/firm', builder: (_, _) => const FirmProfilePage()),
+      GoRoute(
         path: '/ledger/:kind/:id',
         builder: (_, s) => LedgerPage(kind: s.pathParameters['kind']!, id: s.pathParameters['id']!, name: s.uri.queryParameters['name']),
       ),
@@ -110,6 +123,7 @@ final appRouterProvider = Provider<GoRouter>((ref) {
       GoRoute(path: '/forgot-password', builder: (_, _) => const ForgotPasswordPage()),
       GoRoute(path: '/onboarding/create-firm', builder: (_, _) => const CreateFirmPage()),
       GoRoute(path: '/select-firm', builder: (_, _) => const SelectFirmPage()),
+      GoRoute(path: '/i/:token', builder: (_, s) => PublicInvoicePage(token: s.pathParameters['token']!)),
       ShellRoute(
         builder: (_, state, child) => AppShell(location: state.uri.path, child: child),
         routes: shellRoutes(),

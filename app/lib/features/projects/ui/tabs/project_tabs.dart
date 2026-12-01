@@ -1,3 +1,4 @@
+import '../../../accounts/ui/project_money_tab.dart';
 import '../../../ffe/ui/ffe_tab.dart';
 import '../../../materials/ui/project_materials_tab.dart';
 import 'package:material_ui/material_ui.dart';
@@ -19,6 +20,7 @@ Widget projectTabBody(String tab, ProjectDetail project) => switch (tab) {
       'snags' => SnagsTab(project: project),
       'issues' => IssuesTab(project: project),
       'variations' => VariationsTab(project: project),
+      'money' => ProjectMoneyTab(project: project),
       'gallery' => GalleryTab(project: project),
       'files' => FilesTab(project: project),
       'comments' => CommentsTab(project: project),

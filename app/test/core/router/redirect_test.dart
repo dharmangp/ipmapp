@@ -16,6 +16,11 @@ SessionSnapshot signedIn({List<String> firms = const ['a'], String? active = 'a'
     );
 
 void main() {
+  test('0. a shared invoice link opens for anyone, even while loading', () {
+    expect(resolveRedirect(SessionSnapshot.signedOut(), '/i/abc'), isNull);
+    expect(resolveRedirect(SessionSnapshot.loading(), '/i/abc'), isNull);
+  });
+
   test('1. loading goes to splash, and stays there', () {
     expect(resolveRedirect(SessionSnapshot.loading(), '/'), '/splash');
     expect(resolveRedirect(SessionSnapshot.loading(), '/splash'), isNull);

@@ -5,10 +5,11 @@ import 'package:material_ui/material_ui.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../team/state/team_providers.dart';
 import 'expenses_tab.dart';
+import 'invoices_tab.dart';
 import 'purchases_tab.dart';
 import 'vendors_tab.dart';
 
-enum MoneyTab { expenses, purchases, vendors }
+enum MoneyTab { expenses, purchases, vendors, invoices }
 
 /// Money for office and site roles. `?tab=<name>` picks the tab; tabs follow permissions.
 class MoneyHubPage extends ConsumerWidget {
@@ -27,6 +28,7 @@ class MoneyHubPage extends ConsumerWidget {
       if (can('expenses.submit') || can('expenses.view') || can('approvals.approve') || accounts) MoneyTab.expenses,
       if (accounts || can('materials.buy')) MoneyTab.purchases,
       if (accounts) MoneyTab.vendors,
+      if (accounts) MoneyTab.invoices,
     ];
     if (tabs.isEmpty) return const SizedBox.shrink();
     final index = tabs.indexOf(tab).clamp(0, tabs.length - 1);
@@ -34,11 +36,13 @@ class MoneyHubPage extends ConsumerWidget {
           MoneyTab.expenses => l10n.moneyTabExpenses,
           MoneyTab.purchases => l10n.moneyTabPurchases,
           MoneyTab.vendors => l10n.moneyTabVendors,
+          MoneyTab.invoices => l10n.moneyTabInvoices,
         };
     Widget body(MoneyTab t) => switch (t) {
           MoneyTab.expenses => const ExpensesTab(),
           MoneyTab.purchases => const PurchasesTab(),
           MoneyTab.vendors => const VendorsTab(),
+          MoneyTab.invoices => const InvoicesTab(),
         };
     return DefaultTabController(
       key: ValueKey('money.${tabs.length}.${tabs[index].name}'),

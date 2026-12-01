@@ -1582,5 +1582,199 @@
   "ledgerExcel": "Excel",
   "ledgerEmpty": "No entries in this period.",
   "billNoProject": "No project (store or office)",
-  "vendorAddFile": "Add document"
+  "vendorAddFile": "Add document",
+  "tabMoney": "Money",
+  "invoicesNew": "New invoice",
+  "invoicesEmpty": "No invoices yet.",
+  "invFilterDraft": "Drafts",
+  "invFilterIssued": "Issued",
+  "invFilterUnpaid": "Unpaid",
+  "invFilterAll": "All",
+  "invStatusDraft": "Draft",
+  "invStatusIssued": "Issued",
+  "invStatusCancelled": "Cancelled",
+  "invClientName": "Client name",
+  "invClientGstin": "Client GSTIN",
+  "invClientAddress": "Client address",
+  "invNotes": "Notes",
+  "invAddLine": "Add line",
+  "invAddMilestone": "Add milestone",
+  "invAddVariation": "Add approved variation",
+  "invSaveDraft": "Save draft",
+  "invIssue": "Issue",
+  "invIssueConfirm": "Issue this invoice dated {date}? It can't be edited after.",
+  "@invIssueConfirm": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "invDeleteDraft": "Delete draft",
+  "invPdf": "PDF",
+  "invCopyLink": "Copy public link",
+  "invLinkCopied": "Link copied.",
+  "invResetLink": "Reset link",
+  "invCancel": "Cancel invoice",
+  "invCreditNoteNew": "Credit note",
+  "invRecordReceipt": "Record receipt",
+  "invBalance": "Balance {amount}",
+  "@invBalance": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "invCancelledBecause": "Cancelled: {reason}",
+  "@invCancelledBecause": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "invPublicInvalid": "This invoice link is no longer valid.",
+  "invPublicDownload": "Download PDF",
+  "invLineDesc": "Description",
+  "invLineHsn": "HSN/SAC",
+  "invLineUnit": "Unit",
+  "invRemoveLine": "Remove line",
+  "receiptTitle": "Record receipt",
+  "receiptAmount": "Amount received (₹)",
+  "receiptDate": "Received on",
+  "receiptAgainst": "Against invoices",
+  "receiptPdf": "Receipt PDF",
+  "receiptCancel": "Cancel receipt",
+  "pmBudgetTitle": "Budget vs spent",
+  "pmEditBudgets": "Edit budgets",
+  "pmSpentOf": "{spent} of {budget}",
+  "@pmSpentOf": {
+    "placeholders": {
+      "spent": {
+        "type": "String"
+      },
+      "budget": {
+        "type": "String"
+      }
+    }
+  },
+  "pmSpentNoBudget": "{spent} spent · no budget",
+  "@pmSpentNoBudget": {
+    "placeholders": {
+      "spent": {
+        "type": "String"
+      }
+    }
+  },
+  "pmCommitted": "{amount} ordered, not billed",
+  "@pmCommitted": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "pmClient": "Client",
+  "pmContract": "Contract",
+  "pmInvoiced": "Invoiced",
+  "pmReceived": "Received",
+  "pmBalanceDue": "Balance due {amount}",
+  "@pmBalanceDue": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "pmMilestones": "Billing milestones",
+  "pmEditMilestones": "Edit milestones",
+  "pmMilestoneName": "Milestone",
+  "pmMilestoneAmount": "Amount (₹)",
+  "pmAddMilestone": "Add milestone",
+  "pmPaid": "Paid",
+  "pmInvoicedAs": "Invoiced · {number}",
+  "@pmInvoicedAs": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "pmInvoices": "Invoices",
+  "pmReceipts": "Receipts",
+  "pmClientLedger": "Client ledger",
+  "pmProjectLedger": "Project ledger",
+  "firmSettings": "Firm settings",
+  "firmLegalName": "Legal name (on invoices)",
+  "firmAddress": "Address",
+  "firmPhone": "Phone",
+  "firmEmail": "Email",
+  "firmGstin": "GSTIN",
+  "firmState": "State",
+  "firmBankName": "Bank",
+  "firmBankAccount": "Account number",
+  "firmBankIfsc": "IFSC",
+  "firmUpi": "UPI ID",
+  "firmTerms": "Invoice terms",
+  "firmExpenseCap": "Flag single expenses above (₹)",
+  "firmLogo": "Upload logo",
+  "firmSaved": "Saved.",
+  "homeMoneyExpenses": "{count} expenses to approve",
+  "@homeMoneyExpenses": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "homeMoneyOverBudget": "{count} heads over budget",
+  "@homeMoneyOverBudget": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "homeMoneyBillsDue": "{count} bills due this week",
+  "@homeMoneyBillsDue": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "homeMoneyBillsOverdue": "{count} bills overdue",
+  "@homeMoneyBillsOverdue": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "homeMoneyMissingGst": "{count} GST bills missing",
+  "@homeMoneyMissingGst": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "homeMoneyToConfirm": "{count} payments to confirm",
+  "@homeMoneyToConfirm": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "homeMoneyInvoicesOverdue": "{count} invoices overdue",
+  "@homeMoneyInvoicesOverdue": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "invOverdue": "Overdue"
 }

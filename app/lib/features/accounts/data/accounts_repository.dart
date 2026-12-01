@@ -87,6 +87,9 @@ abstract interface class AccountsRepository {
   Future<String> uploadBillPhoto(String firmId, String billId, int index, Uint8List bytes);
   Future<String> uploadLogo(String firmId, Uint8List bytes);
   String logoUrl(String path);
+
+  /// The logo's bytes for PDFs, or null when there is none or it can't be read.
+  Future<Uint8List?> downloadLogo(String? path);
 }
 
 final accountsRepositoryProvider = Provider<AccountsRepository>((ref) {
@@ -340,4 +343,14 @@ class SupabaseAccountsRepository implements AccountsRepository {
 
   @override
   String logoUrl(String path) => _client.storage.from(firmPublicBucket).getPublicUrl(path);
+
+  @override
+  Future<Uint8List?> downloadLogo(String? path) async {
+    if (path == null) return null;
+    try {
+      return await _client.storage.from(firmPublicBucket).download(path);
+    } catch (_) {
+      return null;
+    }
+  }
 }

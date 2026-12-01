@@ -2822,4 +2822,292 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get vendorAddFile => 'Add document';
+
+  @override
+  String get tabMoney => 'Money';
+
+  @override
+  String get invoicesNew => 'New invoice';
+
+  @override
+  String get invoicesEmpty => 'No invoices yet.';
+
+  @override
+  String get invFilterDraft => 'Drafts';
+
+  @override
+  String get invFilterIssued => 'Issued';
+
+  @override
+  String get invFilterUnpaid => 'Unpaid';
+
+  @override
+  String get invFilterAll => 'All';
+
+  @override
+  String get invStatusDraft => 'Draft';
+
+  @override
+  String get invStatusIssued => 'Issued';
+
+  @override
+  String get invStatusCancelled => 'Cancelled';
+
+  @override
+  String get invClientName => 'Client name';
+
+  @override
+  String get invClientGstin => 'Client GSTIN';
+
+  @override
+  String get invClientAddress => 'Client address';
+
+  @override
+  String get invNotes => 'Notes';
+
+  @override
+  String get invAddLine => 'Add line';
+
+  @override
+  String get invAddMilestone => 'Add milestone';
+
+  @override
+  String get invAddVariation => 'Add approved variation';
+
+  @override
+  String get invSaveDraft => 'Save draft';
+
+  @override
+  String get invIssue => 'Issue';
+
+  @override
+  String invIssueConfirm(String date) {
+    return 'Issue this invoice dated $date? It can\'t be edited after.';
+  }
+
+  @override
+  String get invDeleteDraft => 'Delete draft';
+
+  @override
+  String get invPdf => 'PDF';
+
+  @override
+  String get invCopyLink => 'Copy public link';
+
+  @override
+  String get invLinkCopied => 'Link copied.';
+
+  @override
+  String get invResetLink => 'Reset link';
+
+  @override
+  String get invCancel => 'Cancel invoice';
+
+  @override
+  String get invCreditNoteNew => 'Credit note';
+
+  @override
+  String get invRecordReceipt => 'Record receipt';
+
+  @override
+  String invBalance(String amount) {
+    return 'Balance $amount';
+  }
+
+  @override
+  String invCancelledBecause(String reason) {
+    return 'Cancelled: $reason';
+  }
+
+  @override
+  String get invPublicInvalid => 'This invoice link is no longer valid.';
+
+  @override
+  String get invPublicDownload => 'Download PDF';
+
+  @override
+  String get invLineDesc => 'Description';
+
+  @override
+  String get invLineHsn => 'HSN/SAC';
+
+  @override
+  String get invLineUnit => 'Unit';
+
+  @override
+  String get invRemoveLine => 'Remove line';
+
+  @override
+  String get receiptTitle => 'Record receipt';
+
+  @override
+  String get receiptAmount => 'Amount received (₹)';
+
+  @override
+  String get receiptDate => 'Received on';
+
+  @override
+  String get receiptAgainst => 'Against invoices';
+
+  @override
+  String get receiptPdf => 'Receipt PDF';
+
+  @override
+  String get receiptCancel => 'Cancel receipt';
+
+  @override
+  String get pmBudgetTitle => 'Budget vs spent';
+
+  @override
+  String get pmEditBudgets => 'Edit budgets';
+
+  @override
+  String pmSpentOf(String spent, String budget) {
+    return '$spent of $budget';
+  }
+
+  @override
+  String pmSpentNoBudget(String spent) {
+    return '$spent spent · no budget';
+  }
+
+  @override
+  String pmCommitted(String amount) {
+    return '$amount ordered, not billed';
+  }
+
+  @override
+  String get pmClient => 'Client';
+
+  @override
+  String get pmContract => 'Contract';
+
+  @override
+  String get pmInvoiced => 'Invoiced';
+
+  @override
+  String get pmReceived => 'Received';
+
+  @override
+  String pmBalanceDue(String amount) {
+    return 'Balance due $amount';
+  }
+
+  @override
+  String get pmMilestones => 'Billing milestones';
+
+  @override
+  String get pmEditMilestones => 'Edit milestones';
+
+  @override
+  String get pmMilestoneName => 'Milestone';
+
+  @override
+  String get pmMilestoneAmount => 'Amount (₹)';
+
+  @override
+  String get pmAddMilestone => 'Add milestone';
+
+  @override
+  String get pmPaid => 'Paid';
+
+  @override
+  String pmInvoicedAs(String number) {
+    return 'Invoiced · $number';
+  }
+
+  @override
+  String get pmInvoices => 'Invoices';
+
+  @override
+  String get pmReceipts => 'Receipts';
+
+  @override
+  String get pmClientLedger => 'Client ledger';
+
+  @override
+  String get pmProjectLedger => 'Project ledger';
+
+  @override
+  String get firmSettings => 'Firm settings';
+
+  @override
+  String get firmLegalName => 'Legal name (on invoices)';
+
+  @override
+  String get firmAddress => 'Address';
+
+  @override
+  String get firmPhone => 'Phone';
+
+  @override
+  String get firmEmail => 'Email';
+
+  @override
+  String get firmGstin => 'GSTIN';
+
+  @override
+  String get firmState => 'State';
+
+  @override
+  String get firmBankName => 'Bank';
+
+  @override
+  String get firmBankAccount => 'Account number';
+
+  @override
+  String get firmBankIfsc => 'IFSC';
+
+  @override
+  String get firmUpi => 'UPI ID';
+
+  @override
+  String get firmTerms => 'Invoice terms';
+
+  @override
+  String get firmExpenseCap => 'Flag single expenses above (₹)';
+
+  @override
+  String get firmLogo => 'Upload logo';
+
+  @override
+  String get firmSaved => 'Saved.';
+
+  @override
+  String homeMoneyExpenses(int count) {
+    return '$count expenses to approve';
+  }
+
+  @override
+  String homeMoneyOverBudget(int count) {
+    return '$count heads over budget';
+  }
+
+  @override
+  String homeMoneyBillsDue(int count) {
+    return '$count bills due this week';
+  }
+
+  @override
+  String homeMoneyBillsOverdue(int count) {
+    return '$count bills overdue';
+  }
+
+  @override
+  String homeMoneyMissingGst(int count) {
+    return '$count GST bills missing';
+  }
+
+  @override
+  String homeMoneyToConfirm(int count) {
+    return '$count payments to confirm';
+  }
+
+  @override
+  String homeMoneyInvoicesOverdue(int count) {
+    return '$count invoices overdue';
+  }
+
+  @override
+  String get invOverdue => 'Overdue';
 }

@@ -12,7 +12,7 @@ import 'project_labels.dart';
 import 'tabs/project_tabs.dart';
 
 /// Tabs on the project page, in order. `settings` is shown only to managers.
-enum ProjectTab { plan, materials, ffe, snags, issues, variations, gallery, files, comments, team, settings }
+enum ProjectTab { plan, materials, ffe, snags, issues, variations, money, gallery, files, comments, team, settings }
 
 class ProjectDetailPage extends ConsumerWidget {
   const ProjectDetailPage({super.key, required this.projectId, this.tab = ProjectTab.plan});
@@ -29,6 +29,7 @@ class ProjectDetailPage extends ConsumerWidget {
         ProjectTab.snags => l10n.tabSnags,
         ProjectTab.issues => l10n.tabIssues,
         ProjectTab.variations => l10n.tabVariations,
+        ProjectTab.money => l10n.tabMoney,
         ProjectTab.gallery => l10n.tabGallery,
         ProjectTab.files => l10n.tabFiles,
         ProjectTab.comments => l10n.tabComments,
@@ -46,7 +47,9 @@ class ProjectDetailPage extends ConsumerWidget {
 
     final tabs = [
       for (final t in ProjectTab.values)
-        if ((t != ProjectTab.settings || p.canManage) && (t != ProjectTab.variations || p.canViewMoney)) t,
+        if ((t != ProjectTab.settings || p.canManage) &&
+            ((t != ProjectTab.variations && t != ProjectTab.money) || p.canViewMoney))
+          t,
     ];
     final index = tabs.indexOf(tab).clamp(0, tabs.length - 1);
     void go(ProjectTab t) => context.go('/projects/$projectId?tab=${t.name}');

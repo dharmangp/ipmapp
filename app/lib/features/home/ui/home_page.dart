@@ -1,3 +1,4 @@
+import '../../accounts/state/accounts_providers.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -87,6 +88,7 @@ class HomePage extends ConsumerWidget {
           ],
         ),
         _LabourAlertsCard(firmId: firm.id),
+        _MoneyAlertsCard(firmId: firm.id),
         _ApprovalsCard(firmId: firm.id),
         _StockWatchCard(firmId: firm.id),
         // The three projects that most need attention (red first).
@@ -137,6 +139,52 @@ class _LabourAlertsCard extends ConsumerWidget {
           trailing: const Icon(Icons.chevron_right),
           onTap: () => context.go('/labour'),
         ),
+      ),
+    );
+  }
+}
+
+/// Money to act on: expenses to approve, heads over budget, bills due or overdue, GST bills missing, payments to
+/// confirm, invoices overdue. Only non-zero counts; hidden when nothing is pending.
+class _MoneyAlertsCard extends ConsumerWidget {
+  const _MoneyAlertsCard({required this.firmId});
+
+  final String firmId;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context);
+    bool can(String k) => ref.watch(myPermissionProvider(k)).value ?? false;
+    if (!(can('money.view') || can('accounts.manage') || can('approvals.approve') || can('budgets.manage') ||
+        can('materials.buy'))) {
+      return const SizedBox.shrink();
+    }
+    final a = ref.watch(moneyAlertsProvider(firmId)).value;
+    if (a == null || a.isEmpty) return const SizedBox.shrink();
+    final lines = <(int, String, String)>[
+      (a.expensesToApprove, l10n.homeMoneyExpenses(a.expensesToApprove), '/money?tab=expenses'),
+      (a.overBudget, l10n.homeMoneyOverBudget(a.overBudget), '/projects'),
+      (a.billsOverdue, l10n.homeMoneyBillsOverdue(a.billsOverdue), '/money?tab=purchases'),
+      (a.billsDue7d, l10n.homeMoneyBillsDue(a.billsDue7d), '/money?tab=purchases'),
+      (a.missingGstBills, l10n.homeMoneyMissingGst(a.missingGstBills), '/money?tab=purchases'),
+      (a.paymentsToConfirm, l10n.homeMoneyToConfirm(a.paymentsToConfirm), '/money?tab=purchases'),
+      (a.invoicesOverdue, l10n.homeMoneyInvoicesOverdue(a.invoicesOverdue), '/money?tab=invoices'),
+    ];
+    return Padding(
+      padding: const EdgeInsets.only(top: 16),
+      child: Card(
+        key: const Key('home.moneyAlerts'),
+        child: Column(children: [
+          for (final l in lines)
+            if (l.$1 > 0)
+              ListTile(
+                dense: true,
+                leading: Icon(Icons.account_balance_wallet_outlined, color: Theme.of(context).colorScheme.error),
+                title: Text(l.$2),
+                trailing: const Icon(Icons.chevron_right),
+                onTap: () => context.go(l.$3),
+              ),
+        ]),
       ),
     );
   }

@@ -4929,6 +4929,522 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Add document'**
   String get vendorAddFile;
+
+  /// No description provided for @tabMoney.
+  ///
+  /// In en, this message translates to:
+  /// **'Money'**
+  String get tabMoney;
+
+  /// No description provided for @invoicesNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New invoice'**
+  String get invoicesNew;
+
+  /// No description provided for @invoicesEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No invoices yet.'**
+  String get invoicesEmpty;
+
+  /// No description provided for @invFilterDraft.
+  ///
+  /// In en, this message translates to:
+  /// **'Drafts'**
+  String get invFilterDraft;
+
+  /// No description provided for @invFilterIssued.
+  ///
+  /// In en, this message translates to:
+  /// **'Issued'**
+  String get invFilterIssued;
+
+  /// No description provided for @invFilterUnpaid.
+  ///
+  /// In en, this message translates to:
+  /// **'Unpaid'**
+  String get invFilterUnpaid;
+
+  /// No description provided for @invFilterAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get invFilterAll;
+
+  /// No description provided for @invStatusDraft.
+  ///
+  /// In en, this message translates to:
+  /// **'Draft'**
+  String get invStatusDraft;
+
+  /// No description provided for @invStatusIssued.
+  ///
+  /// In en, this message translates to:
+  /// **'Issued'**
+  String get invStatusIssued;
+
+  /// No description provided for @invStatusCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled'**
+  String get invStatusCancelled;
+
+  /// No description provided for @invClientName.
+  ///
+  /// In en, this message translates to:
+  /// **'Client name'**
+  String get invClientName;
+
+  /// No description provided for @invClientGstin.
+  ///
+  /// In en, this message translates to:
+  /// **'Client GSTIN'**
+  String get invClientGstin;
+
+  /// No description provided for @invClientAddress.
+  ///
+  /// In en, this message translates to:
+  /// **'Client address'**
+  String get invClientAddress;
+
+  /// No description provided for @invNotes.
+  ///
+  /// In en, this message translates to:
+  /// **'Notes'**
+  String get invNotes;
+
+  /// No description provided for @invAddLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Add line'**
+  String get invAddLine;
+
+  /// No description provided for @invAddMilestone.
+  ///
+  /// In en, this message translates to:
+  /// **'Add milestone'**
+  String get invAddMilestone;
+
+  /// No description provided for @invAddVariation.
+  ///
+  /// In en, this message translates to:
+  /// **'Add approved variation'**
+  String get invAddVariation;
+
+  /// No description provided for @invSaveDraft.
+  ///
+  /// In en, this message translates to:
+  /// **'Save draft'**
+  String get invSaveDraft;
+
+  /// No description provided for @invIssue.
+  ///
+  /// In en, this message translates to:
+  /// **'Issue'**
+  String get invIssue;
+
+  /// No description provided for @invIssueConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Issue this invoice dated {date}? It can\'t be edited after.'**
+  String invIssueConfirm(String date);
+
+  /// No description provided for @invDeleteDraft.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete draft'**
+  String get invDeleteDraft;
+
+  /// No description provided for @invPdf.
+  ///
+  /// In en, this message translates to:
+  /// **'PDF'**
+  String get invPdf;
+
+  /// No description provided for @invCopyLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy public link'**
+  String get invCopyLink;
+
+  /// No description provided for @invLinkCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Link copied.'**
+  String get invLinkCopied;
+
+  /// No description provided for @invResetLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset link'**
+  String get invResetLink;
+
+  /// No description provided for @invCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel invoice'**
+  String get invCancel;
+
+  /// No description provided for @invCreditNoteNew.
+  ///
+  /// In en, this message translates to:
+  /// **'Credit note'**
+  String get invCreditNoteNew;
+
+  /// No description provided for @invRecordReceipt.
+  ///
+  /// In en, this message translates to:
+  /// **'Record receipt'**
+  String get invRecordReceipt;
+
+  /// No description provided for @invBalance.
+  ///
+  /// In en, this message translates to:
+  /// **'Balance {amount}'**
+  String invBalance(String amount);
+
+  /// No description provided for @invCancelledBecause.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled: {reason}'**
+  String invCancelledBecause(String reason);
+
+  /// No description provided for @invPublicInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'This invoice link is no longer valid.'**
+  String get invPublicInvalid;
+
+  /// No description provided for @invPublicDownload.
+  ///
+  /// In en, this message translates to:
+  /// **'Download PDF'**
+  String get invPublicDownload;
+
+  /// No description provided for @invLineDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Description'**
+  String get invLineDesc;
+
+  /// No description provided for @invLineHsn.
+  ///
+  /// In en, this message translates to:
+  /// **'HSN/SAC'**
+  String get invLineHsn;
+
+  /// No description provided for @invLineUnit.
+  ///
+  /// In en, this message translates to:
+  /// **'Unit'**
+  String get invLineUnit;
+
+  /// No description provided for @invRemoveLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove line'**
+  String get invRemoveLine;
+
+  /// No description provided for @receiptTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Record receipt'**
+  String get receiptTitle;
+
+  /// No description provided for @receiptAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount received (₹)'**
+  String get receiptAmount;
+
+  /// No description provided for @receiptDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Received on'**
+  String get receiptDate;
+
+  /// No description provided for @receiptAgainst.
+  ///
+  /// In en, this message translates to:
+  /// **'Against invoices'**
+  String get receiptAgainst;
+
+  /// No description provided for @receiptPdf.
+  ///
+  /// In en, this message translates to:
+  /// **'Receipt PDF'**
+  String get receiptPdf;
+
+  /// No description provided for @receiptCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel receipt'**
+  String get receiptCancel;
+
+  /// No description provided for @pmBudgetTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Budget vs spent'**
+  String get pmBudgetTitle;
+
+  /// No description provided for @pmEditBudgets.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit budgets'**
+  String get pmEditBudgets;
+
+  /// No description provided for @pmSpentOf.
+  ///
+  /// In en, this message translates to:
+  /// **'{spent} of {budget}'**
+  String pmSpentOf(String spent, String budget);
+
+  /// No description provided for @pmSpentNoBudget.
+  ///
+  /// In en, this message translates to:
+  /// **'{spent} spent · no budget'**
+  String pmSpentNoBudget(String spent);
+
+  /// No description provided for @pmCommitted.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} ordered, not billed'**
+  String pmCommitted(String amount);
+
+  /// No description provided for @pmClient.
+  ///
+  /// In en, this message translates to:
+  /// **'Client'**
+  String get pmClient;
+
+  /// No description provided for @pmContract.
+  ///
+  /// In en, this message translates to:
+  /// **'Contract'**
+  String get pmContract;
+
+  /// No description provided for @pmInvoiced.
+  ///
+  /// In en, this message translates to:
+  /// **'Invoiced'**
+  String get pmInvoiced;
+
+  /// No description provided for @pmReceived.
+  ///
+  /// In en, this message translates to:
+  /// **'Received'**
+  String get pmReceived;
+
+  /// No description provided for @pmBalanceDue.
+  ///
+  /// In en, this message translates to:
+  /// **'Balance due {amount}'**
+  String pmBalanceDue(String amount);
+
+  /// No description provided for @pmMilestones.
+  ///
+  /// In en, this message translates to:
+  /// **'Billing milestones'**
+  String get pmMilestones;
+
+  /// No description provided for @pmEditMilestones.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit milestones'**
+  String get pmEditMilestones;
+
+  /// No description provided for @pmMilestoneName.
+  ///
+  /// In en, this message translates to:
+  /// **'Milestone'**
+  String get pmMilestoneName;
+
+  /// No description provided for @pmMilestoneAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount (₹)'**
+  String get pmMilestoneAmount;
+
+  /// No description provided for @pmAddMilestone.
+  ///
+  /// In en, this message translates to:
+  /// **'Add milestone'**
+  String get pmAddMilestone;
+
+  /// No description provided for @pmPaid.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid'**
+  String get pmPaid;
+
+  /// No description provided for @pmInvoicedAs.
+  ///
+  /// In en, this message translates to:
+  /// **'Invoiced · {number}'**
+  String pmInvoicedAs(String number);
+
+  /// No description provided for @pmInvoices.
+  ///
+  /// In en, this message translates to:
+  /// **'Invoices'**
+  String get pmInvoices;
+
+  /// No description provided for @pmReceipts.
+  ///
+  /// In en, this message translates to:
+  /// **'Receipts'**
+  String get pmReceipts;
+
+  /// No description provided for @pmClientLedger.
+  ///
+  /// In en, this message translates to:
+  /// **'Client ledger'**
+  String get pmClientLedger;
+
+  /// No description provided for @pmProjectLedger.
+  ///
+  /// In en, this message translates to:
+  /// **'Project ledger'**
+  String get pmProjectLedger;
+
+  /// No description provided for @firmSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Firm settings'**
+  String get firmSettings;
+
+  /// No description provided for @firmLegalName.
+  ///
+  /// In en, this message translates to:
+  /// **'Legal name (on invoices)'**
+  String get firmLegalName;
+
+  /// No description provided for @firmAddress.
+  ///
+  /// In en, this message translates to:
+  /// **'Address'**
+  String get firmAddress;
+
+  /// No description provided for @firmPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone'**
+  String get firmPhone;
+
+  /// No description provided for @firmEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Email'**
+  String get firmEmail;
+
+  /// No description provided for @firmGstin.
+  ///
+  /// In en, this message translates to:
+  /// **'GSTIN'**
+  String get firmGstin;
+
+  /// No description provided for @firmState.
+  ///
+  /// In en, this message translates to:
+  /// **'State'**
+  String get firmState;
+
+  /// No description provided for @firmBankName.
+  ///
+  /// In en, this message translates to:
+  /// **'Bank'**
+  String get firmBankName;
+
+  /// No description provided for @firmBankAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Account number'**
+  String get firmBankAccount;
+
+  /// No description provided for @firmBankIfsc.
+  ///
+  /// In en, this message translates to:
+  /// **'IFSC'**
+  String get firmBankIfsc;
+
+  /// No description provided for @firmUpi.
+  ///
+  /// In en, this message translates to:
+  /// **'UPI ID'**
+  String get firmUpi;
+
+  /// No description provided for @firmTerms.
+  ///
+  /// In en, this message translates to:
+  /// **'Invoice terms'**
+  String get firmTerms;
+
+  /// No description provided for @firmExpenseCap.
+  ///
+  /// In en, this message translates to:
+  /// **'Flag single expenses above (₹)'**
+  String get firmExpenseCap;
+
+  /// No description provided for @firmLogo.
+  ///
+  /// In en, this message translates to:
+  /// **'Upload logo'**
+  String get firmLogo;
+
+  /// No description provided for @firmSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved.'**
+  String get firmSaved;
+
+  /// No description provided for @homeMoneyExpenses.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} expenses to approve'**
+  String homeMoneyExpenses(int count);
+
+  /// No description provided for @homeMoneyOverBudget.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} heads over budget'**
+  String homeMoneyOverBudget(int count);
+
+  /// No description provided for @homeMoneyBillsDue.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} bills due this week'**
+  String homeMoneyBillsDue(int count);
+
+  /// No description provided for @homeMoneyBillsOverdue.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} bills overdue'**
+  String homeMoneyBillsOverdue(int count);
+
+  /// No description provided for @homeMoneyMissingGst.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} GST bills missing'**
+  String homeMoneyMissingGst(int count);
+
+  /// No description provided for @homeMoneyToConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} payments to confirm'**
+  String homeMoneyToConfirm(int count);
+
+  /// No description provided for @homeMoneyInvoicesOverdue.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} invoices overdue'**
+  String homeMoneyInvoicesOverdue(int count);
+
+  /// No description provided for @invOverdue.
+  ///
+  /// In en, this message translates to:
+  /// **'Overdue'**
+  String get invOverdue;
 }
 
 class _AppLocalizationsDelegate

@@ -13,6 +13,9 @@ abstract final class Env {
   static const String googleWebClientId = String.fromEnvironment('GOOGLE_WEB_CLIENT_ID');
   static const String googleIosClientId = String.fromEnvironment('GOOGLE_IOS_CLIENT_ID');
 
+  /// Where the web app is served, for shared invoice links (empty: the current web origin).
+  static const String publicWebUrl = String.fromEnvironment('PUBLIC_WEB_URL');
+
   /// `local`, `staging` or `production`.
   static const String appEnv = String.fromEnvironment('APP_ENV', defaultValue: 'local');
 }

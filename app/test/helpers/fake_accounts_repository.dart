@@ -40,6 +40,9 @@ class FakeAccountsRepository implements AccountsRepository {
   String logoUrl(String path) => 'https://example.test/$path';
 
   @override
+  Future<Uint8List?> downloadLogo(String? path) async => null;
+
+  @override
   dynamic noSuchMethod(Invocation invocation) {
     final name = invocation.memberName.toString().replaceAll('Symbol("', '').replaceAll('")', '');
     _record(name, [...invocation.positionalArguments, ...invocation.namedArguments.values]);

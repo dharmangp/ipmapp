@@ -56,8 +56,13 @@ class AppShell extends ConsumerWidget {
           icon: const Icon(Icons.account_circle_outlined),
           onSelected: (v) {
             if (v == 'signOut') ref.read(sessionControllerProvider.notifier).signOut();
+            if (v == 'firm') context.push('/settings/firm');
           },
-          itemBuilder: (_) => [PopupMenuItem(value: 'signOut', child: Text(l10n.actionSignOut))],
+          itemBuilder: (_) => [
+            if (session.activeFirm?.roles.contains(AppRole.admin) ?? false)
+              PopupMenuItem(value: 'firm', child: Text(l10n.firmSettings)),
+            PopupMenuItem(value: 'signOut', child: Text(l10n.actionSignOut)),
+          ],
         ),
       ],
       body: child,

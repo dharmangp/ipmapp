@@ -4,6 +4,9 @@ const publicRoutes = {'/sign-in', '/sign-up', '/otp', '/check-email', '/forgot-p
 
 /// Where the router should send the user, or null to stay. Pure, so it is tested directly.
 String? resolveRedirect(SessionSnapshot s, String location) {
+  // 0. A shared invoice link opens for anyone, signed in or not.
+  if (location.startsWith('/i/')) return null;
+
   // 1. Still loading, or loading failed (splash offers retry).
   if (s.loading || (s.signedIn && s.loadError != null)) {
     return location == '/splash' ? null : '/splash';
