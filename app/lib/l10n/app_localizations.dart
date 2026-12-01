@@ -6231,6 +6231,402 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Record material used'**
   String get dprRecordUse;
+
+  /// No description provided for @navReports.
+  ///
+  /// In en, this message translates to:
+  /// **'Reports'**
+  String get navReports;
+
+  /// No description provided for @inboxTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications'**
+  String get inboxTitle;
+
+  /// No description provided for @inboxMarkAllRead.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark all read'**
+  String get inboxMarkAllRead;
+
+  /// No description provided for @inboxEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing here yet. Alerts about your projects will appear here.'**
+  String get inboxEmpty;
+
+  /// No description provided for @notificationSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Notification settings'**
+  String get notificationSettings;
+
+  /// No description provided for @notificationSettingsHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose how you hear about each kind of alert. Email goes to the address on your account.'**
+  String get notificationSettingsHelp;
+
+  /// No description provided for @notificationInApp.
+  ///
+  /// In en, this message translates to:
+  /// **'In the app'**
+  String get notificationInApp;
+
+  /// No description provided for @notificationEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'By email'**
+  String get notificationEmail;
+
+  /// No description provided for @notificationEmailNeedsInApp.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on in-app alerts to get emails too.'**
+  String get notificationEmailNeedsInApp;
+
+  /// No description provided for @dashOwnerTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Firm overview'**
+  String get dashOwnerTitle;
+
+  /// No description provided for @dashPmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your projects'**
+  String get dashPmTitle;
+
+  /// No description provided for @dashSiteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Site today'**
+  String get dashSiteTitle;
+
+  /// No description provided for @dashAccountsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Accounts'**
+  String get dashAccountsTitle;
+
+  /// No description provided for @dashSpent.
+  ///
+  /// In en, this message translates to:
+  /// **'{spent} spent'**
+  String dashSpent(String spent);
+
+  /// No description provided for @dashSpentOf.
+  ///
+  /// In en, this message translates to:
+  /// **'{spent} spent of {budget}'**
+  String dashSpentOf(String spent, String budget);
+
+  /// No description provided for @dashApprovals.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for approval'**
+  String get dashApprovals;
+
+  /// No description provided for @dashApproveMaterials.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 material request} other{{count} material requests}}'**
+  String dashApproveMaterials(int count);
+
+  /// No description provided for @dashApproveTransport.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 transport request} other{{count} transport requests}}'**
+  String dashApproveTransport(int count);
+
+  /// No description provided for @dashApproveExpenses.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 expense} other{{count} expenses}}'**
+  String dashApproveExpenses(int count);
+
+  /// No description provided for @dashApproveContractors.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 contractor payment request} other{{count} contractor payment requests}}'**
+  String dashApproveContractors(int count);
+
+  /// No description provided for @dashVendorDue7d.
+  ///
+  /// In en, this message translates to:
+  /// **'Vendor bills due in 7 days: {amount}'**
+  String dashVendorDue7d(String amount);
+
+  /// No description provided for @dashClientDue.
+  ///
+  /// In en, this message translates to:
+  /// **'Client balance due: {amount}'**
+  String dashClientDue(String amount);
+
+  /// No description provided for @dashToConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 payment to confirm} other{{count} payments to confirm}}'**
+  String dashToConfirm(int count);
+
+  /// No description provided for @dashExpensesMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Expenses this month: {amount}'**
+  String dashExpensesMonth(String amount);
+
+  /// No description provided for @dashStockLow.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 item low on stock} other{{count} items low on stock}}'**
+  String dashStockLow(int count);
+
+  /// No description provided for @dashWaiting2d.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting more than 2 days'**
+  String get dashWaiting2d;
+
+  /// No description provided for @dashDays.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 day} other{{count} days}}'**
+  String dashDays(int count);
+
+  /// No description provided for @dashNoProjects.
+  ///
+  /// In en, this message translates to:
+  /// **'You are not on any live project.'**
+  String get dashNoProjects;
+
+  /// No description provided for @dashSlipping.
+  ///
+  /// In en, this message translates to:
+  /// **'Slipping activities'**
+  String get dashSlipping;
+
+  /// No description provided for @dashDaysLate.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 day late} other{{count} days late}}'**
+  String dashDaysLate(int count);
+
+  /// No description provided for @dashTodaysPlan.
+  ///
+  /// In en, this message translates to:
+  /// **'Today\'s plan'**
+  String get dashTodaysPlan;
+
+  /// No description provided for @dashNothingPlanned.
+  ///
+  /// In en, this message translates to:
+  /// **'Nobody planned for today.'**
+  String get dashNothingPlanned;
+
+  /// No description provided for @dashOpenIssues.
+  ///
+  /// In en, this message translates to:
+  /// **'Open issues'**
+  String get dashOpenIssues;
+
+  /// No description provided for @dashOpenDays.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{opened today} =1{open 1 day} other{open {count} days}}'**
+  String dashOpenDays(int count);
+
+  /// No description provided for @dashVendorOutstanding.
+  ///
+  /// In en, this message translates to:
+  /// **'Owed to vendors: {amount}'**
+  String dashVendorOutstanding(String amount);
+
+  /// No description provided for @dashVendorOverdue.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} overdue'**
+  String dashVendorOverdue(String amount);
+
+  /// No description provided for @dashUnverifiedVendor.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 vendor payment to verify} other{{count} vendor payments to verify}}'**
+  String dashUnverifiedVendor(int count);
+
+  /// No description provided for @dashUnverifiedLabour.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 labour payment to verify} other{{count} labour payments to verify}}'**
+  String dashUnverifiedLabour(int count);
+
+  /// No description provided for @dashGstMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 GST bill missing} other{{count} GST bills missing}}'**
+  String dashGstMissing(int count);
+
+  /// No description provided for @dashBillPending.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 delivery waiting for its bill} other{{count} deliveries waiting for their bills}}'**
+  String dashBillPending(int count);
+
+  /// No description provided for @dashAllClear.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing waiting.'**
+  String get dashAllClear;
+
+  /// No description provided for @reportsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Reports'**
+  String get reportsTitle;
+
+  /// No description provided for @reportKindProjectSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'Project summary'**
+  String get reportKindProjectSummary;
+
+  /// No description provided for @reportKindSpend.
+  ///
+  /// In en, this message translates to:
+  /// **'Spend by head'**
+  String get reportKindSpend;
+
+  /// No description provided for @reportKindPayments.
+  ///
+  /// In en, this message translates to:
+  /// **'Payments register'**
+  String get reportKindPayments;
+
+  /// No description provided for @reportKindAttendance.
+  ///
+  /// In en, this message translates to:
+  /// **'Attendance'**
+  String get reportKindAttendance;
+
+  /// No description provided for @reportKindDpr.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily progress report'**
+  String get reportKindDpr;
+
+  /// No description provided for @reportFreqDaily.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily'**
+  String get reportFreqDaily;
+
+  /// No description provided for @reportFreqWeekly.
+  ///
+  /// In en, this message translates to:
+  /// **'Weekly'**
+  String get reportFreqWeekly;
+
+  /// No description provided for @reportFreqMonthly.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly'**
+  String get reportFreqMonthly;
+
+  /// No description provided for @reportPickProject.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a project to see its report.'**
+  String get reportPickProject;
+
+  /// No description provided for @reportExcel.
+  ///
+  /// In en, this message translates to:
+  /// **'Excel'**
+  String get reportExcel;
+
+  /// No description provided for @reportEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing in this period.'**
+  String get reportEmpty;
+
+  /// No description provided for @schedulesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Emailed reports'**
+  String get schedulesTitle;
+
+  /// No description provided for @schedulesHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Reports are sent as a PDF for the period just ended: yesterday, last week (Monday to Sunday) or last month.'**
+  String get schedulesHelp;
+
+  /// No description provided for @schedulesNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No reports are scheduled.'**
+  String get schedulesNone;
+
+  /// No description provided for @scheduleNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New schedule'**
+  String get scheduleNew;
+
+  /// No description provided for @scheduleEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit schedule'**
+  String get scheduleEdit;
+
+  /// No description provided for @scheduleReport.
+  ///
+  /// In en, this message translates to:
+  /// **'Report'**
+  String get scheduleReport;
+
+  /// No description provided for @scheduleFrequency.
+  ///
+  /// In en, this message translates to:
+  /// **'How often'**
+  String get scheduleFrequency;
+
+  /// No description provided for @scheduleProject.
+  ///
+  /// In en, this message translates to:
+  /// **'Project'**
+  String get scheduleProject;
+
+  /// No description provided for @scheduleRecipients.
+  ///
+  /// In en, this message translates to:
+  /// **'Send to'**
+  String get scheduleRecipients;
+
+  /// No description provided for @scheduleRecipientsHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Type an email address and press Enter. Up to 20.'**
+  String get scheduleRecipientsHelp;
+
+  /// No description provided for @scheduleBadEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Fix or remove the addresses marked in red.'**
+  String get scheduleBadEmail;
+
+  /// No description provided for @scheduleSendHour.
+  ///
+  /// In en, this message translates to:
+  /// **'Send at'**
+  String get scheduleSendHour;
+
+  /// No description provided for @scheduleActive.
+  ///
+  /// In en, this message translates to:
+  /// **'Active'**
+  String get scheduleActive;
 }
 
 class _AppLocalizationsDelegate

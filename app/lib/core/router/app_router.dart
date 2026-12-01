@@ -32,6 +32,9 @@ import '../../features/projects/ui/projects_list_page.dart';
 import '../../features/team/ui/role_permissions_page.dart';
 import '../../features/team/ui/team_page.dart';
 import '../../features/dpr/ui/dpr_page.dart';
+import '../../features/notifications/ui/inbox_page.dart';
+import '../../features/notifications/ui/notification_prefs_page.dart';
+import '../../features/reports/ui/reports_page.dart';
 import '../../features/transport/ui/transport_detail_page.dart';
 import '../../features/transport/ui/transport_edit_page.dart';
 import '../../features/transport/ui/transport_list_page.dart';
@@ -89,6 +92,9 @@ List<RouteBase> shellRoutes() => [
           date: DateTime.tryParse(s.uri.queryParameters['date'] ?? ''),
         ),
       ),
+      GoRoute(path: '/inbox', builder: (_, _) => const InboxPage()),
+      GoRoute(path: '/settings/notifications', builder: (_, _) => const NotificationPrefsPage()),
+      GoRoute(path: '/reports', builder: (_, _) => const ReportsPage()),
       GoRoute(path: '/me/attendance', builder: (_, _) => const MyAttendancePage()),
       GoRoute(path: '/labour', builder: (_, s) => LabourHubPage(tab: LabourHubPage.tabFrom(s.uri.queryParameters['tab']))),
       GoRoute(path: '/money', builder: (_, s) => MoneyHubPage(tab: MoneyHubPage.tabFrom(s.uri.queryParameters['tab']))),

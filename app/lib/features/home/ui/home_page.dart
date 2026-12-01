@@ -16,6 +16,7 @@ import '../../materials/state/materials_providers.dart';
 import '../../projects/state/projects_providers.dart';
 import '../../team/state/team_providers.dart';
 import '../../projects/ui/project_labels.dart';
+import 'dashboard_sections.dart';
 
 /// Stage 1 home: firm status, and shortcuts to Team and the owner console.
 class HomePage extends ConsumerWidget {
@@ -87,6 +88,7 @@ class HomePage extends ConsumerWidget {
               ),
           ],
         ),
+        DashboardSections(firmId: firm.id),
         _LabourAlertsCard(firmId: firm.id),
         _MoneyAlertsCard(firmId: firm.id),
         _ApprovalsCard(firmId: firm.id),

@@ -2032,5 +2032,214 @@
   "dprPdf": "PDF",
   "dprOpenProject": "Open project",
   "dprLogProgress": "Log progress",
-  "dprRecordUse": "Record material used"
+  "dprRecordUse": "Record material used",
+  "navReports": "Reports",
+  "inboxTitle": "Notifications",
+  "inboxMarkAllRead": "Mark all read",
+  "inboxEmpty": "Nothing here yet. Alerts about your projects will appear here.",
+  "notificationSettings": "Notification settings",
+  "notificationSettingsHelp": "Choose how you hear about each kind of alert. Email goes to the address on your account.",
+  "notificationInApp": "In the app",
+  "notificationEmail": "By email",
+  "notificationEmailNeedsInApp": "Turn on in-app alerts to get emails too.",
+  "dashOwnerTitle": "Firm overview",
+  "dashPmTitle": "Your projects",
+  "dashSiteTitle": "Site today",
+  "dashAccountsTitle": "Accounts",
+  "dashSpent": "{spent} spent",
+  "@dashSpent": {
+    "placeholders": {
+      "spent": {
+        "type": "String"
+      }
+    }
+  },
+  "dashSpentOf": "{spent} spent of {budget}",
+  "@dashSpentOf": {
+    "placeholders": {
+      "spent": {
+        "type": "String"
+      },
+      "budget": {
+        "type": "String"
+      }
+    }
+  },
+  "dashApprovals": "Waiting for approval",
+  "dashApproveMaterials": "{count, plural, =1{1 material request} other{{count} material requests}}",
+  "@dashApproveMaterials": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "dashApproveTransport": "{count, plural, =1{1 transport request} other{{count} transport requests}}",
+  "@dashApproveTransport": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "dashApproveExpenses": "{count, plural, =1{1 expense} other{{count} expenses}}",
+  "@dashApproveExpenses": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "dashApproveContractors": "{count, plural, =1{1 contractor payment request} other{{count} contractor payment requests}}",
+  "@dashApproveContractors": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "dashVendorDue7d": "Vendor bills due in 7 days: {amount}",
+  "@dashVendorDue7d": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "dashClientDue": "Client balance due: {amount}",
+  "@dashClientDue": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "dashToConfirm": "{count, plural, =1{1 payment to confirm} other{{count} payments to confirm}}",
+  "@dashToConfirm": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "dashExpensesMonth": "Expenses this month: {amount}",
+  "@dashExpensesMonth": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "dashStockLow": "{count, plural, =1{1 item low on stock} other{{count} items low on stock}}",
+  "@dashStockLow": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "dashWaiting2d": "Waiting more than 2 days",
+  "dashDays": "{count, plural, =1{1 day} other{{count} days}}",
+  "@dashDays": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "dashNoProjects": "You are not on any live project.",
+  "dashSlipping": "Slipping activities",
+  "dashDaysLate": "{count, plural, =1{1 day late} other{{count} days late}}",
+  "@dashDaysLate": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "dashTodaysPlan": "Today's plan",
+  "dashNothingPlanned": "Nobody planned for today.",
+  "dashOpenIssues": "Open issues",
+  "dashOpenDays": "{count, plural, =0{opened today} =1{open 1 day} other{open {count} days}}",
+  "@dashOpenDays": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "dashVendorOutstanding": "Owed to vendors: {amount}",
+  "@dashVendorOutstanding": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "dashVendorOverdue": "{amount} overdue",
+  "@dashVendorOverdue": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "dashUnverifiedVendor": "{count, plural, =1{1 vendor payment to verify} other{{count} vendor payments to verify}}",
+  "@dashUnverifiedVendor": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "dashUnverifiedLabour": "{count, plural, =1{1 labour payment to verify} other{{count} labour payments to verify}}",
+  "@dashUnverifiedLabour": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "dashGstMissing": "{count, plural, =1{1 GST bill missing} other{{count} GST bills missing}}",
+  "@dashGstMissing": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "dashBillPending": "{count, plural, =1{1 delivery waiting for its bill} other{{count} deliveries waiting for their bills}}",
+  "@dashBillPending": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "dashAllClear": "Nothing waiting.",
+  "reportsTitle": "Reports",
+  "reportKindProjectSummary": "Project summary",
+  "reportKindSpend": "Spend by head",
+  "reportKindPayments": "Payments register",
+  "reportKindAttendance": "Attendance",
+  "reportKindDpr": "Daily progress report",
+  "reportFreqDaily": "Daily",
+  "reportFreqWeekly": "Weekly",
+  "reportFreqMonthly": "Monthly",
+  "reportPickProject": "Pick a project to see its report.",
+  "reportExcel": "Excel",
+  "reportEmpty": "Nothing in this period.",
+  "schedulesTitle": "Emailed reports",
+  "schedulesHelp": "Reports are sent as a PDF for the period just ended: yesterday, last week (Monday to Sunday) or last month.",
+  "schedulesNone": "No reports are scheduled.",
+  "scheduleNew": "New schedule",
+  "scheduleEdit": "Edit schedule",
+  "scheduleReport": "Report",
+  "scheduleFrequency": "How often",
+  "scheduleProject": "Project",
+  "scheduleRecipients": "Send to",
+  "scheduleRecipientsHelp": "Type an email address and press Enter. Up to 20.",
+  "scheduleBadEmail": "Fix or remove the addresses marked in red.",
+  "scheduleSendHour": "Send at",
+  "scheduleActive": "Active"
 }

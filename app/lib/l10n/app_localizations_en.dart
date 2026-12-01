@@ -3540,4 +3540,326 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get dprRecordUse => 'Record material used';
+
+  @override
+  String get navReports => 'Reports';
+
+  @override
+  String get inboxTitle => 'Notifications';
+
+  @override
+  String get inboxMarkAllRead => 'Mark all read';
+
+  @override
+  String get inboxEmpty =>
+      'Nothing here yet. Alerts about your projects will appear here.';
+
+  @override
+  String get notificationSettings => 'Notification settings';
+
+  @override
+  String get notificationSettingsHelp =>
+      'Choose how you hear about each kind of alert. Email goes to the address on your account.';
+
+  @override
+  String get notificationInApp => 'In the app';
+
+  @override
+  String get notificationEmail => 'By email';
+
+  @override
+  String get notificationEmailNeedsInApp =>
+      'Turn on in-app alerts to get emails too.';
+
+  @override
+  String get dashOwnerTitle => 'Firm overview';
+
+  @override
+  String get dashPmTitle => 'Your projects';
+
+  @override
+  String get dashSiteTitle => 'Site today';
+
+  @override
+  String get dashAccountsTitle => 'Accounts';
+
+  @override
+  String dashSpent(String spent) {
+    return '$spent spent';
+  }
+
+  @override
+  String dashSpentOf(String spent, String budget) {
+    return '$spent spent of $budget';
+  }
+
+  @override
+  String get dashApprovals => 'Waiting for approval';
+
+  @override
+  String dashApproveMaterials(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count material requests',
+      one: '1 material request',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String dashApproveTransport(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count transport requests',
+      one: '1 transport request',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String dashApproveExpenses(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count expenses',
+      one: '1 expense',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String dashApproveContractors(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count contractor payment requests',
+      one: '1 contractor payment request',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String dashVendorDue7d(String amount) {
+    return 'Vendor bills due in 7 days: $amount';
+  }
+
+  @override
+  String dashClientDue(String amount) {
+    return 'Client balance due: $amount';
+  }
+
+  @override
+  String dashToConfirm(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count payments to confirm',
+      one: '1 payment to confirm',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String dashExpensesMonth(String amount) {
+    return 'Expenses this month: $amount';
+  }
+
+  @override
+  String dashStockLow(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count items low on stock',
+      one: '1 item low on stock',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get dashWaiting2d => 'Waiting more than 2 days';
+
+  @override
+  String dashDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count days',
+      one: '1 day',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get dashNoProjects => 'You are not on any live project.';
+
+  @override
+  String get dashSlipping => 'Slipping activities';
+
+  @override
+  String dashDaysLate(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count days late',
+      one: '1 day late',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get dashTodaysPlan => 'Today\'s plan';
+
+  @override
+  String get dashNothingPlanned => 'Nobody planned for today.';
+
+  @override
+  String get dashOpenIssues => 'Open issues';
+
+  @override
+  String dashOpenDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'open $count days',
+      one: 'open 1 day',
+      zero: 'opened today',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String dashVendorOutstanding(String amount) {
+    return 'Owed to vendors: $amount';
+  }
+
+  @override
+  String dashVendorOverdue(String amount) {
+    return '$amount overdue';
+  }
+
+  @override
+  String dashUnverifiedVendor(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count vendor payments to verify',
+      one: '1 vendor payment to verify',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String dashUnverifiedLabour(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count labour payments to verify',
+      one: '1 labour payment to verify',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String dashGstMissing(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count GST bills missing',
+      one: '1 GST bill missing',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String dashBillPending(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count deliveries waiting for their bills',
+      one: '1 delivery waiting for its bill',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get dashAllClear => 'Nothing waiting.';
+
+  @override
+  String get reportsTitle => 'Reports';
+
+  @override
+  String get reportKindProjectSummary => 'Project summary';
+
+  @override
+  String get reportKindSpend => 'Spend by head';
+
+  @override
+  String get reportKindPayments => 'Payments register';
+
+  @override
+  String get reportKindAttendance => 'Attendance';
+
+  @override
+  String get reportKindDpr => 'Daily progress report';
+
+  @override
+  String get reportFreqDaily => 'Daily';
+
+  @override
+  String get reportFreqWeekly => 'Weekly';
+
+  @override
+  String get reportFreqMonthly => 'Monthly';
+
+  @override
+  String get reportPickProject => 'Pick a project to see its report.';
+
+  @override
+  String get reportExcel => 'Excel';
+
+  @override
+  String get reportEmpty => 'Nothing in this period.';
+
+  @override
+  String get schedulesTitle => 'Emailed reports';
+
+  @override
+  String get schedulesHelp =>
+      'Reports are sent as a PDF for the period just ended: yesterday, last week (Monday to Sunday) or last month.';
+
+  @override
+  String get schedulesNone => 'No reports are scheduled.';
+
+  @override
+  String get scheduleNew => 'New schedule';
+
+  @override
+  String get scheduleEdit => 'Edit schedule';
+
+  @override
+  String get scheduleReport => 'Report';
+
+  @override
+  String get scheduleFrequency => 'How often';
+
+  @override
+  String get scheduleProject => 'Project';
+
+  @override
+  String get scheduleRecipients => 'Send to';
+
+  @override
+  String get scheduleRecipientsHelp =>
+      'Type an email address and press Enter. Up to 20.';
+
+  @override
+  String get scheduleBadEmail => 'Fix or remove the addresses marked in red.';
+
+  @override
+  String get scheduleSendHour => 'Send at';
+
+  @override
+  String get scheduleActive => 'Active';
 }

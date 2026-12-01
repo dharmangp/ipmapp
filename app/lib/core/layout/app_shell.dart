@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../features/firm/models/app_role.dart';
 import '../../features/firm/state/session_controller.dart';
 import '../../features/firm/ui/firm_switcher.dart';
+import '../../features/notifications/ui/inbox_bell.dart';
 import '../../l10n/app_localizations.dart';
 import 'adaptive_scaffold.dart';
 
@@ -33,6 +34,8 @@ class AppShell extends ConsumerWidget {
       if (session.activeFirm?.roles.any((r) => r == AppRole.labour || r == AppRole.contractor) ?? false)
         ('/me/attendance',
             NavDestination(icon: Icons.fingerprint_outlined, selectedIcon: Icons.fingerprint, label: l10n.navMyAttendance)),
+      if (session.activeFirm?.roles.any((r) => r.isCore && r != AppRole.rider) ?? false)
+        ('/reports', NavDestination(icon: Icons.summarize_outlined, selectedIcon: Icons.summarize, label: l10n.navReports)),
       ('/team', NavDestination(icon: Icons.group_outlined, selectedIcon: Icons.group, label: l10n.navTeam)),
       if (session.isPlatformAdmin)
         ('/owner',
@@ -50,6 +53,7 @@ class AppShell extends ConsumerWidget {
       selectedIndex: selected,
       onSelect: (i) => context.go(items[i].$1),
       actions: [
+        const InboxBell(),
         const FirmSwitcher(),
         PopupMenuButton<String>(
           key: const Key('accountMenu'),
@@ -57,10 +61,12 @@ class AppShell extends ConsumerWidget {
           onSelected: (v) {
             if (v == 'signOut') ref.read(sessionControllerProvider.notifier).signOut();
             if (v == 'firm') context.push('/settings/firm');
+            if (v == 'notifications') context.push('/settings/notifications');
           },
           itemBuilder: (_) => [
             if (session.activeFirm?.roles.contains(AppRole.admin) ?? false)
               PopupMenuItem(value: 'firm', child: Text(l10n.firmSettings)),
+            PopupMenuItem(value: 'notifications', child: Text(l10n.notificationSettings)),
             PopupMenuItem(value: 'signOut', child: Text(l10n.actionSignOut)),
           ],
         ),
