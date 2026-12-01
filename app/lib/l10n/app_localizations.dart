@@ -6675,6 +6675,486 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Overdue design approvals'**
   String get alertApprovalOverdue;
+
+  /// No description provided for @navLeads.
+  ///
+  /// In en, this message translates to:
+  /// **'Leads'**
+  String get navLeads;
+
+  /// No description provided for @leadsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Leads'**
+  String get leadsTitle;
+
+  /// No description provided for @leadsToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get leadsToday;
+
+  /// No description provided for @leadsTomorrow.
+  ///
+  /// In en, this message translates to:
+  /// **'Tomorrow'**
+  String get leadsTomorrow;
+
+  /// No description provided for @leadsOverdue.
+  ///
+  /// In en, this message translates to:
+  /// **'Overdue'**
+  String get leadsOverdue;
+
+  /// No description provided for @leadsOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Open'**
+  String get leadsOpen;
+
+  /// No description provided for @leadsAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get leadsAll;
+
+  /// No description provided for @leadsSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Search name, phone or tag'**
+  String get leadsSearch;
+
+  /// No description provided for @leadsNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No leads here.'**
+  String get leadsNone;
+
+  /// No description provided for @leadsImport.
+  ///
+  /// In en, this message translates to:
+  /// **'Import leads'**
+  String get leadsImport;
+
+  /// No description provided for @leadsExport.
+  ///
+  /// In en, this message translates to:
+  /// **'Export CSV'**
+  String get leadsExport;
+
+  /// No description provided for @leadNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New lead'**
+  String get leadNew;
+
+  /// No description provided for @leadEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit lead'**
+  String get leadEdit;
+
+  /// No description provided for @leadName.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get leadName;
+
+  /// No description provided for @leadPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone'**
+  String get leadPhone;
+
+  /// No description provided for @leadEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Email'**
+  String get leadEmail;
+
+  /// No description provided for @leadSource.
+  ///
+  /// In en, this message translates to:
+  /// **'Source'**
+  String get leadSource;
+
+  /// No description provided for @leadStage.
+  ///
+  /// In en, this message translates to:
+  /// **'Stage'**
+  String get leadStage;
+
+  /// No description provided for @leadFollowUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Follow-up date'**
+  String get leadFollowUp;
+
+  /// No description provided for @leadFollowUpNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Follow-up note'**
+  String get leadFollowUpNote;
+
+  /// No description provided for @leadLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Location'**
+  String get leadLocation;
+
+  /// No description provided for @leadTags.
+  ///
+  /// In en, this message translates to:
+  /// **'Tags'**
+  String get leadTags;
+
+  /// No description provided for @leadTagsHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Tags (comma-separated)'**
+  String get leadTagsHelp;
+
+  /// No description provided for @leadProjectType.
+  ///
+  /// In en, this message translates to:
+  /// **'Project type'**
+  String get leadProjectType;
+
+  /// No description provided for @leadAreaLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Area (sq ft)'**
+  String get leadAreaLabel;
+
+  /// No description provided for @leadBudgetLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Budget'**
+  String get leadBudgetLabel;
+
+  /// No description provided for @leadOwnerLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Owner'**
+  String get leadOwnerLabel;
+
+  /// No description provided for @leadNotSet.
+  ///
+  /// In en, this message translates to:
+  /// **'Not set'**
+  String get leadNotSet;
+
+  /// No description provided for @leadLastCall.
+  ///
+  /// In en, this message translates to:
+  /// **'Last call: {outcome}'**
+  String leadLastCall(String outcome);
+
+  /// No description provided for @leadFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'From {source}'**
+  String leadFrom(String source);
+
+  /// No description provided for @leadArea.
+  ///
+  /// In en, this message translates to:
+  /// **'{area} sq ft'**
+  String leadArea(String area);
+
+  /// No description provided for @leadBudget.
+  ///
+  /// In en, this message translates to:
+  /// **'Budget {amount}'**
+  String leadBudget(String amount);
+
+  /// No description provided for @leadOwner.
+  ///
+  /// In en, this message translates to:
+  /// **'Owner: {name}'**
+  String leadOwner(String name);
+
+  /// No description provided for @leadLostTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark as lost'**
+  String get leadLostTitle;
+
+  /// No description provided for @leadLostReason.
+  ///
+  /// In en, this message translates to:
+  /// **'Why was it lost?'**
+  String get leadLostReason;
+
+  /// No description provided for @leadLostBecause.
+  ///
+  /// In en, this message translates to:
+  /// **'Lost: {reason}'**
+  String leadLostBecause(String reason);
+
+  /// No description provided for @leadNoFollowUp.
+  ///
+  /// In en, this message translates to:
+  /// **'No follow-up set'**
+  String get leadNoFollowUp;
+
+  /// No description provided for @leadFollowUpOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Follow up on {date}'**
+  String leadFollowUpOn(String date);
+
+  /// No description provided for @leadCall.
+  ///
+  /// In en, this message translates to:
+  /// **'Call'**
+  String get leadCall;
+
+  /// No description provided for @leadWhatsapp.
+  ///
+  /// In en, this message translates to:
+  /// **'WhatsApp'**
+  String get leadWhatsapp;
+
+  /// No description provided for @leadWhatsappPick.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a message'**
+  String get leadWhatsappPick;
+
+  /// No description provided for @leadWhatsappBlank.
+  ///
+  /// In en, this message translates to:
+  /// **'Blank message'**
+  String get leadWhatsappBlank;
+
+  /// No description provided for @leadLogCall.
+  ///
+  /// In en, this message translates to:
+  /// **'Log call'**
+  String get leadLogCall;
+
+  /// No description provided for @leadCallNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Note'**
+  String get leadCallNote;
+
+  /// No description provided for @leadNextFollowUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Next follow-up'**
+  String get leadNextFollowUp;
+
+  /// No description provided for @leadConvert.
+  ///
+  /// In en, this message translates to:
+  /// **'Convert to project'**
+  String get leadConvert;
+
+  /// No description provided for @leadConvertTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Convert to a project'**
+  String get leadConvertTitle;
+
+  /// No description provided for @leadConvertHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Creates the project with this client\'s details and invites the client to the portal.'**
+  String get leadConvertHelp;
+
+  /// No description provided for @leadProjectName.
+  ///
+  /// In en, this message translates to:
+  /// **'Project name'**
+  String get leadProjectName;
+
+  /// No description provided for @leadProjectStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Start date'**
+  String get leadProjectStart;
+
+  /// No description provided for @leadSiteAddress.
+  ///
+  /// In en, this message translates to:
+  /// **'Site address'**
+  String get leadSiteAddress;
+
+  /// No description provided for @leadOpenProject.
+  ///
+  /// In en, this message translates to:
+  /// **'Open project'**
+  String get leadOpenProject;
+
+  /// No description provided for @leadCalls.
+  ///
+  /// In en, this message translates to:
+  /// **'Calls'**
+  String get leadCalls;
+
+  /// No description provided for @leadNoCalls.
+  ///
+  /// In en, this message translates to:
+  /// **'No calls yet.'**
+  String get leadNoCalls;
+
+  /// No description provided for @leadStageNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New'**
+  String get leadStageNew;
+
+  /// No description provided for @leadStageContacted.
+  ///
+  /// In en, this message translates to:
+  /// **'Contacted'**
+  String get leadStageContacted;
+
+  /// No description provided for @leadStageSiteVisit.
+  ///
+  /// In en, this message translates to:
+  /// **'Site visit'**
+  String get leadStageSiteVisit;
+
+  /// No description provided for @leadStageDesignPresented.
+  ///
+  /// In en, this message translates to:
+  /// **'Design presented'**
+  String get leadStageDesignPresented;
+
+  /// No description provided for @leadStageQuotationSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Quotation sent'**
+  String get leadStageQuotationSent;
+
+  /// No description provided for @leadStageNegotiation.
+  ///
+  /// In en, this message translates to:
+  /// **'Negotiation'**
+  String get leadStageNegotiation;
+
+  /// No description provided for @leadStageWon.
+  ///
+  /// In en, this message translates to:
+  /// **'Won'**
+  String get leadStageWon;
+
+  /// No description provided for @leadStageLost.
+  ///
+  /// In en, this message translates to:
+  /// **'Lost'**
+  String get leadStageLost;
+
+  /// No description provided for @callConnected.
+  ///
+  /// In en, this message translates to:
+  /// **'Connected'**
+  String get callConnected;
+
+  /// No description provided for @callNoAnswer.
+  ///
+  /// In en, this message translates to:
+  /// **'No answer'**
+  String get callNoAnswer;
+
+  /// No description provided for @callBusy.
+  ///
+  /// In en, this message translates to:
+  /// **'Busy'**
+  String get callBusy;
+
+  /// No description provided for @callCallback.
+  ///
+  /// In en, this message translates to:
+  /// **'Call back'**
+  String get callCallback;
+
+  /// No description provided for @callNotInterested.
+  ///
+  /// In en, this message translates to:
+  /// **'Not interested'**
+  String get callNotInterested;
+
+  /// No description provided for @callWrongNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Wrong number'**
+  String get callWrongNumber;
+
+  /// No description provided for @leadImportHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a CSV or Excel file with a name and a phone column. Numbers already in your leads are reported, not added.'**
+  String get leadImportHelp;
+
+  /// No description provided for @leadImportPick.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a file'**
+  String get leadImportPick;
+
+  /// No description provided for @leadImportResult.
+  ///
+  /// In en, this message translates to:
+  /// **'{added} added · {duplicates} duplicates · {skipped} skipped'**
+  String leadImportResult(int added, int duplicates, int skipped);
+
+  /// No description provided for @leadImportDuplicate.
+  ///
+  /// In en, this message translates to:
+  /// **'Already a lead: {phone}'**
+  String leadImportDuplicate(String phone);
+
+  /// No description provided for @leadImportInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Skipped: no name or a bad phone number'**
+  String get leadImportInvalid;
+
+  /// No description provided for @templatesNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No templates yet.'**
+  String get templatesNone;
+
+  /// No description provided for @templateNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New template'**
+  String get templateNew;
+
+  /// No description provided for @templateEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit template'**
+  String get templateEdit;
+
+  /// No description provided for @templateBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Message'**
+  String get templateBody;
+
+  /// No description provided for @templateBodyHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'{a} and {b} are filled in when you send.'**
+  String templateBodyHelp(String a, String b);
+
+  /// No description provided for @msgTemplatesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Message templates'**
+  String get msgTemplatesTitle;
+
+  /// No description provided for @msgTemplateName.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get msgTemplateName;
 }
 
 class _AppLocalizationsDelegate

@@ -16,6 +16,7 @@ class ColumnMappingPage extends ConsumerStatefulWidget {
     required this.fields,
     required this.bytes,
     required this.onDone,
+    this.sheets,
   });
 
   /// Saved column choices are remembered per purpose (for example `catalog`, `ffe`).
@@ -23,6 +24,9 @@ class ColumnMappingPage extends ConsumerStatefulWidget {
   final List<TargetField> fields;
   final Uint8List bytes;
   final void Function(List<Map<String, String>> rows) onDone;
+
+  /// Already-read sheets (a CSV file); when null, [bytes] is read as an .xlsx workbook.
+  final List<SheetData>? sheets;
 
   @override
   ConsumerState<ColumnMappingPage> createState() => _ColumnMappingPageState();
@@ -39,7 +43,7 @@ class _ColumnMappingPageState extends ConsumerState<ColumnMappingPage> {
   void initState() {
     super.initState();
     try {
-      _sheets = readXlsx(widget.bytes).where((s) => s.rows.isNotEmpty).toList();
+      _sheets = (widget.sheets ?? readXlsx(widget.bytes)).where((s) => s.rows.isNotEmpty).toList();
       _badFile = _sheets.isEmpty;
     } on FormatException {
       _badFile = true;
@@ -167,6 +171,7 @@ class _ColumnMappingPageState extends ConsumerState<ColumnMappingPage> {
         Align(
           alignment: Alignment.centerRight,
           child: FilledButton(
+            key: const Key('import.confirm'),
             onPressed: ready
                 ? () {
                     ref.read(importMappingStoreProvider).save(widget.purpose, _header, _mapping);

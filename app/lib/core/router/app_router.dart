@@ -31,6 +31,11 @@ import '../../features/projects/ui/templates_page.dart';
 import '../../features/projects/ui/projects_list_page.dart';
 import '../../features/team/ui/role_permissions_page.dart';
 import '../../features/team/ui/team_page.dart';
+import '../../features/crm/ui/lead_detail_page.dart';
+import '../../features/crm/ui/lead_edit_page.dart';
+import '../../features/crm/ui/lead_import_page.dart';
+import '../../features/crm/ui/leads_page.dart';
+import '../../features/crm/ui/templates_page.dart' show MessageTemplatesPage;
 import '../../features/dpr/ui/dpr_page.dart';
 import '../../features/notifications/ui/inbox_page.dart';
 import '../../features/notifications/ui/notification_prefs_page.dart';
@@ -92,6 +97,12 @@ List<RouteBase> shellRoutes() => [
           date: DateTime.tryParse(s.uri.queryParameters['date'] ?? ''),
         ),
       ),
+      GoRoute(path: '/leads', builder: (_, s) => LeadsPage(key: ValueKey(s.uri.toString()), view: s.uri.queryParameters['view'])),
+      GoRoute(path: '/leads/new', builder: (_, _) => const LeadEditPage()),
+      GoRoute(path: '/leads/import', builder: (_, _) => const LeadImportPage()),
+      GoRoute(path: '/leads/:id/edit', builder: (_, s) => LeadEditPage(leadId: s.pathParameters['id'])),
+      GoRoute(path: '/leads/:id', builder: (_, s) => LeadDetailPage(leadId: s.pathParameters['id']!)),
+      GoRoute(path: '/settings/message-templates', builder: (_, _) => const MessageTemplatesPage()),
       GoRoute(path: '/inbox', builder: (_, _) => const InboxPage()),
       GoRoute(path: '/settings/notifications', builder: (_, _) => const NotificationPrefsPage()),
       GoRoute(path: '/reports', builder: (_, _) => const ReportsPage()),

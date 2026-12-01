@@ -3890,4 +3890,266 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get alertApprovalOverdue => 'Overdue design approvals';
+
+  @override
+  String get navLeads => 'Leads';
+
+  @override
+  String get leadsTitle => 'Leads';
+
+  @override
+  String get leadsToday => 'Today';
+
+  @override
+  String get leadsTomorrow => 'Tomorrow';
+
+  @override
+  String get leadsOverdue => 'Overdue';
+
+  @override
+  String get leadsOpen => 'Open';
+
+  @override
+  String get leadsAll => 'All';
+
+  @override
+  String get leadsSearch => 'Search name, phone or tag';
+
+  @override
+  String get leadsNone => 'No leads here.';
+
+  @override
+  String get leadsImport => 'Import leads';
+
+  @override
+  String get leadsExport => 'Export CSV';
+
+  @override
+  String get leadNew => 'New lead';
+
+  @override
+  String get leadEdit => 'Edit lead';
+
+  @override
+  String get leadName => 'Name';
+
+  @override
+  String get leadPhone => 'Phone';
+
+  @override
+  String get leadEmail => 'Email';
+
+  @override
+  String get leadSource => 'Source';
+
+  @override
+  String get leadStage => 'Stage';
+
+  @override
+  String get leadFollowUp => 'Follow-up date';
+
+  @override
+  String get leadFollowUpNote => 'Follow-up note';
+
+  @override
+  String get leadLocation => 'Location';
+
+  @override
+  String get leadTags => 'Tags';
+
+  @override
+  String get leadTagsHelp => 'Tags (comma-separated)';
+
+  @override
+  String get leadProjectType => 'Project type';
+
+  @override
+  String get leadAreaLabel => 'Area (sq ft)';
+
+  @override
+  String get leadBudgetLabel => 'Budget';
+
+  @override
+  String get leadOwnerLabel => 'Owner';
+
+  @override
+  String get leadNotSet => 'Not set';
+
+  @override
+  String leadLastCall(String outcome) {
+    return 'Last call: $outcome';
+  }
+
+  @override
+  String leadFrom(String source) {
+    return 'From $source';
+  }
+
+  @override
+  String leadArea(String area) {
+    return '$area sq ft';
+  }
+
+  @override
+  String leadBudget(String amount) {
+    return 'Budget $amount';
+  }
+
+  @override
+  String leadOwner(String name) {
+    return 'Owner: $name';
+  }
+
+  @override
+  String get leadLostTitle => 'Mark as lost';
+
+  @override
+  String get leadLostReason => 'Why was it lost?';
+
+  @override
+  String leadLostBecause(String reason) {
+    return 'Lost: $reason';
+  }
+
+  @override
+  String get leadNoFollowUp => 'No follow-up set';
+
+  @override
+  String leadFollowUpOn(String date) {
+    return 'Follow up on $date';
+  }
+
+  @override
+  String get leadCall => 'Call';
+
+  @override
+  String get leadWhatsapp => 'WhatsApp';
+
+  @override
+  String get leadWhatsappPick => 'Pick a message';
+
+  @override
+  String get leadWhatsappBlank => 'Blank message';
+
+  @override
+  String get leadLogCall => 'Log call';
+
+  @override
+  String get leadCallNote => 'Note';
+
+  @override
+  String get leadNextFollowUp => 'Next follow-up';
+
+  @override
+  String get leadConvert => 'Convert to project';
+
+  @override
+  String get leadConvertTitle => 'Convert to a project';
+
+  @override
+  String get leadConvertHelp =>
+      'Creates the project with this client\'s details and invites the client to the portal.';
+
+  @override
+  String get leadProjectName => 'Project name';
+
+  @override
+  String get leadProjectStart => 'Start date';
+
+  @override
+  String get leadSiteAddress => 'Site address';
+
+  @override
+  String get leadOpenProject => 'Open project';
+
+  @override
+  String get leadCalls => 'Calls';
+
+  @override
+  String get leadNoCalls => 'No calls yet.';
+
+  @override
+  String get leadStageNew => 'New';
+
+  @override
+  String get leadStageContacted => 'Contacted';
+
+  @override
+  String get leadStageSiteVisit => 'Site visit';
+
+  @override
+  String get leadStageDesignPresented => 'Design presented';
+
+  @override
+  String get leadStageQuotationSent => 'Quotation sent';
+
+  @override
+  String get leadStageNegotiation => 'Negotiation';
+
+  @override
+  String get leadStageWon => 'Won';
+
+  @override
+  String get leadStageLost => 'Lost';
+
+  @override
+  String get callConnected => 'Connected';
+
+  @override
+  String get callNoAnswer => 'No answer';
+
+  @override
+  String get callBusy => 'Busy';
+
+  @override
+  String get callCallback => 'Call back';
+
+  @override
+  String get callNotInterested => 'Not interested';
+
+  @override
+  String get callWrongNumber => 'Wrong number';
+
+  @override
+  String get leadImportHelp =>
+      'Pick a CSV or Excel file with a name and a phone column. Numbers already in your leads are reported, not added.';
+
+  @override
+  String get leadImportPick => 'Pick a file';
+
+  @override
+  String leadImportResult(int added, int duplicates, int skipped) {
+    return '$added added · $duplicates duplicates · $skipped skipped';
+  }
+
+  @override
+  String leadImportDuplicate(String phone) {
+    return 'Already a lead: $phone';
+  }
+
+  @override
+  String get leadImportInvalid => 'Skipped: no name or a bad phone number';
+
+  @override
+  String get templatesNone => 'No templates yet.';
+
+  @override
+  String get templateNew => 'New template';
+
+  @override
+  String get templateEdit => 'Edit template';
+
+  @override
+  String get templateBody => 'Message';
+
+  @override
+  String templateBodyHelp(String a, String b) {
+    return '$a and $b are filled in when you send.';
+  }
+
+  @override
+  String get msgTemplatesTitle => 'Message templates';
+
+  @override
+  String get msgTemplateName => 'Name';
 }

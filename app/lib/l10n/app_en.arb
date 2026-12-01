@@ -2249,5 +2249,164 @@
   "errorApprovalLocked": "This item is approved and locked. Raise a change instead.",
   "alertLeadFollowUp": "Lead follow-ups",
   "alertApprovalPending": "Design approvals waiting",
-  "alertApprovalOverdue": "Overdue design approvals"
+  "alertApprovalOverdue": "Overdue design approvals",
+  "navLeads": "Leads",
+  "leadsTitle": "Leads",
+  "leadsToday": "Today",
+  "leadsTomorrow": "Tomorrow",
+  "leadsOverdue": "Overdue",
+  "leadsOpen": "Open",
+  "leadsAll": "All",
+  "leadsSearch": "Search name, phone or tag",
+  "leadsNone": "No leads here.",
+  "leadsImport": "Import leads",
+  "leadsExport": "Export CSV",
+  "leadNew": "New lead",
+  "leadEdit": "Edit lead",
+  "leadName": "Name",
+  "leadPhone": "Phone",
+  "leadEmail": "Email",
+  "leadSource": "Source",
+  "leadStage": "Stage",
+  "leadFollowUp": "Follow-up date",
+  "leadFollowUpNote": "Follow-up note",
+  "leadLocation": "Location",
+  "leadTags": "Tags",
+  "leadTagsHelp": "Tags (comma-separated)",
+  "leadProjectType": "Project type",
+  "leadAreaLabel": "Area (sq ft)",
+  "leadBudgetLabel": "Budget",
+  "leadOwnerLabel": "Owner",
+  "leadNotSet": "Not set",
+  "leadLastCall": "Last call: {outcome}",
+  "@leadLastCall": {
+    "placeholders": {
+      "outcome": {
+        "type": "String"
+      }
+    }
+  },
+  "leadFrom": "From {source}",
+  "@leadFrom": {
+    "placeholders": {
+      "source": {
+        "type": "String"
+      }
+    }
+  },
+  "leadArea": "{area} sq ft",
+  "@leadArea": {
+    "placeholders": {
+      "area": {
+        "type": "String"
+      }
+    }
+  },
+  "leadBudget": "Budget {amount}",
+  "@leadBudget": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "leadOwner": "Owner: {name}",
+  "@leadOwner": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "leadLostTitle": "Mark as lost",
+  "leadLostReason": "Why was it lost?",
+  "leadLostBecause": "Lost: {reason}",
+  "@leadLostBecause": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "leadNoFollowUp": "No follow-up set",
+  "leadFollowUpOn": "Follow up on {date}",
+  "@leadFollowUpOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "leadCall": "Call",
+  "leadWhatsapp": "WhatsApp",
+  "leadWhatsappPick": "Pick a message",
+  "leadWhatsappBlank": "Blank message",
+  "leadLogCall": "Log call",
+  "leadCallNote": "Note",
+  "leadNextFollowUp": "Next follow-up",
+  "leadConvert": "Convert to project",
+  "leadConvertTitle": "Convert to a project",
+  "leadConvertHelp": "Creates the project with this client's details and invites the client to the portal.",
+  "leadProjectName": "Project name",
+  "leadProjectStart": "Start date",
+  "leadSiteAddress": "Site address",
+  "leadOpenProject": "Open project",
+  "leadCalls": "Calls",
+  "leadNoCalls": "No calls yet.",
+  "leadStageNew": "New",
+  "leadStageContacted": "Contacted",
+  "leadStageSiteVisit": "Site visit",
+  "leadStageDesignPresented": "Design presented",
+  "leadStageQuotationSent": "Quotation sent",
+  "leadStageNegotiation": "Negotiation",
+  "leadStageWon": "Won",
+  "leadStageLost": "Lost",
+  "callConnected": "Connected",
+  "callNoAnswer": "No answer",
+  "callBusy": "Busy",
+  "callCallback": "Call back",
+  "callNotInterested": "Not interested",
+  "callWrongNumber": "Wrong number",
+  "leadImportHelp": "Pick a CSV or Excel file with a name and a phone column. Numbers already in your leads are reported, not added.",
+  "leadImportPick": "Pick a file",
+  "leadImportResult": "{added} added · {duplicates} duplicates · {skipped} skipped",
+  "@leadImportResult": {
+    "placeholders": {
+      "added": {
+        "type": "int"
+      },
+      "duplicates": {
+        "type": "int"
+      },
+      "skipped": {
+        "type": "int"
+      }
+    }
+  },
+  "leadImportDuplicate": "Already a lead: {phone}",
+  "@leadImportDuplicate": {
+    "placeholders": {
+      "phone": {
+        "type": "String"
+      }
+    }
+  },
+  "leadImportInvalid": "Skipped: no name or a bad phone number",
+  "templatesNone": "No templates yet.",
+  "templateNew": "New template",
+  "templateEdit": "Edit template",
+  "templateBody": "Message",
+  "templateBodyHelp": "{a} and {b} are filled in when you send.",
+  "@templateBodyHelp": {
+    "placeholders": {
+      "a": {
+        "type": "String"
+      },
+      "b": {
+        "type": "String"
+      }
+    }
+  },
+  "msgTemplatesTitle": "Message templates",
+  "msgTemplateName": "Name"
 }

@@ -6,6 +6,7 @@ import '../../features/firm/models/app_role.dart';
 import '../../features/firm/state/session_controller.dart';
 import '../../features/firm/ui/firm_switcher.dart';
 import '../../features/notifications/ui/inbox_bell.dart';
+import '../../features/team/state/team_providers.dart';
 import '../../l10n/app_localizations.dart';
 import 'adaptive_scaffold.dart';
 
@@ -34,6 +35,8 @@ class AppShell extends ConsumerWidget {
       if (session.activeFirm?.roles.any((r) => r == AppRole.labour || r == AppRole.contractor) ?? false)
         ('/me/attendance',
             NavDestination(icon: Icons.fingerprint_outlined, selectedIcon: Icons.fingerprint, label: l10n.navMyAttendance)),
+      if (ref.watch(myPermissionProvider('leads.manage')).value ?? false)
+        ('/leads', NavDestination(icon: Icons.contact_phone_outlined, selectedIcon: Icons.contact_phone, label: l10n.navLeads)),
       if (session.activeFirm?.roles.any((r) => r.isCore && r != AppRole.rider) ?? false)
         ('/reports', NavDestination(icon: Icons.summarize_outlined, selectedIcon: Icons.summarize, label: l10n.navReports)),
       ('/team', NavDestination(icon: Icons.group_outlined, selectedIcon: Icons.group, label: l10n.navTeam)),
