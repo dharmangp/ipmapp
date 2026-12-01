@@ -28,6 +28,7 @@ class MyAttendancePage extends ConsumerStatefulWidget {
 class _MyAttendancePageState extends ConsumerState<MyAttendancePage> {
   final _month = DateTime(DateTime.now().year, DateTime.now().month);
   Timer? _retry;
+  AppLifecycleListener? _lifecycle;
   List<PendingPunch> _failed = const [];
 
   @override
@@ -35,21 +36,41 @@ class _MyAttendancePageState extends ConsumerState<MyAttendancePage> {
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) => _sync());
     _retry = Timer.periodic(const Duration(seconds: 30), (_) => _sync());
+    _lifecycle = AppLifecycleListener(onResume: _sync);
   }
 
   @override
   void dispose() {
     _retry?.cancel();
+    _lifecycle?.dispose();
     super.dispose();
   }
 
+  /// Sends what's waiting; refreshes the month only when something reached the server.
   Future<void> _sync() async {
     final queue = ref.read(punchQueueProvider);
-    if (await queue.pendingCount() > 0) await queue.flush();
+    final sent = await queue.pendingCount() > 0 ? await queue.flush() : 0;
     final failed = await queue.failed();
     if (!mounted) return;
     setState(() => _failed = failed);
-    ref.invalidate(myAttendanceProvider);
+    if (sent > 0) ref.invalidate(myAttendanceProvider);
+  }
+
+  /// The server's open punch, updated with punches still waiting on this device.
+  OpenPunch? _openPunch(String firmId, MyAttendance m) {
+    var open = m.openPunch;
+    for (final p in ref.watch(queuedPunchesProvider).value ?? const <PendingPunch>[]) {
+      if (p.firmId != firmId) continue;
+      if (p.json['kind'] == PunchKind.punchIn.db) {
+        open = OpenPunch(
+            id: p.id,
+            at: DateTime.tryParse('${p.json['at']}')?.toLocal() ?? p.queuedAt,
+            projectId: '${p.json['project_id']}');
+      } else {
+        open = null;
+      }
+    }
+    return open;
   }
 
   Future<void> _punch(String firmId, LabourProfile profile, PunchKind kind, OpenPunch? open) async {
@@ -58,7 +79,7 @@ class _MyAttendancePageState extends ConsumerState<MyAttendancePage> {
       isScrollControlled: true,
       builder: (_) => PunchSheet(firmId: firmId, kind: kind, isContractor: profile.isContractor, openProjectId: open?.projectId),
     );
-    if (done == true) await _sync();
+    if (done == true) unawaited(_sync());
   }
 
   @override
@@ -77,7 +98,7 @@ class _MyAttendancePageState extends ConsumerState<MyAttendancePage> {
         if (p == null) return Padding(padding: const EdgeInsets.all(24), child: Text(l10n.myNotLinked));
         final mine = ref.watch(myAttendanceProvider((firmId, _month)));
         return asyncBody(context, mine, (m) {
-          final open = m.openPunch;
+          final open = _openPunch(firmId, m);
           return ListView(padding: const EdgeInsets.all(16), children: [
             if (pending > 0)
               Align(
@@ -260,9 +281,12 @@ class _PunchSheetState extends ConsumerState<PunchSheet> {
 
   Future<void> _confirm() async {
     setState(() => _busy = true);
+    final l10n = AppLocalizations.of(context);
+    final messenger = ScaffoldMessenger.of(context);
     final id = const Uuid().v4();
     final queue = ref.read(punchQueueProvider);
-    await queue.enqueue(PendingPunch(
+    try {
+      await queue.enqueue(PendingPunch(
       id: id,
       firmId: widget.firmId,
       json: {
@@ -277,8 +301,17 @@ class _PunchSheetState extends ConsumerState<PunchSheet> {
       },
       photos: [for (final p in _photos) p.bytes],
       queuedAt: DateTime.now(),
-    ));
-    await queue.flush();
+      ));
+    } on PunchQueueFull {
+      messenger.showSnackBar(SnackBar(content: Text(l10n.punchQueueFull)));
+      if (mounted) setState(() => _busy = false);
+      return;
+    } catch (_) {
+      messenger.showSnackBar(SnackBar(content: Text(l10n.punchNotSaved)));
+      if (mounted) setState(() => _busy = false);
+      return;
+    }
+    // Saved on the device; the page sends it in the background.
     if (mounted) Navigator.of(context).pop(true);
   }
 
@@ -326,7 +359,7 @@ class _PunchSheetState extends ConsumerState<PunchSheet> {
           OutlinedButton.icon(
             key: const Key('punch.photo'),
             onPressed: () async {
-              final picked = await ref.read(pickersProvider).photos(camera: true, max: 1);
+              final picked = await ref.read(pickersProvider).photos(camera: true, max: 1, maxWidth: 640, quality: 60);
               if (mounted && picked.isNotEmpty) setState(() => _photos..clear()..add(picked.first));
             },
             icon: Icon(_isIn ? Icons.face_outlined : Icons.photo_camera_outlined),

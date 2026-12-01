@@ -217,6 +217,8 @@ class LabourProfile {
   final String name;
 
   bool get isContractor => contractorId != null && workerId == null;
+
+  Map<String, Object?> toJson() => {'worker_id': workerId, 'contractor_id': contractorId, 'name': name};
 }
 
 class DaySummary {
@@ -233,6 +235,9 @@ class DaySummary {
   final AttendanceDayType dayType;
   final String? projectId;
   final bool flagged;
+
+  Map<String, Object?> toJson() =>
+      {'date': dbDay(date), 'day_type': dayType.db, 'project_id': projectId, 'flagged': flagged};
 }
 
 class OpenPunch {
@@ -244,6 +249,8 @@ class OpenPunch {
   final String id;
   final DateTime at;
   final String projectId;
+
+  Map<String, Object?> toJson() => {'id': id, 'at': at.toUtc().toIso8601String(), 'project_id': projectId};
 }
 
 class MyAttendance {
@@ -279,6 +286,17 @@ class MyAttendance {
   final int advancePaise;
 
   bool get isContractor => contractorId != null && workerId == null;
+
+  Map<String, Object?> toJson() => {
+        'worker_id': workerId,
+        'contractor_id': contractorId,
+        'days': [for (final d in days) d.toJson()],
+        'open_punch': openPunch?.toJson(),
+        'earned_paise': earnedPaise,
+        'paid_paise': paidPaise,
+        'in_process_paise': inProcessPaise,
+        'advance_paise': advancePaise,
+      };
 }
 
 class BoardPunch {

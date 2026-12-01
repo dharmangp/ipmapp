@@ -39,12 +39,14 @@ String? mimeForName(String name) {
 class Pickers {
   bool get _isPhone => !kIsWeb && (defaultTargetPlatform == TargetPlatform.android || defaultTargetPlatform == TargetPlatform.iOS);
 
-  Future<List<PickedFile>> photos({bool camera = false, int max = 10}) async {
+  /// [maxWidth] and [quality] shrink photos on phones (punch photos use 640 px at 60 to keep the offline queue small).
+  Future<List<PickedFile>> photos({bool camera = false, int max = 10, double maxWidth = 1920, int quality = 80}) async {
     if (_isPhone) {
       final picker = ImagePicker();
       final picked = camera
-          ? [?await picker.pickImage(source: ImageSource.camera, maxWidth: 1920, imageQuality: 80)]
-          : await picker.pickMultiImage(maxWidth: 1920, imageQuality: 80, limit: max);
+          ? [?await picker.pickImage(
+              source: ImageSource.camera, maxWidth: maxWidth, imageQuality: quality, preferredCameraDevice: CameraDevice.front)]
+          : await picker.pickMultiImage(maxWidth: maxWidth, imageQuality: quality, limit: max);
       return [
         for (final x in picked.take(max))
           PickedFile(name: x.name, bytes: await x.readAsBytes(), mime: x.mimeType ?? mimeForName(x.name)),

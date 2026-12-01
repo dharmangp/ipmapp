@@ -21,7 +21,7 @@ import '../../helpers/pump_app.dart';
 
 class _Pickers extends Pickers {
   @override
-  Future<List<PickedFile>> photos({bool camera = false, int max = 10}) async =>
+  Future<List<PickedFile>> photos({bool camera = false, int max = 10, double maxWidth = 1920, int quality = 80}) async =>
       [PickedFile(name: 'p.jpg', bytes: Uint8List.fromList([1]), mime: 'image/jpeg')];
 }
 
@@ -35,7 +35,12 @@ class _Location implements LocationSource {
 const site = (19.1, 72.85);
 
 Future<(FakeLabourRepository, PunchQueue)> pumpMine(WidgetTester tester,
-    {bool contractor = false, bool punchedIn = false, (double, double)? fix = (19.10009, 72.85), int queued = 0}) async {
+    {bool contractor = false,
+    bool punchedIn = false,
+    (double, double)? fix = (19.10009, 72.85),
+    int queued = 0,
+    bool offlineStart = false,
+    MemoryLabourCache? cache}) async {
   final repo = FakeLabourRepository();
   repo.results['myLabourProfile'] = () async => LabourProfile(
       workerId: contractor ? null : 'w1', contractorId: contractor ? 'k1' : null, name: contractor ? 'Ganesh' : 'Ramesh');
@@ -48,6 +53,10 @@ Future<(FakeLabourRepository, PunchQueue)> pumpMine(WidgetTester tester,
         advancePaise: 165000,
       );
   repo.results['recordPunch'] = () async => 'ok';
+  if (offlineStart) {
+    repo.failNext['myLabourProfile'] = const AppException(AppErrorCode.network);
+    repo.failNext['myAttendance'] = const AppException(AppErrorCode.network);
+  }
   final queue = PunchQueue(repo, MemoryQueueStore());
   for (var i = 0; i < queued; i++) {
     await queue.enqueue(PendingPunch(id: 'q$i', firmId: 'f1', json: const {}, photos: const [], queuedAt: DateTime(2026)));
@@ -77,6 +86,7 @@ Future<(FakeLabourRepository, PunchQueue)> pumpMine(WidgetTester tester,
         punchQueueProvider.overrideWithValue(queue),
         pickersProvider.overrideWithValue(_Pickers()),
         locationSourceProvider.overrideWithValue(_Location(fix)),
+        labourCacheProvider.overrideWithValue(cache ?? MemoryLabourCache()),
       ]);
   return (repo, queue);
 }
@@ -139,5 +149,26 @@ void main() {
   testWidgets('shows punches waiting to sync', (tester) async {
     await pumpMine(tester, queued: 2);
     expect(find.text('Waiting to sync: 2'), findsOneWidget);
+  });
+
+  testWidgets('Review C2: opening with no signal shows the punch button from the last known state', (tester) async {
+    final cache = MemoryLabourCache();
+    await cache.write('profile.f1', const LabourProfile(workerId: 'w1', name: 'Ramesh').toJson());
+    await cache.write('attendance.f1', MyAttendance(workerId: 'w1', days: const []).toJson());
+    await pumpMine(tester, offlineStart: true, cache: cache);
+    expect(find.byKey(const Key('punch.in')), findsOneWidget);
+  });
+
+  testWidgets('Review C2: after an offline punch-in the screen offers punch out', (tester) async {
+    final (repo, _) = await pumpMine(tester);
+    repo.failNext['recordPunch'] = const AppException(AppErrorCode.network);
+    await tester.tap(find.byKey(const Key('punch.in')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('punch.photo')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('punch.confirm')));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('punch.out')), findsOneWidget);
+    expect(find.text('Waiting to sync: 1'), findsOneWidget);
   });
 }

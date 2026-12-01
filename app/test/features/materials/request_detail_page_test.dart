@@ -15,7 +15,7 @@ import '../../helpers/pump_app.dart';
 
 class _Pickers extends Pickers {
   @override
-  Future<List<PickedFile>> photos({bool camera = false, int max = 10}) async =>
+  Future<List<PickedFile>> photos({bool camera = false, int max = 10, double maxWidth = 1920, int quality = 80}) async =>
       [PickedFile(name: 'proof.jpg', bytes: Uint8List.fromList([1]), mime: 'image/jpeg')];
 }
 

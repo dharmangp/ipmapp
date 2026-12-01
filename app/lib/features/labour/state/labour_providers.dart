@@ -1,4 +1,9 @@
+import 'dart:convert';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+import '../../../core/errors/app_error.dart';
 
 import '../../../core/supabase/supabase_providers.dart';
 import '../../firm/state/session_controller.dart';
@@ -10,12 +15,77 @@ import '../models/labour.dart';
 
 LabourRepository _repo(Ref ref) => ref.watch(labourRepositoryProvider);
 
-final myLabourProfileProvider =
-    FutureProvider.family<LabourProfile?, String>((ref, firmId) => _repo(ref).myLabourProfile(firmId));
+/// The last profile and month the person saw, so the punch screen works when the app opens with no signal.
+abstract interface class LabourCache {
+  Future<Map<String, dynamic>?> read(String key);
+  Future<void> write(String key, Map<String, Object?> value);
+}
+
+class MemoryLabourCache implements LabourCache {
+  final _data = <String, Map<String, dynamic>>{};
+
+  @override
+  Future<Map<String, dynamic>?> read(String key) async => _data[key];
+
+  @override
+  Future<void> write(String key, Map<String, Object?> value) async =>
+      _data[key] = jsonDecode(jsonEncode(value)) as Map<String, dynamic>;
+}
+
+class PrefsLabourCache implements LabourCache {
+  PrefsLabourCache(this.userId);
+
+  final String userId;
+  final _prefs = SharedPreferencesAsync();
+
+  @override
+  Future<Map<String, dynamic>?> read(String key) async {
+    try {
+      final raw = await _prefs.getString('labour_cache.$userId.$key');
+      return raw == null ? null : jsonDecode(raw) as Map<String, dynamic>;
+    } catch (_) {
+      return null;
+    }
+  }
+
+  @override
+  Future<void> write(String key, Map<String, Object?> value) async {
+    try {
+      await _prefs.setString('labour_cache.$userId.$key', jsonEncode(value));
+    } catch (_) {
+      // The cache is a convenience only.
+    }
+  }
+}
+
+final labourCacheProvider = Provider<LabourCache>((ref) {
+  ref.watch(signedInScopeProvider);
+  return PrefsLabourCache(ref.watch(supabaseClientProvider).auth.currentUser?.id ?? 'anon');
+});
+
+/// Fetches, remembers the result, and falls back to the remembered copy when there is no connection.
+Future<T> _cached<T>(Ref ref, String key, Future<T> Function() fetch, T Function(Map<String, dynamic>) parse,
+    Map<String, Object?>? Function(T) toJson) async {
+  final cache = ref.watch(labourCacheProvider);
+  try {
+    final value = await fetch();
+    final json = toJson(value);
+    if (json != null) await cache.write(key, json);
+    return value;
+  } catch (e) {
+    if (appErrorFrom(e) != AppErrorCode.network) rethrow;
+    final stored = await cache.read(key);
+    if (stored == null) rethrow;
+    return parse(stored);
+  }
+}
+
+final myLabourProfileProvider = FutureProvider.family<LabourProfile?, String>((ref, firmId) => _cached<LabourProfile?>(
+    ref, 'profile.$firmId', () => _repo(ref).myLabourProfile(firmId), LabourProfile.fromJson, (p) => p?.toJson()));
 
 /// (firm, first day of the month).
-final myAttendanceProvider =
-    FutureProvider.family<MyAttendance, (String, DateTime)>((ref, key) => _repo(ref).myAttendance(key.$1, key.$2));
+final myAttendanceProvider = FutureProvider.family<MyAttendance, (String, DateTime)>((ref, key) => _cached<MyAttendance>(
+    ref, 'attendance.${key.$1}', () => _repo(ref).myAttendance(key.$1, key.$2), MyAttendance.fromJson, (m) => m.toJson()));
 
 final peopleProvider = FutureProvider.family<List<Person>, String>((ref, firmId) => _repo(ref).listPeople(firmId));
 
@@ -46,6 +116,12 @@ final punchQueueProvider = Provider<PunchQueue>((ref) {
   ref.watch(signedInScopeProvider);
   final userId = ref.watch(supabaseClientProvider).auth.currentUser?.id ?? 'anon';
   return PunchQueue(ref.watch(labourRepositoryProvider), SharedPrefsQueueStore(userId));
+});
+
+/// Punches waiting to sync, refreshed whenever the queue changes.
+final queuedPunchesProvider = FutureProvider<List<PendingPunch>>((ref) {
+  ref.watch(pendingPunchesProvider);
+  return ref.watch(punchQueueProvider).queued();
 });
 
 /// Number of punches waiting to sync, kept current by the queue.

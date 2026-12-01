@@ -2383,4 +2383,12 @@ class AppLocalizationsEn extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get punchQueueFull =>
+      'Too many punches are waiting to sync. Get a signal, then try again.';
+
+  @override
+  String get punchNotSaved =>
+      'The punch couldn\'t be saved on this phone. Try again.';
 }

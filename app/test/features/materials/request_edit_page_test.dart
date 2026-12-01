@@ -19,7 +19,7 @@ class FakePickers extends Pickers {
   int photoCalls = 0;
 
   @override
-  Future<List<PickedFile>> photos({bool camera = false, int max = 10}) async {
+  Future<List<PickedFile>> photos({bool camera = false, int max = 10, double maxWidth = 1920, int quality = 80}) async {
     photoCalls++;
     return [PickedFile(name: 'putty.jpg', bytes: Uint8List.fromList([1, 2, 3]), mime: 'image/jpeg')];
   }

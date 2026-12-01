@@ -4101,6 +4101,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count, plural, =1{1 double booking tomorrow} other{{count} double bookings tomorrow}}'**
   String homeDoubleBookings(int count);
+
+  /// No description provided for @punchQueueFull.
+  ///
+  /// In en, this message translates to:
+  /// **'Too many punches are waiting to sync. Get a signal, then try again.'**
+  String get punchQueueFull;
+
+  /// No description provided for @punchNotSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'The punch couldn\'t be saved on this phone. Try again.'**
+  String get punchNotSaved;
 }
 
 class _AppLocalizationsDelegate
