@@ -26,3 +26,7 @@ node_modules/
 # Local scratch
 .superpowers/
 .install-log.txt
+
+# Edge Function test env files hold fake keys only (scripts/test-functions.mjs)
+!supabase/functions/.env.test
+!supabase/functions/.env.nokey

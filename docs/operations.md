@@ -146,3 +146,34 @@ Builds report errors to Sentry when `SENTRY_DSN` is set in the `.env` file. Each
 
 - The local SMS provider is a dummy Twilio entry. It exists only so that the test numbers `9999900001` and `9999900002` (code `123456`) work. Nothing is ever sent.
 - Local confirmation emails go to Mailpit at http://127.0.0.1:54324.
+
+## Email, alerts and scheduled reports (Stage 6)
+
+Two Edge Functions run the email side:
+- `send-emails` sends the queued emails (alert emails and report emails) through Resend.
+- `scheduled-reports` builds the PDFs of report schedules that are due, stores them in the private `reports` bucket, queues one email per recipient and sends them.
+
+`pg_cron` calls them, every 5 minutes and at minute 2 of every hour, through `pg_net`. It only calls them when the database vault holds both URLs and keys. Set these once per environment (staging, then production):
+
+1. In Resend, verify the sending domain and create an API key.
+2. Set the function secrets:
+   ```
+   npx supabase secrets set RESEND_API_KEY=re_... "EMAIL_FROM=IPMAPP <reports@yourdomain.in>" --project-ref <ref>
+   ```
+3. Deploy the functions:
+   ```
+   npx supabase functions deploy send-emails scheduled-reports --project-ref <ref>
+   ```
+4. In the SQL editor, store the vault secrets that the cron jobs read:
+   ```sql
+   select vault.create_secret('https://<ref>.supabase.co/functions/v1', 'functions_url');
+   select vault.create_secret('<service role key>', 'service_role_key');
+   ```
+5. Set the app address used in alert-email links:
+   ```sql
+   update public.platform_settings set value = '"https://app.yourdomain.in"' where key = 'app_url';
+   ```
+
+Without `RESEND_API_KEY`, emails are marked `skipped` and never sent. A failed send is retried up to 5 times.
+
+**Local check:** `node scripts/test-functions.mjs`. It needs the local stack running. It serves the functions with fake keys against a Resend stub and prints `ALL FUNCTION CHECKS PASSED`. Afterwards, run `npx supabase stop && npx supabase start` to get the normal functions runtime back.
