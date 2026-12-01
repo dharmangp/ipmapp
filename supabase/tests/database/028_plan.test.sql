@@ -29,9 +29,13 @@ select is((select count(*)::int from public.day_plan(current_setting('t.f')::uui
 select public.set_day_plan(current_setting('t.f')::uuid, current_setting('t.today')::date, current_setting('t.p1')::uuid,
   jsonb_build_array(jsonb_build_object('worker_id', current_setting('t.w'))));
 
+select tests.clear_authentication();
+select set_config('t.pid', gen_random_uuid()::text, true);
+insert into storage.objects (bucket_id, name) values ('project-files', current_setting('t.f') || '/attendance/' || current_setting('t.pid') || '/0.jpg');
 select tests.authenticate_as(tests.get_user_id('lab@x.in'));
-select set_config('t.pu', public.record_punch(jsonb_build_object('id', gen_random_uuid(), 'firm_id', current_setting('t.f'),
-  'project_id', current_setting('t.p2'), 'kind', 'in', 'at', now(), 'photo_paths', '["s.jpg"]'::jsonb))::text, true);
+select set_config('t.pu', public.record_punch(jsonb_build_object('id', current_setting('t.pid'), 'firm_id', current_setting('t.f'),
+  'project_id', current_setting('t.p2'), 'kind', 'in', 'at', now(),
+  'photo_paths', jsonb_build_array(current_setting('t.f') || '/attendance/' || current_setting('t.pid') || '/0.jpg')))::text, true);
 select is((select wrong_site from public.punches where id = current_setting('t.pu')::uuid), true, 'punch at an unplanned site is flagged');
 select throws_ok(format($$ select public.set_day_plan(%L, %L, %L, '[]') $$, current_setting('t.f'), current_setting('t.tom'), current_setting('t.p1')),
   'P0001', 'not_authorized', 'labour cannot plan');

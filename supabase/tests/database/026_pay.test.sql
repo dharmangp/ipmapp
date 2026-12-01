@@ -23,7 +23,7 @@ select public.set_project_members(current_setting('t.p')::uuid,
 select set_config('t.w1', public.upsert_worker(current_setting('t.f')::uuid, jsonb_build_object('name', 'Ramesh',
   'daily_wage_paise', 70000, 'ot_rate_paise', 10000, 'max_advance_paise', 200000, 'user_id', tests.get_user_id('lab@x.in')))::text, true);
 select set_config('t.w2', public.upsert_worker(current_setting('t.f')::uuid,
-  '{"name":"Sunita","pay_type":"monthly","monthly_salary_paise":3000000,"weekly_off":[0]}')::text, true);
+  '{"name":"Sunita","pay_type":"monthly","monthly_salary_paise":3000000,"weekly_off":[0],"joined_on":"2026-11-01"}')::text, true);
 select set_config('t.k1', public.upsert_contractor(current_setting('t.f')::uuid,
   jsonb_build_object('name', 'Ganesh', 'user_id', tests.get_user_id('con@x.in')))::text, true);
 

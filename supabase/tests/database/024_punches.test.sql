@@ -38,7 +38,10 @@ insert into pj values
   ('out4', jsonb_build_object('id', gen_random_uuid(), 'kind', 'out', 'at', now() - interval '20 minutes')),
   ('in6',  jsonb_build_object('id', gen_random_uuid(), 'kind', 'in',  'at', now() - interval '5 minutes'));
 update pj set j = j || jsonb_build_object('firm_id', current_setting('t.f'), 'project_id', current_setting('t.p'),
-  'photo_paths', jsonb_build_array('x.jpg'));
+  'photo_paths', jsonb_build_array(current_setting('t.f') || '/attendance/' || (j ->> 'id') || '/0.jpg'));
+insert into storage.objects (bucket_id, name)
+select 'project-files', current_setting('t.f') || '/attendance/' || (j ->> 'id') || '/0.jpg' from pj
+union all select 'project-files', current_setting('t.f') || '/attendance/00000000-0000-0000-0000-0000000000cc/g.jpg';
 create function pg_temp.p(text) returns jsonb language sql as $$ select j from pj where k = $1 $$;
 
 select tests.authenticate_as(tests.get_user_id('lab@x.in'));
@@ -87,7 +90,7 @@ select is((select headcount_confirmed from public.punches where id = current_set
 
 -- Crew marking
 select is(public.mark_crew_attendance(current_setting('t.p')::uuid, array[current_setting('t.w3')::uuid, current_setting('t.w4')::uuid],
-  (now() at time zone 'Asia/Kolkata')::date, 'present', current_setting('t.f') || '/attendance/crew/g.jpg', 19.1, 72.85), 2, 'two marked');
+  (now() at time zone 'Asia/Kolkata')::date, 'present', current_setting('t.f') || '/attendance/00000000-0000-0000-0000-0000000000cc/g.jpg', 19.1, 72.85), 2, 'two marked');
 select is((select count(*)::int from public.attendance_days where worker_id in (current_setting('t.w3')::uuid, current_setting('t.w4')::uuid)
            and day_type = 'present' and set_by_office), 2, 'both present, set by the office');
 select is((select count(*)::int from public.punches where worker_id = current_setting('t.w3')::uuid and marked_by = tests.get_user_id('se@x.in')), 1,
@@ -107,7 +110,7 @@ select is(public.close_missed_punchouts(), 0, 'not closed twice');
 -- Grace period: free roles still punch
 update public.firms set status = 'trial', trial_ends_at = now() - interval '5 days' where id = current_setting('t.f')::uuid;
 select tests.authenticate_as(tests.get_user_id('lab@x.in'));
-select lives_ok(format($$ select public.record_punch(%L) $$, pg_temp.p('in5') || jsonb_build_object('id', gen_random_uuid(), 'at', now() - interval '2 minutes')),
+select lives_ok(format($$ select public.record_punch(%L) $$, pg_temp.p('in5') || jsonb_build_object('at', now() - interval '2 minutes')),
   'labour punches in the grace period');
 
 select * from finish();
