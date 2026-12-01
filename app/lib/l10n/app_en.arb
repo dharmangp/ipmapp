@@ -2408,5 +2408,105 @@
     }
   },
   "msgTemplatesTitle": "Message templates",
-  "msgTemplateName": "Name"
+  "msgTemplateName": "Name",
+  "tabApprovals": "Approvals",
+  "approvalsTitle": "Design approval",
+  "approvalsNone": "No approval items yet.",
+  "approvalNew": "New approval item",
+  "approvalTitle": "Title",
+  "approvalRoom": "Room",
+  "approvalDue": "Due date",
+  "approvalDueOn": "Due {date}",
+  "@approvalDueOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "approvalBlocks": "Block linked activities",
+  "approvalBlocksHelp": "Linked activities can't start until this is approved.",
+  "approvalSaveDetails": "Save details",
+  "approvalRevision": "Revision R{n}",
+  "@approvalRevision": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "approvalNoOptions": "No options in this revision yet.",
+  "approvalAddOption": "Add option",
+  "approvalSend": "Send to client",
+  "approvalChange": "Change after approval",
+  "approvalChangeHelp": "This raises a variation (it may carry a cost) and reopens the item for a new revision.",
+  "approvalChangeReason": "What changes and why",
+  "approvalChangeAmount": "Extra cost",
+  "approvalChangeConfirm": "Raise change",
+  "approvalChangeDone": "Variation created; the item is open for the next revision.",
+  "approvalOverdue": "Overdue",
+  "approvalApprovedOn": "Approved {when} · {option}",
+  "@approvalApprovedOn": {
+    "placeholders": {
+      "when": {
+        "type": "String"
+      },
+      "option": {
+        "type": "String"
+      }
+    }
+  },
+  "approvalPriceDiff": "Price difference {amount}",
+  "@approvalPriceDiff": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "approvalOptionLabel": "Option name",
+  "approvalOptionCode": "Code or shade number",
+  "approvalOptionBrand": "Brand",
+  "approvalOptionPrice": "Price difference (optional, − for less)",
+  "approvalOptionNotes": "Notes",
+  "approvalAddPhoto": "Add photos",
+  "approvalAddFile": "Add PDF",
+  "approvalStatusDraft": "Draft",
+  "approvalStatusPending": "Waiting for client",
+  "approvalStatusApproved": "Approved",
+  "approvalStatusChanges": "Changes asked",
+  "approvalStatusRejected": "Rejected",
+  "approvalCatLayout": "Layout",
+  "approvalCatRender": "3D render",
+  "approvalCatLaminate": "Laminate",
+  "approvalCatVeneer": "Veneer",
+  "approvalCatTile": "Tile",
+  "approvalCatStone": "Stone",
+  "approvalCatPaint": "Paint shade",
+  "approvalCatHardware": "Hardware",
+  "approvalCatFabric": "Fabric",
+  "approvalCatLight": "Light fixture",
+  "approvalCatOther": "Other",
+  "approvalRespApproved": "Approved",
+  "approvalRespRejected": "Rejected",
+  "approvalRespChanges": "Asked for changes",
+  "homeOverdueApprovals": "{count, plural, =1{1 approval overdue} other{{count} approvals overdue}}",
+  "@homeOverdueApprovals": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "approvalOverdueRow": "{title} · {days, plural, =1{1 day} other{{days} days}} overdue",
+  "@approvalOverdueRow": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "days": {
+        "type": "int"
+      }
+    }
+  }
 }

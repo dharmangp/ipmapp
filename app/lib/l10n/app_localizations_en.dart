@@ -4152,4 +4152,187 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get msgTemplateName => 'Name';
+
+  @override
+  String get tabApprovals => 'Approvals';
+
+  @override
+  String get approvalsTitle => 'Design approval';
+
+  @override
+  String get approvalsNone => 'No approval items yet.';
+
+  @override
+  String get approvalNew => 'New approval item';
+
+  @override
+  String get approvalTitle => 'Title';
+
+  @override
+  String get approvalRoom => 'Room';
+
+  @override
+  String get approvalDue => 'Due date';
+
+  @override
+  String approvalDueOn(String date) {
+    return 'Due $date';
+  }
+
+  @override
+  String get approvalBlocks => 'Block linked activities';
+
+  @override
+  String get approvalBlocksHelp =>
+      'Linked activities can\'t start until this is approved.';
+
+  @override
+  String get approvalSaveDetails => 'Save details';
+
+  @override
+  String approvalRevision(int n) {
+    return 'Revision R$n';
+  }
+
+  @override
+  String get approvalNoOptions => 'No options in this revision yet.';
+
+  @override
+  String get approvalAddOption => 'Add option';
+
+  @override
+  String get approvalSend => 'Send to client';
+
+  @override
+  String get approvalChange => 'Change after approval';
+
+  @override
+  String get approvalChangeHelp =>
+      'This raises a variation (it may carry a cost) and reopens the item for a new revision.';
+
+  @override
+  String get approvalChangeReason => 'What changes and why';
+
+  @override
+  String get approvalChangeAmount => 'Extra cost';
+
+  @override
+  String get approvalChangeConfirm => 'Raise change';
+
+  @override
+  String get approvalChangeDone =>
+      'Variation created; the item is open for the next revision.';
+
+  @override
+  String get approvalOverdue => 'Overdue';
+
+  @override
+  String approvalApprovedOn(String when, String option) {
+    return 'Approved $when · $option';
+  }
+
+  @override
+  String approvalPriceDiff(String amount) {
+    return 'Price difference $amount';
+  }
+
+  @override
+  String get approvalOptionLabel => 'Option name';
+
+  @override
+  String get approvalOptionCode => 'Code or shade number';
+
+  @override
+  String get approvalOptionBrand => 'Brand';
+
+  @override
+  String get approvalOptionPrice => 'Price difference (optional, − for less)';
+
+  @override
+  String get approvalOptionNotes => 'Notes';
+
+  @override
+  String get approvalAddPhoto => 'Add photos';
+
+  @override
+  String get approvalAddFile => 'Add PDF';
+
+  @override
+  String get approvalStatusDraft => 'Draft';
+
+  @override
+  String get approvalStatusPending => 'Waiting for client';
+
+  @override
+  String get approvalStatusApproved => 'Approved';
+
+  @override
+  String get approvalStatusChanges => 'Changes asked';
+
+  @override
+  String get approvalStatusRejected => 'Rejected';
+
+  @override
+  String get approvalCatLayout => 'Layout';
+
+  @override
+  String get approvalCatRender => '3D render';
+
+  @override
+  String get approvalCatLaminate => 'Laminate';
+
+  @override
+  String get approvalCatVeneer => 'Veneer';
+
+  @override
+  String get approvalCatTile => 'Tile';
+
+  @override
+  String get approvalCatStone => 'Stone';
+
+  @override
+  String get approvalCatPaint => 'Paint shade';
+
+  @override
+  String get approvalCatHardware => 'Hardware';
+
+  @override
+  String get approvalCatFabric => 'Fabric';
+
+  @override
+  String get approvalCatLight => 'Light fixture';
+
+  @override
+  String get approvalCatOther => 'Other';
+
+  @override
+  String get approvalRespApproved => 'Approved';
+
+  @override
+  String get approvalRespRejected => 'Rejected';
+
+  @override
+  String get approvalRespChanges => 'Asked for changes';
+
+  @override
+  String homeOverdueApprovals(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count approvals overdue',
+      one: '1 approval overdue',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String approvalOverdueRow(String title, int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days days',
+      one: '1 day',
+    );
+    return '$title · $_temp0 overdue';
+  }
 }

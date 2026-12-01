@@ -16,6 +16,7 @@ import '../../materials/state/materials_providers.dart';
 import '../../projects/state/projects_providers.dart';
 import '../../team/state/team_providers.dart';
 import '../../projects/ui/project_labels.dart';
+import '../../approvals/state/approvals_providers.dart';
 import 'dashboard_sections.dart';
 
 /// Stage 1 home: firm status, and shortcuts to Team and the owner console.
@@ -89,6 +90,7 @@ class HomePage extends ConsumerWidget {
           ],
         ),
         DashboardSections(firmId: firm.id),
+        _OverdueApprovalsCard(firmId: firm.id),
         _LabourAlertsCard(firmId: firm.id),
         _MoneyAlertsCard(firmId: firm.id),
         _ApprovalsCard(firmId: firm.id),
@@ -109,6 +111,42 @@ class HomePage extends ConsumerWidget {
             ),
         ],
       ],
+    );
+  }
+}
+
+/// Design approvals pending past their due date, for approval authors and approvers. Hidden when none.
+class _OverdueApprovalsCard extends ConsumerWidget {
+  const _OverdueApprovalsCard({required this.firmId});
+
+  final String firmId;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context);
+    bool can(String k) => ref.watch(myPermissionProvider(k)).value ?? false;
+    if (!(can('design.approvals') || can('approvals.approve'))) return const SizedBox.shrink();
+    final rows = ref.watch(overdueApprovalsProvider(firmId)).value ?? const [];
+    if (rows.isEmpty) return const SizedBox.shrink();
+    return Padding(
+      padding: const EdgeInsets.only(top: 16),
+      child: Card(
+        key: const Key('home.overdueApprovals'),
+        child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+          ListTile(
+            leading: Icon(Icons.hourglass_bottom, color: Theme.of(context).colorScheme.error),
+            title: Text(l10n.homeOverdueApprovals(rows.length), style: Theme.of(context).textTheme.titleMedium),
+          ),
+          for (final r in rows)
+            ListTile(
+              dense: true,
+              title: Text(l10n.approvalOverdueRow(r.title, r.daysOverdue)),
+              subtitle: Text(r.project),
+              trailing: const Icon(Icons.chevron_right),
+              onTap: () => context.go('/approvals/${r.id}'),
+            ),
+        ]),
+      ),
     );
   }
 }

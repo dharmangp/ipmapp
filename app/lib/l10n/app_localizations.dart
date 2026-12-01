@@ -7155,6 +7155,318 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Name'**
   String get msgTemplateName;
+
+  /// No description provided for @tabApprovals.
+  ///
+  /// In en, this message translates to:
+  /// **'Approvals'**
+  String get tabApprovals;
+
+  /// No description provided for @approvalsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Design approval'**
+  String get approvalsTitle;
+
+  /// No description provided for @approvalsNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No approval items yet.'**
+  String get approvalsNone;
+
+  /// No description provided for @approvalNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New approval item'**
+  String get approvalNew;
+
+  /// No description provided for @approvalTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Title'**
+  String get approvalTitle;
+
+  /// No description provided for @approvalRoom.
+  ///
+  /// In en, this message translates to:
+  /// **'Room'**
+  String get approvalRoom;
+
+  /// No description provided for @approvalDue.
+  ///
+  /// In en, this message translates to:
+  /// **'Due date'**
+  String get approvalDue;
+
+  /// No description provided for @approvalDueOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Due {date}'**
+  String approvalDueOn(String date);
+
+  /// No description provided for @approvalBlocks.
+  ///
+  /// In en, this message translates to:
+  /// **'Block linked activities'**
+  String get approvalBlocks;
+
+  /// No description provided for @approvalBlocksHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Linked activities can\'t start until this is approved.'**
+  String get approvalBlocksHelp;
+
+  /// No description provided for @approvalSaveDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Save details'**
+  String get approvalSaveDetails;
+
+  /// No description provided for @approvalRevision.
+  ///
+  /// In en, this message translates to:
+  /// **'Revision R{n}'**
+  String approvalRevision(int n);
+
+  /// No description provided for @approvalNoOptions.
+  ///
+  /// In en, this message translates to:
+  /// **'No options in this revision yet.'**
+  String get approvalNoOptions;
+
+  /// No description provided for @approvalAddOption.
+  ///
+  /// In en, this message translates to:
+  /// **'Add option'**
+  String get approvalAddOption;
+
+  /// No description provided for @approvalSend.
+  ///
+  /// In en, this message translates to:
+  /// **'Send to client'**
+  String get approvalSend;
+
+  /// No description provided for @approvalChange.
+  ///
+  /// In en, this message translates to:
+  /// **'Change after approval'**
+  String get approvalChange;
+
+  /// No description provided for @approvalChangeHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'This raises a variation (it may carry a cost) and reopens the item for a new revision.'**
+  String get approvalChangeHelp;
+
+  /// No description provided for @approvalChangeReason.
+  ///
+  /// In en, this message translates to:
+  /// **'What changes and why'**
+  String get approvalChangeReason;
+
+  /// No description provided for @approvalChangeAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Extra cost'**
+  String get approvalChangeAmount;
+
+  /// No description provided for @approvalChangeConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Raise change'**
+  String get approvalChangeConfirm;
+
+  /// No description provided for @approvalChangeDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Variation created; the item is open for the next revision.'**
+  String get approvalChangeDone;
+
+  /// No description provided for @approvalOverdue.
+  ///
+  /// In en, this message translates to:
+  /// **'Overdue'**
+  String get approvalOverdue;
+
+  /// No description provided for @approvalApprovedOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Approved {when} · {option}'**
+  String approvalApprovedOn(String when, String option);
+
+  /// No description provided for @approvalPriceDiff.
+  ///
+  /// In en, this message translates to:
+  /// **'Price difference {amount}'**
+  String approvalPriceDiff(String amount);
+
+  /// No description provided for @approvalOptionLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Option name'**
+  String get approvalOptionLabel;
+
+  /// No description provided for @approvalOptionCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Code or shade number'**
+  String get approvalOptionCode;
+
+  /// No description provided for @approvalOptionBrand.
+  ///
+  /// In en, this message translates to:
+  /// **'Brand'**
+  String get approvalOptionBrand;
+
+  /// No description provided for @approvalOptionPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'Price difference (optional, − for less)'**
+  String get approvalOptionPrice;
+
+  /// No description provided for @approvalOptionNotes.
+  ///
+  /// In en, this message translates to:
+  /// **'Notes'**
+  String get approvalOptionNotes;
+
+  /// No description provided for @approvalAddPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Add photos'**
+  String get approvalAddPhoto;
+
+  /// No description provided for @approvalAddFile.
+  ///
+  /// In en, this message translates to:
+  /// **'Add PDF'**
+  String get approvalAddFile;
+
+  /// No description provided for @approvalStatusDraft.
+  ///
+  /// In en, this message translates to:
+  /// **'Draft'**
+  String get approvalStatusDraft;
+
+  /// No description provided for @approvalStatusPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for client'**
+  String get approvalStatusPending;
+
+  /// No description provided for @approvalStatusApproved.
+  ///
+  /// In en, this message translates to:
+  /// **'Approved'**
+  String get approvalStatusApproved;
+
+  /// No description provided for @approvalStatusChanges.
+  ///
+  /// In en, this message translates to:
+  /// **'Changes asked'**
+  String get approvalStatusChanges;
+
+  /// No description provided for @approvalStatusRejected.
+  ///
+  /// In en, this message translates to:
+  /// **'Rejected'**
+  String get approvalStatusRejected;
+
+  /// No description provided for @approvalCatLayout.
+  ///
+  /// In en, this message translates to:
+  /// **'Layout'**
+  String get approvalCatLayout;
+
+  /// No description provided for @approvalCatRender.
+  ///
+  /// In en, this message translates to:
+  /// **'3D render'**
+  String get approvalCatRender;
+
+  /// No description provided for @approvalCatLaminate.
+  ///
+  /// In en, this message translates to:
+  /// **'Laminate'**
+  String get approvalCatLaminate;
+
+  /// No description provided for @approvalCatVeneer.
+  ///
+  /// In en, this message translates to:
+  /// **'Veneer'**
+  String get approvalCatVeneer;
+
+  /// No description provided for @approvalCatTile.
+  ///
+  /// In en, this message translates to:
+  /// **'Tile'**
+  String get approvalCatTile;
+
+  /// No description provided for @approvalCatStone.
+  ///
+  /// In en, this message translates to:
+  /// **'Stone'**
+  String get approvalCatStone;
+
+  /// No description provided for @approvalCatPaint.
+  ///
+  /// In en, this message translates to:
+  /// **'Paint shade'**
+  String get approvalCatPaint;
+
+  /// No description provided for @approvalCatHardware.
+  ///
+  /// In en, this message translates to:
+  /// **'Hardware'**
+  String get approvalCatHardware;
+
+  /// No description provided for @approvalCatFabric.
+  ///
+  /// In en, this message translates to:
+  /// **'Fabric'**
+  String get approvalCatFabric;
+
+  /// No description provided for @approvalCatLight.
+  ///
+  /// In en, this message translates to:
+  /// **'Light fixture'**
+  String get approvalCatLight;
+
+  /// No description provided for @approvalCatOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get approvalCatOther;
+
+  /// No description provided for @approvalRespApproved.
+  ///
+  /// In en, this message translates to:
+  /// **'Approved'**
+  String get approvalRespApproved;
+
+  /// No description provided for @approvalRespRejected.
+  ///
+  /// In en, this message translates to:
+  /// **'Rejected'**
+  String get approvalRespRejected;
+
+  /// No description provided for @approvalRespChanges.
+  ///
+  /// In en, this message translates to:
+  /// **'Asked for changes'**
+  String get approvalRespChanges;
+
+  /// No description provided for @homeOverdueApprovals.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 approval overdue} other{{count} approvals overdue}}'**
+  String homeOverdueApprovals(int count);
+
+  /// No description provided for @approvalOverdueRow.
+  ///
+  /// In en, this message translates to:
+  /// **'{title} · {days, plural, =1{1 day} other{{days} days}} overdue'**
+  String approvalOverdueRow(String title, int days);
 }
 
 class _AppLocalizationsDelegate
