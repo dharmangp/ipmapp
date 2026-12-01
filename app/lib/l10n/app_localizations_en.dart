@@ -3865,4 +3865,29 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get moveConsumption => 'Used on site';
+
+  @override
+  String get errorDuplicateLead =>
+      'A lead with this phone number already exists.';
+
+  @override
+  String get errorApprovalsPending =>
+      'This activity waits for client approvals.';
+
+  @override
+  String get errorSignoffPending =>
+      'The client hasn\'t signed off the handover yet.';
+
+  @override
+  String get errorApprovalLocked =>
+      'This item is approved and locked. Raise a change instead.';
+
+  @override
+  String get alertLeadFollowUp => 'Lead follow-ups';
+
+  @override
+  String get alertApprovalPending => 'Design approvals waiting';
+
+  @override
+  String get alertApprovalOverdue => 'Overdue design approvals';
 }

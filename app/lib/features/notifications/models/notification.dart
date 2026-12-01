@@ -4,13 +4,17 @@ enum AlertKind {
   offSitePunch('off_site_punch'),
   missedPunchOut('missed_punch_out'),
   lowStock('low_stock'),
-  overdueSnag('overdue_snag');
+  overdueSnag('overdue_snag'),
+  leadFollowUp('lead_follow_up'),
+  approvalPending('approval_pending'),
+  approvalOverdue('approval_overdue');
 
   const AlertKind(this.db);
 
   final String db;
 
-  static AlertKind fromDb(String v) => values.firstWhere((k) => k.db == v);
+  /// A kind this app doesn't know yet (added on the server later) reads as budget crossed rather than failing.
+  static AlertKind fromDb(String v) => values.firstWhere((k) => k.db == v, orElse: () => budgetCrossed);
 }
 
 /// A row of the in-app inbox. [link] is an app route such as `/labour?tab=today`.

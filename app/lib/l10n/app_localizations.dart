@@ -6633,6 +6633,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Used on site'**
   String get moveConsumption;
+
+  /// No description provided for @errorDuplicateLead.
+  ///
+  /// In en, this message translates to:
+  /// **'A lead with this phone number already exists.'**
+  String get errorDuplicateLead;
+
+  /// No description provided for @errorApprovalsPending.
+  ///
+  /// In en, this message translates to:
+  /// **'This activity waits for client approvals.'**
+  String get errorApprovalsPending;
+
+  /// No description provided for @errorSignoffPending.
+  ///
+  /// In en, this message translates to:
+  /// **'The client hasn\'t signed off the handover yet.'**
+  String get errorSignoffPending;
+
+  /// No description provided for @errorApprovalLocked.
+  ///
+  /// In en, this message translates to:
+  /// **'This item is approved and locked. Raise a change instead.'**
+  String get errorApprovalLocked;
+
+  /// No description provided for @alertLeadFollowUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Lead follow-ups'**
+  String get alertLeadFollowUp;
+
+  /// No description provided for @alertApprovalPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Design approvals waiting'**
+  String get alertApprovalPending;
+
+  /// No description provided for @alertApprovalOverdue.
+  ///
+  /// In en, this message translates to:
+  /// **'Overdue design approvals'**
+  String get alertApprovalOverdue;
 }
 
 class _AppLocalizationsDelegate

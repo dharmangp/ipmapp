@@ -7,4 +7,7 @@ String alertKindLabel(AppLocalizations l10n, AlertKind k) => switch (k) {
       AlertKind.missedPunchOut => l10n.alertMissedPunchOut,
       AlertKind.lowStock => l10n.alertLowStock,
       AlertKind.overdueSnag => l10n.alertOverdueSnag,
+      AlertKind.leadFollowUp => l10n.alertLeadFollowUp,
+      AlertKind.approvalPending => l10n.alertApprovalPending,
+      AlertKind.approvalOverdue => l10n.alertApprovalOverdue,
     };

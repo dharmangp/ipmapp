@@ -27,6 +27,10 @@ enum AppErrorCode {
   overAllocated('over_allocated'),
   duplicateBill('duplicate_bill'),
   alreadySubmitted('already_submitted'),
+  duplicateLead('duplicate_lead'),
+  approvalsPending('approvals_pending'),
+  signoffPending('signoff_pending'),
+  approvalLocked('approval_locked'),
   network(null),
   unknown(null);
 
@@ -89,6 +93,10 @@ String appErrorMessage(AppLocalizations l10n, AppErrorCode code) => switch (code
       AppErrorCode.overAllocated => l10n.errorOverAllocated,
       AppErrorCode.duplicateBill => l10n.errorDuplicateBill,
       AppErrorCode.alreadySubmitted => l10n.errorAlreadySubmitted,
+      AppErrorCode.duplicateLead => l10n.errorDuplicateLead,
+      AppErrorCode.approvalsPending => l10n.errorApprovalsPending,
+      AppErrorCode.signoffPending => l10n.errorSignoffPending,
+      AppErrorCode.approvalLocked => l10n.errorApprovalLocked,
       AppErrorCode.network => l10n.errorNetwork,
       AppErrorCode.unknown => l10n.errorUnknown,
     };

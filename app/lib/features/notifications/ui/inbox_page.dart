@@ -16,6 +16,9 @@ IconData _icon(AlertKind k) => switch (k) {
       AlertKind.missedPunchOut => Icons.timer_off_outlined,
       AlertKind.lowStock => Icons.inventory_2_outlined,
       AlertKind.overdueSnag => Icons.build_circle_outlined,
+      AlertKind.leadFollowUp => Icons.phone_callback_outlined,
+      AlertKind.approvalPending => Icons.how_to_vote_outlined,
+      AlertKind.approvalOverdue => Icons.hourglass_bottom,
     };
 
 /// The caller's notifications, newest first; unread ones in bold. A tap marks it read and opens its link.

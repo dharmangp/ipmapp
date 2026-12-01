@@ -2242,5 +2242,12 @@
   "scheduleBadEmail": "Fix or remove the addresses marked in red.",
   "scheduleSendHour": "Send at",
   "scheduleActive": "Active",
-  "moveConsumption": "Used on site"
+  "moveConsumption": "Used on site",
+  "errorDuplicateLead": "A lead with this phone number already exists.",
+  "errorApprovalsPending": "This activity waits for client approvals.",
+  "errorSignoffPending": "The client hasn't signed off the handover yet.",
+  "errorApprovalLocked": "This item is approved and locked. Raise a change instead.",
+  "alertLeadFollowUp": "Lead follow-ups",
+  "alertApprovalPending": "Design approvals waiting",
+  "alertApprovalOverdue": "Overdue design approvals"
 }
