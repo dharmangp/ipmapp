@@ -28,6 +28,8 @@ class AppShell extends ConsumerWidget {
           NavDestination(icon: Icons.inventory_2_outlined, selectedIcon: Icons.inventory_2, label: l10n.navMaterials)),
       if (session.activeFirm?.roles.any((r) => r.isCore) ?? false)
         ('/labour', NavDestination(icon: Icons.engineering_outlined, selectedIcon: Icons.engineering, label: l10n.navLabour)),
+      if (session.activeFirm?.roles.any((r) => r.isCore && r != AppRole.rider) ?? false)
+        ('/money', NavDestination(icon: Icons.account_balance_wallet_outlined, selectedIcon: Icons.account_balance_wallet, label: l10n.navMoney)),
       if (session.activeFirm?.roles.any((r) => r == AppRole.labour || r == AppRole.contractor) ?? false)
         ('/me/attendance',
             NavDestination(icon: Icons.fingerprint_outlined, selectedIcon: Icons.fingerprint, label: l10n.navMyAttendance)),

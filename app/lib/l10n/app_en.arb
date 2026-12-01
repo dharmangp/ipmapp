@@ -766,7 +766,7 @@
   },
   "requestNoVendor": "No vendor yet",
   "vendorNew": "New vendor",
-  "vendorName": "Vendor name",
+  "vendorName": "Name",
   "requestDeliverHelp": "Enter what arrived. Anything short or unavailable becomes a new draft for the balance.",
   "requestDeliveryPhoto": "Delivery photo *",
   "requestBillPhoto": "Bill photo *",
@@ -1012,7 +1012,7 @@
   "storeActive": "In use",
   "storeInactive": "Not in use",
   "vendorsTitle": "Vendors",
-  "vendorsEmpty": "No vendors yet.",
+  "vendorsEmpty": "No vendor balances.",
   "vendorEdit": "Edit vendor",
   "vendorPhone": "Phone",
   "vendorGstin": "GSTIN",
@@ -1431,5 +1431,156 @@
         "type": "String"
       }
     }
-  }
+  },
+  "navMoney": "Money",
+  "moneyTabExpenses": "Expenses",
+  "moneyTabPurchases": "Purchases",
+  "moneyTabVendors": "Vendors",
+  "moneyTabInvoices": "Invoices",
+  "expFilterMine": "Mine",
+  "expFilterToApprove": "To approve",
+  "expFilterAll": "All",
+  "expAdd": "Add expense",
+  "expEmpty": "No expenses yet.",
+  "expPettyBalance": "Petty cash in hand: {amount}",
+  "@expPettyBalance": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "expStatusSubmitted": "Submitted",
+  "expStatusApproved": "Approved",
+  "expStatusRejected": "Rejected",
+  "expOverBudget": "Over budget",
+  "expOverCap": "Over cap",
+  "expTitle": "Expense",
+  "expProject": "Project",
+  "expHead": "Cost head",
+  "expAmount": "Amount (₹)",
+  "expDate": "Date",
+  "expDescription": "What was it for?",
+  "expVendor": "Vendor (optional)",
+  "expNoVendor": "No vendor",
+  "expPetty": "Paid from petty cash",
+  "expPhotos": "Add slip photos",
+  "expPhotoCount": "{count} photos",
+  "@expPhotoCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "expPhotoNeeded": "A petty-cash slip needs a photo.",
+  "purSectionQueue": "Payment queue",
+  "purSectionMissing": "GST bills missing",
+  "purSectionOrders": "Orders",
+  "purSectionPayments": "Vendor payments",
+  "purFilterUnbilled": "Unbilled",
+  "purFilterAll": "All",
+  "purRecordBill": "Record bill",
+  "purAddBill": "Add bill",
+  "purPay": "Pay",
+  "purDue": "Due {date}",
+  "@purDue": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "purOverdue": "{days} days overdue",
+  "@purOverdue": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "purVariance": "Qty differs",
+  "purBilled": "Billed",
+  "purNothingToPay": "Nothing to pay.",
+  "purNothing": "Nothing here.",
+  "purDeliveredOn": "Delivered {date}",
+  "@purDeliveredOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "billTitle": "Purchase bill",
+  "billNo": "Bill number",
+  "billDate": "Bill date",
+  "billTypeGst": "GST bill",
+  "billTypeNonGst": "Non-GST bill",
+  "billVendor": "Vendor",
+  "billLineDesc": "Item",
+  "billLineQty": "Qty",
+  "billLineRate": "Rate (₹)",
+  "billLineGst": "GST %",
+  "billRateDiffers": "Rate differs from PO",
+  "billAddLine": "Add line",
+  "billTotal": "Total {amount}",
+  "@billTotal": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "billPhotos": "Add bill photo",
+  "payVendorTitle": "Pay vendor",
+  "payAmountLabel": "Amount (₹)",
+  "payAgainstBills": "Against bills",
+  "payNoteLabel": "Note",
+  "payAdvanceRest": "{amount} goes as an advance",
+  "@payAdvanceRest": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "payPaidOn": "Paid on",
+  "vendorsAdd": "Add vendor",
+  "ageNotDue": "Not due",
+  "age1to30": "1–30",
+  "age31to60": "31–60",
+  "age61to90": "61–90",
+  "age90plus": "90+",
+  "ageAdvance": "Advance",
+  "ageOutstanding": "Outstanding",
+  "vendorTitle": "Vendor",
+  "vendorContact": "Contact person",
+  "vendorEmail": "Email",
+  "vendorAddress": "Address",
+  "vendorCredit": "Credit days",
+  "vendorRating": "Rating",
+  "vendorNotes": "Notes",
+  "vendorBank": "Bank details",
+  "vendorBankName": "Bank",
+  "vendorAccount": "Account number",
+  "vendorIfsc": "IFSC",
+  "vendorUpi": "UPI ID",
+  "vendorLedger": "Ledger",
+  "vendorSettle": "Settle up to today",
+  "vendorSettled": "Settled up to today.",
+  "ledgerTitle": "Ledger · {name}",
+  "@ledgerTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "ledgerFrom": "From",
+  "ledgerTo": "To",
+  "ledgerPdf": "PDF",
+  "ledgerExcel": "Excel",
+  "ledgerEmpty": "No entries in this period.",
+  "billNoProject": "No project (store or office)",
+  "vendorAddFile": "Add document"
 }

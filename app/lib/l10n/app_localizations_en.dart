@@ -1440,7 +1440,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get vendorNew => 'New vendor';
 
   @override
-  String get vendorName => 'Vendor name';
+  String get vendorName => 'Name';
 
   @override
   String get requestDeliverHelp =>
@@ -1816,7 +1816,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get vendorsTitle => 'Vendors';
 
   @override
-  String get vendorsEmpty => 'No vendors yet.';
+  String get vendorsEmpty => 'No vendor balances.';
 
   @override
   String get vendorEdit => 'Edit vendor';
@@ -2521,4 +2521,305 @@ class AppLocalizationsEn extends AppLocalizations {
   String invReceivedFrom(String name, String amount) {
     return 'Received from $name the sum of $amount';
   }
+
+  @override
+  String get navMoney => 'Money';
+
+  @override
+  String get moneyTabExpenses => 'Expenses';
+
+  @override
+  String get moneyTabPurchases => 'Purchases';
+
+  @override
+  String get moneyTabVendors => 'Vendors';
+
+  @override
+  String get moneyTabInvoices => 'Invoices';
+
+  @override
+  String get expFilterMine => 'Mine';
+
+  @override
+  String get expFilterToApprove => 'To approve';
+
+  @override
+  String get expFilterAll => 'All';
+
+  @override
+  String get expAdd => 'Add expense';
+
+  @override
+  String get expEmpty => 'No expenses yet.';
+
+  @override
+  String expPettyBalance(String amount) {
+    return 'Petty cash in hand: $amount';
+  }
+
+  @override
+  String get expStatusSubmitted => 'Submitted';
+
+  @override
+  String get expStatusApproved => 'Approved';
+
+  @override
+  String get expStatusRejected => 'Rejected';
+
+  @override
+  String get expOverBudget => 'Over budget';
+
+  @override
+  String get expOverCap => 'Over cap';
+
+  @override
+  String get expTitle => 'Expense';
+
+  @override
+  String get expProject => 'Project';
+
+  @override
+  String get expHead => 'Cost head';
+
+  @override
+  String get expAmount => 'Amount (₹)';
+
+  @override
+  String get expDate => 'Date';
+
+  @override
+  String get expDescription => 'What was it for?';
+
+  @override
+  String get expVendor => 'Vendor (optional)';
+
+  @override
+  String get expNoVendor => 'No vendor';
+
+  @override
+  String get expPetty => 'Paid from petty cash';
+
+  @override
+  String get expPhotos => 'Add slip photos';
+
+  @override
+  String expPhotoCount(int count) {
+    return '$count photos';
+  }
+
+  @override
+  String get expPhotoNeeded => 'A petty-cash slip needs a photo.';
+
+  @override
+  String get purSectionQueue => 'Payment queue';
+
+  @override
+  String get purSectionMissing => 'GST bills missing';
+
+  @override
+  String get purSectionOrders => 'Orders';
+
+  @override
+  String get purSectionPayments => 'Vendor payments';
+
+  @override
+  String get purFilterUnbilled => 'Unbilled';
+
+  @override
+  String get purFilterAll => 'All';
+
+  @override
+  String get purRecordBill => 'Record bill';
+
+  @override
+  String get purAddBill => 'Add bill';
+
+  @override
+  String get purPay => 'Pay';
+
+  @override
+  String purDue(String date) {
+    return 'Due $date';
+  }
+
+  @override
+  String purOverdue(int days) {
+    return '$days days overdue';
+  }
+
+  @override
+  String get purVariance => 'Qty differs';
+
+  @override
+  String get purBilled => 'Billed';
+
+  @override
+  String get purNothingToPay => 'Nothing to pay.';
+
+  @override
+  String get purNothing => 'Nothing here.';
+
+  @override
+  String purDeliveredOn(String date) {
+    return 'Delivered $date';
+  }
+
+  @override
+  String get billTitle => 'Purchase bill';
+
+  @override
+  String get billNo => 'Bill number';
+
+  @override
+  String get billDate => 'Bill date';
+
+  @override
+  String get billTypeGst => 'GST bill';
+
+  @override
+  String get billTypeNonGst => 'Non-GST bill';
+
+  @override
+  String get billVendor => 'Vendor';
+
+  @override
+  String get billLineDesc => 'Item';
+
+  @override
+  String get billLineQty => 'Qty';
+
+  @override
+  String get billLineRate => 'Rate (₹)';
+
+  @override
+  String get billLineGst => 'GST %';
+
+  @override
+  String get billRateDiffers => 'Rate differs from PO';
+
+  @override
+  String get billAddLine => 'Add line';
+
+  @override
+  String billTotal(String amount) {
+    return 'Total $amount';
+  }
+
+  @override
+  String get billPhotos => 'Add bill photo';
+
+  @override
+  String get payVendorTitle => 'Pay vendor';
+
+  @override
+  String get payAmountLabel => 'Amount (₹)';
+
+  @override
+  String get payAgainstBills => 'Against bills';
+
+  @override
+  String get payNoteLabel => 'Note';
+
+  @override
+  String payAdvanceRest(String amount) {
+    return '$amount goes as an advance';
+  }
+
+  @override
+  String get payPaidOn => 'Paid on';
+
+  @override
+  String get vendorsAdd => 'Add vendor';
+
+  @override
+  String get ageNotDue => 'Not due';
+
+  @override
+  String get age1to30 => '1–30';
+
+  @override
+  String get age31to60 => '31–60';
+
+  @override
+  String get age61to90 => '61–90';
+
+  @override
+  String get age90plus => '90+';
+
+  @override
+  String get ageAdvance => 'Advance';
+
+  @override
+  String get ageOutstanding => 'Outstanding';
+
+  @override
+  String get vendorTitle => 'Vendor';
+
+  @override
+  String get vendorContact => 'Contact person';
+
+  @override
+  String get vendorEmail => 'Email';
+
+  @override
+  String get vendorAddress => 'Address';
+
+  @override
+  String get vendorCredit => 'Credit days';
+
+  @override
+  String get vendorRating => 'Rating';
+
+  @override
+  String get vendorNotes => 'Notes';
+
+  @override
+  String get vendorBank => 'Bank details';
+
+  @override
+  String get vendorBankName => 'Bank';
+
+  @override
+  String get vendorAccount => 'Account number';
+
+  @override
+  String get vendorIfsc => 'IFSC';
+
+  @override
+  String get vendorUpi => 'UPI ID';
+
+  @override
+  String get vendorLedger => 'Ledger';
+
+  @override
+  String get vendorSettle => 'Settle up to today';
+
+  @override
+  String get vendorSettled => 'Settled up to today.';
+
+  @override
+  String ledgerTitle(String name) {
+    return 'Ledger · $name';
+  }
+
+  @override
+  String get ledgerFrom => 'From';
+
+  @override
+  String get ledgerTo => 'To';
+
+  @override
+  String get ledgerPdf => 'PDF';
+
+  @override
+  String get ledgerExcel => 'Excel';
+
+  @override
+  String get ledgerEmpty => 'No entries in this period.';
+
+  @override
+  String get billNoProject => 'No project (store or office)';
+
+  @override
+  String get vendorAddFile => 'Add document';
 }

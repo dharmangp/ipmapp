@@ -2545,7 +2545,7 @@ abstract class AppLocalizations {
   /// No description provided for @vendorName.
   ///
   /// In en, this message translates to:
-  /// **'Vendor name'**
+  /// **'Name'**
   String get vendorName;
 
   /// No description provided for @requestDeliverHelp.
@@ -3169,7 +3169,7 @@ abstract class AppLocalizations {
   /// No description provided for @vendorsEmpty.
   ///
   /// In en, this message translates to:
-  /// **'No vendors yet.'**
+  /// **'No vendor balances.'**
   String get vendorsEmpty;
 
   /// No description provided for @vendorEdit.
@@ -4359,6 +4359,576 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Received from {name} the sum of {amount}'**
   String invReceivedFrom(String name, String amount);
+
+  /// No description provided for @navMoney.
+  ///
+  /// In en, this message translates to:
+  /// **'Money'**
+  String get navMoney;
+
+  /// No description provided for @moneyTabExpenses.
+  ///
+  /// In en, this message translates to:
+  /// **'Expenses'**
+  String get moneyTabExpenses;
+
+  /// No description provided for @moneyTabPurchases.
+  ///
+  /// In en, this message translates to:
+  /// **'Purchases'**
+  String get moneyTabPurchases;
+
+  /// No description provided for @moneyTabVendors.
+  ///
+  /// In en, this message translates to:
+  /// **'Vendors'**
+  String get moneyTabVendors;
+
+  /// No description provided for @moneyTabInvoices.
+  ///
+  /// In en, this message translates to:
+  /// **'Invoices'**
+  String get moneyTabInvoices;
+
+  /// No description provided for @expFilterMine.
+  ///
+  /// In en, this message translates to:
+  /// **'Mine'**
+  String get expFilterMine;
+
+  /// No description provided for @expFilterToApprove.
+  ///
+  /// In en, this message translates to:
+  /// **'To approve'**
+  String get expFilterToApprove;
+
+  /// No description provided for @expFilterAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get expFilterAll;
+
+  /// No description provided for @expAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add expense'**
+  String get expAdd;
+
+  /// No description provided for @expEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No expenses yet.'**
+  String get expEmpty;
+
+  /// No description provided for @expPettyBalance.
+  ///
+  /// In en, this message translates to:
+  /// **'Petty cash in hand: {amount}'**
+  String expPettyBalance(String amount);
+
+  /// No description provided for @expStatusSubmitted.
+  ///
+  /// In en, this message translates to:
+  /// **'Submitted'**
+  String get expStatusSubmitted;
+
+  /// No description provided for @expStatusApproved.
+  ///
+  /// In en, this message translates to:
+  /// **'Approved'**
+  String get expStatusApproved;
+
+  /// No description provided for @expStatusRejected.
+  ///
+  /// In en, this message translates to:
+  /// **'Rejected'**
+  String get expStatusRejected;
+
+  /// No description provided for @expOverBudget.
+  ///
+  /// In en, this message translates to:
+  /// **'Over budget'**
+  String get expOverBudget;
+
+  /// No description provided for @expOverCap.
+  ///
+  /// In en, this message translates to:
+  /// **'Over cap'**
+  String get expOverCap;
+
+  /// No description provided for @expTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Expense'**
+  String get expTitle;
+
+  /// No description provided for @expProject.
+  ///
+  /// In en, this message translates to:
+  /// **'Project'**
+  String get expProject;
+
+  /// No description provided for @expHead.
+  ///
+  /// In en, this message translates to:
+  /// **'Cost head'**
+  String get expHead;
+
+  /// No description provided for @expAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount (₹)'**
+  String get expAmount;
+
+  /// No description provided for @expDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Date'**
+  String get expDate;
+
+  /// No description provided for @expDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'What was it for?'**
+  String get expDescription;
+
+  /// No description provided for @expVendor.
+  ///
+  /// In en, this message translates to:
+  /// **'Vendor (optional)'**
+  String get expVendor;
+
+  /// No description provided for @expNoVendor.
+  ///
+  /// In en, this message translates to:
+  /// **'No vendor'**
+  String get expNoVendor;
+
+  /// No description provided for @expPetty.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid from petty cash'**
+  String get expPetty;
+
+  /// No description provided for @expPhotos.
+  ///
+  /// In en, this message translates to:
+  /// **'Add slip photos'**
+  String get expPhotos;
+
+  /// No description provided for @expPhotoCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} photos'**
+  String expPhotoCount(int count);
+
+  /// No description provided for @expPhotoNeeded.
+  ///
+  /// In en, this message translates to:
+  /// **'A petty-cash slip needs a photo.'**
+  String get expPhotoNeeded;
+
+  /// No description provided for @purSectionQueue.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment queue'**
+  String get purSectionQueue;
+
+  /// No description provided for @purSectionMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'GST bills missing'**
+  String get purSectionMissing;
+
+  /// No description provided for @purSectionOrders.
+  ///
+  /// In en, this message translates to:
+  /// **'Orders'**
+  String get purSectionOrders;
+
+  /// No description provided for @purSectionPayments.
+  ///
+  /// In en, this message translates to:
+  /// **'Vendor payments'**
+  String get purSectionPayments;
+
+  /// No description provided for @purFilterUnbilled.
+  ///
+  /// In en, this message translates to:
+  /// **'Unbilled'**
+  String get purFilterUnbilled;
+
+  /// No description provided for @purFilterAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get purFilterAll;
+
+  /// No description provided for @purRecordBill.
+  ///
+  /// In en, this message translates to:
+  /// **'Record bill'**
+  String get purRecordBill;
+
+  /// No description provided for @purAddBill.
+  ///
+  /// In en, this message translates to:
+  /// **'Add bill'**
+  String get purAddBill;
+
+  /// No description provided for @purPay.
+  ///
+  /// In en, this message translates to:
+  /// **'Pay'**
+  String get purPay;
+
+  /// No description provided for @purDue.
+  ///
+  /// In en, this message translates to:
+  /// **'Due {date}'**
+  String purDue(String date);
+
+  /// No description provided for @purOverdue.
+  ///
+  /// In en, this message translates to:
+  /// **'{days} days overdue'**
+  String purOverdue(int days);
+
+  /// No description provided for @purVariance.
+  ///
+  /// In en, this message translates to:
+  /// **'Qty differs'**
+  String get purVariance;
+
+  /// No description provided for @purBilled.
+  ///
+  /// In en, this message translates to:
+  /// **'Billed'**
+  String get purBilled;
+
+  /// No description provided for @purNothingToPay.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing to pay.'**
+  String get purNothingToPay;
+
+  /// No description provided for @purNothing.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing here.'**
+  String get purNothing;
+
+  /// No description provided for @purDeliveredOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Delivered {date}'**
+  String purDeliveredOn(String date);
+
+  /// No description provided for @billTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Purchase bill'**
+  String get billTitle;
+
+  /// No description provided for @billNo.
+  ///
+  /// In en, this message translates to:
+  /// **'Bill number'**
+  String get billNo;
+
+  /// No description provided for @billDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Bill date'**
+  String get billDate;
+
+  /// No description provided for @billTypeGst.
+  ///
+  /// In en, this message translates to:
+  /// **'GST bill'**
+  String get billTypeGst;
+
+  /// No description provided for @billTypeNonGst.
+  ///
+  /// In en, this message translates to:
+  /// **'Non-GST bill'**
+  String get billTypeNonGst;
+
+  /// No description provided for @billVendor.
+  ///
+  /// In en, this message translates to:
+  /// **'Vendor'**
+  String get billVendor;
+
+  /// No description provided for @billLineDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Item'**
+  String get billLineDesc;
+
+  /// No description provided for @billLineQty.
+  ///
+  /// In en, this message translates to:
+  /// **'Qty'**
+  String get billLineQty;
+
+  /// No description provided for @billLineRate.
+  ///
+  /// In en, this message translates to:
+  /// **'Rate (₹)'**
+  String get billLineRate;
+
+  /// No description provided for @billLineGst.
+  ///
+  /// In en, this message translates to:
+  /// **'GST %'**
+  String get billLineGst;
+
+  /// No description provided for @billRateDiffers.
+  ///
+  /// In en, this message translates to:
+  /// **'Rate differs from PO'**
+  String get billRateDiffers;
+
+  /// No description provided for @billAddLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Add line'**
+  String get billAddLine;
+
+  /// No description provided for @billTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Total {amount}'**
+  String billTotal(String amount);
+
+  /// No description provided for @billPhotos.
+  ///
+  /// In en, this message translates to:
+  /// **'Add bill photo'**
+  String get billPhotos;
+
+  /// No description provided for @payVendorTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Pay vendor'**
+  String get payVendorTitle;
+
+  /// No description provided for @payAmountLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount (₹)'**
+  String get payAmountLabel;
+
+  /// No description provided for @payAgainstBills.
+  ///
+  /// In en, this message translates to:
+  /// **'Against bills'**
+  String get payAgainstBills;
+
+  /// No description provided for @payNoteLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Note'**
+  String get payNoteLabel;
+
+  /// No description provided for @payAdvanceRest.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} goes as an advance'**
+  String payAdvanceRest(String amount);
+
+  /// No description provided for @payPaidOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid on'**
+  String get payPaidOn;
+
+  /// No description provided for @vendorsAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add vendor'**
+  String get vendorsAdd;
+
+  /// No description provided for @ageNotDue.
+  ///
+  /// In en, this message translates to:
+  /// **'Not due'**
+  String get ageNotDue;
+
+  /// No description provided for @age1to30.
+  ///
+  /// In en, this message translates to:
+  /// **'1–30'**
+  String get age1to30;
+
+  /// No description provided for @age31to60.
+  ///
+  /// In en, this message translates to:
+  /// **'31–60'**
+  String get age31to60;
+
+  /// No description provided for @age61to90.
+  ///
+  /// In en, this message translates to:
+  /// **'61–90'**
+  String get age61to90;
+
+  /// No description provided for @age90plus.
+  ///
+  /// In en, this message translates to:
+  /// **'90+'**
+  String get age90plus;
+
+  /// No description provided for @ageAdvance.
+  ///
+  /// In en, this message translates to:
+  /// **'Advance'**
+  String get ageAdvance;
+
+  /// No description provided for @ageOutstanding.
+  ///
+  /// In en, this message translates to:
+  /// **'Outstanding'**
+  String get ageOutstanding;
+
+  /// No description provided for @vendorTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Vendor'**
+  String get vendorTitle;
+
+  /// No description provided for @vendorContact.
+  ///
+  /// In en, this message translates to:
+  /// **'Contact person'**
+  String get vendorContact;
+
+  /// No description provided for @vendorEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Email'**
+  String get vendorEmail;
+
+  /// No description provided for @vendorAddress.
+  ///
+  /// In en, this message translates to:
+  /// **'Address'**
+  String get vendorAddress;
+
+  /// No description provided for @vendorCredit.
+  ///
+  /// In en, this message translates to:
+  /// **'Credit days'**
+  String get vendorCredit;
+
+  /// No description provided for @vendorRating.
+  ///
+  /// In en, this message translates to:
+  /// **'Rating'**
+  String get vendorRating;
+
+  /// No description provided for @vendorNotes.
+  ///
+  /// In en, this message translates to:
+  /// **'Notes'**
+  String get vendorNotes;
+
+  /// No description provided for @vendorBank.
+  ///
+  /// In en, this message translates to:
+  /// **'Bank details'**
+  String get vendorBank;
+
+  /// No description provided for @vendorBankName.
+  ///
+  /// In en, this message translates to:
+  /// **'Bank'**
+  String get vendorBankName;
+
+  /// No description provided for @vendorAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Account number'**
+  String get vendorAccount;
+
+  /// No description provided for @vendorIfsc.
+  ///
+  /// In en, this message translates to:
+  /// **'IFSC'**
+  String get vendorIfsc;
+
+  /// No description provided for @vendorUpi.
+  ///
+  /// In en, this message translates to:
+  /// **'UPI ID'**
+  String get vendorUpi;
+
+  /// No description provided for @vendorLedger.
+  ///
+  /// In en, this message translates to:
+  /// **'Ledger'**
+  String get vendorLedger;
+
+  /// No description provided for @vendorSettle.
+  ///
+  /// In en, this message translates to:
+  /// **'Settle up to today'**
+  String get vendorSettle;
+
+  /// No description provided for @vendorSettled.
+  ///
+  /// In en, this message translates to:
+  /// **'Settled up to today.'**
+  String get vendorSettled;
+
+  /// No description provided for @ledgerTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Ledger · {name}'**
+  String ledgerTitle(String name);
+
+  /// No description provided for @ledgerFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'From'**
+  String get ledgerFrom;
+
+  /// No description provided for @ledgerTo.
+  ///
+  /// In en, this message translates to:
+  /// **'To'**
+  String get ledgerTo;
+
+  /// No description provided for @ledgerPdf.
+  ///
+  /// In en, this message translates to:
+  /// **'PDF'**
+  String get ledgerPdf;
+
+  /// No description provided for @ledgerExcel.
+  ///
+  /// In en, this message translates to:
+  /// **'Excel'**
+  String get ledgerExcel;
+
+  /// No description provided for @ledgerEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No entries in this period.'**
+  String get ledgerEmpty;
+
+  /// No description provided for @billNoProject.
+  ///
+  /// In en, this message translates to:
+  /// **'No project (store or office)'**
+  String get billNoProject;
+
+  /// No description provided for @vendorAddFile.
+  ///
+  /// In en, this message translates to:
+  /// **'Add document'**
+  String get vendorAddFile;
 }
 
 class _AppLocalizationsDelegate

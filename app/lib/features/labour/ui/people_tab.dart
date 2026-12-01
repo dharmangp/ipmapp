@@ -1,4 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../core/money/money.dart';
@@ -162,15 +163,8 @@ class _PersonSheet extends ConsumerWidget {
             ),
             OutlinedButton(
               key: const Key('person.ledger'),
-              onPressed: () => runMaterialsAction(context, () async {
-                final payments = [
-                  for (final p in await ref.read(labourRepositoryProvider).listPayments(firmId, 'all'))
-                    if (p.workerId == person.id || p.contractorId == person.id) p,
-                ];
-                final b = await ref.read(balanceProvider((_worker, _contractor)).future);
-                final bytes = await ledgerPdf(l10n, person.name, payments, b.earned);
-                return ref.read(pickersProvider).saveFile('Ledger ${person.name}.pdf', bytes, 'application/pdf');
-              }),
+              onPressed: () => context.push(
+                  '/ledger/${_worker != null ? 'worker' : 'contractor'}/${person.id}?name=${Uri.encodeQueryComponent(person.name)}'),
               child: Text(l10n.peopleLedgerPdf),
             ),
             OutlinedButton(

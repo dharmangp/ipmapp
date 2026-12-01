@@ -2,6 +2,7 @@ import 'dart:typed_data';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
+import 'package:uuid/uuid.dart';
 
 import '../../../core/supabase/supabase_providers.dart';
 import '../../firm/data/firm_repository.dart' show guarded;
@@ -31,6 +32,10 @@ abstract interface class AccountsRepository {
   Future<String> upsertVendor(String firmId, Map<String, dynamic> vendor);
   Future<VendorBank?> getVendorBank(String vendorId);
   Future<void> setVendorBank(String vendorId, VendorBank bank);
+  Future<List<({String name, String path})>> vendorFiles(String vendorId);
+
+  /// Uploads to `{firm}/vendors/{vendor}/{uuid}.{ext}` and records it.
+  Future<void> addVendorDocument(String firmId, String vendorId, String name, Uint8List bytes, String? mime);
 
   // Expenses and petty cash
   Future<String> recordExpense(Map<String, dynamic> expense);
@@ -158,6 +163,21 @@ class SupabaseAccountsRepository implements AccountsRepository {
   @override
   Future<void> setVendorBank(String vendorId, VendorBank bank) =>
       _rpc('set_vendor_bank', {'p_vendor': vendorId, 'p': bank.toJson()});
+
+  @override
+  Future<List<({String name, String path})>> vendorFiles(String vendorId) => guarded(() async {
+        final rows = await _client.from('vendor_files').select('name, path').eq('vendor_id', vendorId).order('created_at', ascending: true);
+        return [for (final r in rows) (name: r['name'] as String, path: r['path'] as String)];
+      });
+
+  @override
+  Future<void> addVendorDocument(String firmId, String vendorId, String name, Uint8List bytes, String? mime) => guarded(() async {
+        final dot = name.lastIndexOf('.');
+        final ext = dot < 0 ? 'bin' : name.substring(dot + 1).toLowerCase();
+        final path = '$firmId/vendors/$vendorId/${const Uuid().v4()}.$ext';
+        await _upload(projectFilesBucket, path, bytes, mime ?? 'application/octet-stream');
+        await _client.rpc('add_vendor_file', params: {'p_vendor': vendorId, 'p_path': path, 'p_name': name, 'p_mime': mime});
+      });
 
   @override
   Future<String> recordExpense(Map<String, dynamic> expense) => _rpc('record_expense', {'p': expense});

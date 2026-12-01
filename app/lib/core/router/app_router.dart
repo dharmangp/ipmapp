@@ -12,6 +12,8 @@ import '../../features/firm/ui/create_firm_page.dart';
 import '../../features/firm/ui/select_firm_page.dart';
 import '../../features/firm/ui/splash_page.dart';
 import '../../features/home/ui/home_page.dart';
+import '../../features/accounts/ui/ledger_page.dart';
+import '../../features/accounts/ui/money_hub_page.dart';
 import '../../features/labour/ui/labour_hub_page.dart';
 import '../../features/labour/ui/my_attendance_page.dart';
 import '../../features/materials/ui/materials_hub_page.dart';
@@ -64,6 +66,11 @@ List<RouteBase> shellRoutes() => [
       ),
       GoRoute(path: '/me/attendance', builder: (_, _) => const MyAttendancePage()),
       GoRoute(path: '/labour', builder: (_, s) => LabourHubPage(tab: LabourHubPage.tabFrom(s.uri.queryParameters['tab']))),
+      GoRoute(path: '/money', builder: (_, s) => MoneyHubPage(tab: MoneyHubPage.tabFrom(s.uri.queryParameters['tab']))),
+      GoRoute(
+        path: '/ledger/:kind/:id',
+        builder: (_, s) => LedgerPage(kind: s.pathParameters['kind']!, id: s.pathParameters['id']!, name: s.uri.queryParameters['name']),
+      ),
       GoRoute(path: '/team', builder: (_, _) => const TeamPage()),
       GoRoute(path: '/team/permissions', builder: (_, _) => const _ActiveFirmPermissions()),
       GoRoute(path: '/owner', builder: (_, _) => const OwnerFirmsPage()),

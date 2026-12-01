@@ -1,5 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/supabase/supabase_providers.dart';
+import '../../firm/state/session_controller.dart';
 import '../data/accounts_repository.dart';
 import '../models/accounts.dart';
 
@@ -73,3 +75,13 @@ void refreshMoney(WidgetRef ref) {
   ref.invalidate(ledgerProvider);
   ref.invalidate(moneyAlertsProvider);
 }
+
+/// The signed-in user's id, or null (no session, or in tests without Supabase).
+final currentUserIdProvider = Provider<String?>((ref) {
+  ref.watch(signedInScopeProvider);
+  try {
+    return ref.watch(supabaseClientProvider).auth.currentUser?.id;
+  } catch (_) {
+    return null;
+  }
+});
