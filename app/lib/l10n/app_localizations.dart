@@ -7467,6 +7467,294 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{title} · {days, plural, =1{1 day} other{{days} days}} overdue'**
   String approvalOverdueRow(String title, int days);
+
+  /// No description provided for @portalTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your project'**
+  String get portalTitle;
+
+  /// No description provided for @portalWelcome.
+  ///
+  /// In en, this message translates to:
+  /// **'Your projects'**
+  String get portalWelcome;
+
+  /// No description provided for @portalNoProjects.
+  ///
+  /// In en, this message translates to:
+  /// **'No projects are shared with you yet.'**
+  String get portalNoProjects;
+
+  /// No description provided for @portalNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next: {activity}'**
+  String portalNext(String activity);
+
+  /// No description provided for @portalNextOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Next: {activity} · {date}'**
+  String portalNextOn(String activity, String date);
+
+  /// No description provided for @portalPendingApprovals.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 approval waiting for you} other{{count} approvals waiting for you}}'**
+  String portalPendingApprovals(int count);
+
+  /// No description provided for @portalTabProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'Progress'**
+  String get portalTabProgress;
+
+  /// No description provided for @portalTabPhotos.
+  ///
+  /// In en, this message translates to:
+  /// **'Photos'**
+  String get portalTabPhotos;
+
+  /// No description provided for @portalTabReports.
+  ///
+  /// In en, this message translates to:
+  /// **'Reports'**
+  String get portalTabReports;
+
+  /// No description provided for @portalTabMoney.
+  ///
+  /// In en, this message translates to:
+  /// **'Payments'**
+  String get portalTabMoney;
+
+  /// No description provided for @portalTabChanges.
+  ///
+  /// In en, this message translates to:
+  /// **'Changes'**
+  String get portalTabChanges;
+
+  /// No description provided for @portalTabApprovals.
+  ///
+  /// In en, this message translates to:
+  /// **'Approvals'**
+  String get portalTabApprovals;
+
+  /// No description provided for @portalTabHandover.
+  ///
+  /// In en, this message translates to:
+  /// **'Handover'**
+  String get portalTabHandover;
+
+  /// No description provided for @portalTabComments.
+  ///
+  /// In en, this message translates to:
+  /// **'Comments'**
+  String get portalTabComments;
+
+  /// No description provided for @portalComplete.
+  ///
+  /// In en, this message translates to:
+  /// **'{pct} % complete'**
+  String portalComplete(int pct);
+
+  /// No description provided for @portalUpcoming.
+  ///
+  /// In en, this message translates to:
+  /// **'Coming up'**
+  String get portalUpcoming;
+
+  /// No description provided for @portalNoPhotos.
+  ///
+  /// In en, this message translates to:
+  /// **'No photos yet.'**
+  String get portalNoPhotos;
+
+  /// No description provided for @portalNoReports.
+  ///
+  /// In en, this message translates to:
+  /// **'No reports shared yet.'**
+  String get portalNoReports;
+
+  /// No description provided for @portalBalanceDue.
+  ///
+  /// In en, this message translates to:
+  /// **'Balance due {amount}'**
+  String portalBalanceDue(String amount);
+
+  /// No description provided for @portalInvoices.
+  ///
+  /// In en, this message translates to:
+  /// **'Invoices'**
+  String get portalInvoices;
+
+  /// No description provided for @portalNoInvoices.
+  ///
+  /// In en, this message translates to:
+  /// **'No invoices yet.'**
+  String get portalNoInvoices;
+
+  /// No description provided for @portalInvoiceBalance.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} due'**
+  String portalInvoiceBalance(String amount);
+
+  /// No description provided for @portalPayments.
+  ///
+  /// In en, this message translates to:
+  /// **'Payments received'**
+  String get portalPayments;
+
+  /// No description provided for @portalNoPayments.
+  ///
+  /// In en, this message translates to:
+  /// **'No payments recorded yet.'**
+  String get portalNoPayments;
+
+  /// No description provided for @portalNoChanges.
+  ///
+  /// In en, this message translates to:
+  /// **'No changes so far.'**
+  String get portalNoChanges;
+
+  /// No description provided for @portalApprove.
+  ///
+  /// In en, this message translates to:
+  /// **'Approve'**
+  String get portalApprove;
+
+  /// No description provided for @portalReject.
+  ///
+  /// In en, this message translates to:
+  /// **'Reject'**
+  String get portalReject;
+
+  /// No description provided for @portalApproved.
+  ///
+  /// In en, this message translates to:
+  /// **'Approved'**
+  String get portalApproved;
+
+  /// No description provided for @portalRejected.
+  ///
+  /// In en, this message translates to:
+  /// **'Rejected'**
+  String get portalRejected;
+
+  /// No description provided for @portalRejectChange.
+  ///
+  /// In en, this message translates to:
+  /// **'Reject this change?'**
+  String get portalRejectChange;
+
+  /// No description provided for @portalReason.
+  ///
+  /// In en, this message translates to:
+  /// **'Tell the team why'**
+  String get portalReason;
+
+  /// No description provided for @portalNoApprovals.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing to approve.'**
+  String get portalNoApprovals;
+
+  /// No description provided for @portalSnagList.
+  ///
+  /// In en, this message translates to:
+  /// **'Snag list'**
+  String get portalSnagList;
+
+  /// No description provided for @portalNoSnags.
+  ///
+  /// In en, this message translates to:
+  /// **'No snags listed.'**
+  String get portalNoSnags;
+
+  /// No description provided for @portalSnagSignoff.
+  ///
+  /// In en, this message translates to:
+  /// **'Snag list sign-off'**
+  String get portalSnagSignoff;
+
+  /// No description provided for @portalHandoverSignoff.
+  ///
+  /// In en, this message translates to:
+  /// **'Final handover sign-off'**
+  String get portalHandoverSignoff;
+
+  /// No description provided for @portalSnagsOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Snags still open'**
+  String get portalSnagsOpen;
+
+  /// No description provided for @portalSignedOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Signed off'**
+  String get portalSignedOff;
+
+  /// No description provided for @portalNotSignedOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Not signed off'**
+  String get portalNotSignedOff;
+
+  /// No description provided for @portalAccept.
+  ///
+  /// In en, this message translates to:
+  /// **'Accept'**
+  String get portalAccept;
+
+  /// No description provided for @portalNotYet.
+  ///
+  /// In en, this message translates to:
+  /// **'Not yet'**
+  String get portalNotYet;
+
+  /// No description provided for @portalWhatsMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'What is missing?'**
+  String get portalWhatsMissing;
+
+  /// No description provided for @portalNoComments.
+  ///
+  /// In en, this message translates to:
+  /// **'No comments yet.'**
+  String get portalNoComments;
+
+  /// No description provided for @portalCommentHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Write to the team'**
+  String get portalCommentHint;
+
+  /// No description provided for @portalSend.
+  ///
+  /// In en, this message translates to:
+  /// **'Send'**
+  String get portalSend;
+
+  /// No description provided for @portalApproveOption.
+  ///
+  /// In en, this message translates to:
+  /// **'Approve this option'**
+  String get portalApproveOption;
+
+  /// No description provided for @portalAskChanges.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask for changes'**
+  String get portalAskChanges;
+
+  /// No description provided for @portalWaitingForDesigner.
+  ///
+  /// In en, this message translates to:
+  /// **'Your answer is with the designer; a new revision will come here.'**
+  String get portalWaitingForDesigner;
 }
 
 class _AppLocalizationsDelegate

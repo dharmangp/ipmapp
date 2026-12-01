@@ -17,6 +17,8 @@ import '../../projects/state/projects_providers.dart';
 import '../../team/state/team_providers.dart';
 import '../../projects/ui/project_labels.dart';
 import '../../approvals/state/approvals_providers.dart';
+import '../../firm/models/app_role.dart';
+import '../../portal/ui/portal_home.dart';
 import 'dashboard_sections.dart';
 
 /// Stage 1 home: firm status, and shortcuts to Team and the owner console.
@@ -29,6 +31,8 @@ class HomePage extends ConsumerWidget {
     final session = ref.watch(sessionControllerProvider);
     final firm = session.activeFirm;
     if (firm == null) return const SizedBox.shrink();
+    // A client sees the portal instead of the firm's Home.
+    if (firm.roles.isNotEmpty && firm.roles.every((r) => r == AppRole.client)) return const PortalHome();
     final status = ref.watch(firmStatusSummaryProvider(firm.id));
     final projects = ([...?ref.watch(projectsListProvider(firm.id)).value?.where((p) => p.status.usesSlot)]
           ..sort((a, b) => b.health.index.compareTo(a.health.index)))

@@ -4335,4 +4335,167 @@ class AppLocalizationsEn extends AppLocalizations {
     );
     return '$title · $_temp0 overdue';
   }
+
+  @override
+  String get portalTitle => 'Your project';
+
+  @override
+  String get portalWelcome => 'Your projects';
+
+  @override
+  String get portalNoProjects => 'No projects are shared with you yet.';
+
+  @override
+  String portalNext(String activity) {
+    return 'Next: $activity';
+  }
+
+  @override
+  String portalNextOn(String activity, String date) {
+    return 'Next: $activity · $date';
+  }
+
+  @override
+  String portalPendingApprovals(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count approvals waiting for you',
+      one: '1 approval waiting for you',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get portalTabProgress => 'Progress';
+
+  @override
+  String get portalTabPhotos => 'Photos';
+
+  @override
+  String get portalTabReports => 'Reports';
+
+  @override
+  String get portalTabMoney => 'Payments';
+
+  @override
+  String get portalTabChanges => 'Changes';
+
+  @override
+  String get portalTabApprovals => 'Approvals';
+
+  @override
+  String get portalTabHandover => 'Handover';
+
+  @override
+  String get portalTabComments => 'Comments';
+
+  @override
+  String portalComplete(int pct) {
+    return '$pct % complete';
+  }
+
+  @override
+  String get portalUpcoming => 'Coming up';
+
+  @override
+  String get portalNoPhotos => 'No photos yet.';
+
+  @override
+  String get portalNoReports => 'No reports shared yet.';
+
+  @override
+  String portalBalanceDue(String amount) {
+    return 'Balance due $amount';
+  }
+
+  @override
+  String get portalInvoices => 'Invoices';
+
+  @override
+  String get portalNoInvoices => 'No invoices yet.';
+
+  @override
+  String portalInvoiceBalance(String amount) {
+    return '$amount due';
+  }
+
+  @override
+  String get portalPayments => 'Payments received';
+
+  @override
+  String get portalNoPayments => 'No payments recorded yet.';
+
+  @override
+  String get portalNoChanges => 'No changes so far.';
+
+  @override
+  String get portalApprove => 'Approve';
+
+  @override
+  String get portalReject => 'Reject';
+
+  @override
+  String get portalApproved => 'Approved';
+
+  @override
+  String get portalRejected => 'Rejected';
+
+  @override
+  String get portalRejectChange => 'Reject this change?';
+
+  @override
+  String get portalReason => 'Tell the team why';
+
+  @override
+  String get portalNoApprovals => 'Nothing to approve.';
+
+  @override
+  String get portalSnagList => 'Snag list';
+
+  @override
+  String get portalNoSnags => 'No snags listed.';
+
+  @override
+  String get portalSnagSignoff => 'Snag list sign-off';
+
+  @override
+  String get portalHandoverSignoff => 'Final handover sign-off';
+
+  @override
+  String get portalSnagsOpen => 'Snags still open';
+
+  @override
+  String get portalSignedOff => 'Signed off';
+
+  @override
+  String get portalNotSignedOff => 'Not signed off';
+
+  @override
+  String get portalAccept => 'Accept';
+
+  @override
+  String get portalNotYet => 'Not yet';
+
+  @override
+  String get portalWhatsMissing => 'What is missing?';
+
+  @override
+  String get portalNoComments => 'No comments yet.';
+
+  @override
+  String get portalCommentHint => 'Write to the team';
+
+  @override
+  String get portalSend => 'Send';
+
+  @override
+  String get portalApproveOption => 'Approve this option';
+
+  @override
+  String get portalAskChanges => 'Ask for changes';
+
+  @override
+  String get portalWaitingForDesigner =>
+      'Your answer is with the designer; a new revision will come here.';
 }

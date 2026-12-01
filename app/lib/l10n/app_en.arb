@@ -2508,5 +2508,98 @@
         "type": "int"
       }
     }
-  }
+  },
+  "portalTitle": "Your project",
+  "portalWelcome": "Your projects",
+  "portalNoProjects": "No projects are shared with you yet.",
+  "portalNext": "Next: {activity}",
+  "@portalNext": {
+    "placeholders": {
+      "activity": {
+        "type": "String"
+      }
+    }
+  },
+  "portalNextOn": "Next: {activity} · {date}",
+  "@portalNextOn": {
+    "placeholders": {
+      "activity": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "portalPendingApprovals": "{count, plural, =1{1 approval waiting for you} other{{count} approvals waiting for you}}",
+  "@portalPendingApprovals": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "portalTabProgress": "Progress",
+  "portalTabPhotos": "Photos",
+  "portalTabReports": "Reports",
+  "portalTabMoney": "Payments",
+  "portalTabChanges": "Changes",
+  "portalTabApprovals": "Approvals",
+  "portalTabHandover": "Handover",
+  "portalTabComments": "Comments",
+  "portalComplete": "{pct} % complete",
+  "@portalComplete": {
+    "placeholders": {
+      "pct": {
+        "type": "int"
+      }
+    }
+  },
+  "portalUpcoming": "Coming up",
+  "portalNoPhotos": "No photos yet.",
+  "portalNoReports": "No reports shared yet.",
+  "portalBalanceDue": "Balance due {amount}",
+  "@portalBalanceDue": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "portalInvoices": "Invoices",
+  "portalNoInvoices": "No invoices yet.",
+  "portalInvoiceBalance": "{amount} due",
+  "@portalInvoiceBalance": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "portalPayments": "Payments received",
+  "portalNoPayments": "No payments recorded yet.",
+  "portalNoChanges": "No changes so far.",
+  "portalApprove": "Approve",
+  "portalReject": "Reject",
+  "portalApproved": "Approved",
+  "portalRejected": "Rejected",
+  "portalRejectChange": "Reject this change?",
+  "portalReason": "Tell the team why",
+  "portalNoApprovals": "Nothing to approve.",
+  "portalSnagList": "Snag list",
+  "portalNoSnags": "No snags listed.",
+  "portalSnagSignoff": "Snag list sign-off",
+  "portalHandoverSignoff": "Final handover sign-off",
+  "portalSnagsOpen": "Snags still open",
+  "portalSignedOff": "Signed off",
+  "portalNotSignedOff": "Not signed off",
+  "portalAccept": "Accept",
+  "portalNotYet": "Not yet",
+  "portalWhatsMissing": "What is missing?",
+  "portalNoComments": "No comments yet.",
+  "portalCommentHint": "Write to the team",
+  "portalSend": "Send",
+  "portalApproveOption": "Approve this option",
+  "portalAskChanges": "Ask for changes",
+  "portalWaitingForDesigner": "Your answer is with the designer; a new revision will come here."
 }

@@ -38,6 +38,8 @@ import '../../features/crm/ui/lead_import_page.dart';
 import '../../features/crm/ui/leads_page.dart';
 import '../../features/crm/ui/templates_page.dart' show MessageTemplatesPage;
 import '../../features/dpr/ui/dpr_page.dart';
+import '../../features/portal/ui/portal_approval_page.dart';
+import '../../features/portal/ui/portal_project_page.dart';
 import '../../features/notifications/ui/inbox_page.dart';
 import '../../features/notifications/ui/notification_prefs_page.dart';
 import '../../features/reports/ui/reports_page.dart';
@@ -105,6 +107,11 @@ List<RouteBase> shellRoutes() => [
       GoRoute(path: '/leads/:id', builder: (_, s) => LeadDetailPage(leadId: s.pathParameters['id']!)),
       GoRoute(path: '/settings/message-templates', builder: (_, _) => const MessageTemplatesPage()),
       GoRoute(path: '/approvals/:id', builder: (_, s) => ApprovalEditorPage(itemId: s.pathParameters['id']!)),
+      GoRoute(path: '/portal/approvals/:id', builder: (_, s) => PortalApprovalPage(itemId: s.pathParameters['id']!)),
+      GoRoute(
+        path: '/portal/:project',
+        builder: (_, s) => PortalProjectPage(projectId: s.pathParameters['project']!, tab: s.uri.queryParameters['tab']),
+      ),
       GoRoute(path: '/inbox', builder: (_, _) => const InboxPage()),
       GoRoute(path: '/settings/notifications', builder: (_, _) => const NotificationPrefsPage()),
       GoRoute(path: '/reports', builder: (_, _) => const ReportsPage()),
