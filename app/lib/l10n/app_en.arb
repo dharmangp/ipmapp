@@ -1567,7 +1567,7 @@
   "vendorUpi": "UPI ID",
   "vendorLedger": "Ledger",
   "vendorSettle": "Settle up to today",
-  "vendorSettled": "Settled up to today.",
+  "vendorSettled": "Settled.",
   "ledgerTitle": "Ledger · {name}",
   "@ledgerTitle": {
     "placeholders": {
@@ -1776,5 +1776,25 @@
       }
     }
   },
-  "invOverdue": "Overdue"
+  "invOverdue": "Overdue",
+  "applyAdvance": "Apply to bills",
+  "applyReceipt": "Apply to invoices",
+  "applyLeft": "{amount} available",
+  "@applyLeft": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "settleTitle": "Settle vendor",
+  "settleBody": "Records the balance up to this date and locks this vendor's bills and payments on or before it. It can't be undone.",
+  "vendorSettleUpTo": "Up to {date}",
+  "@vendorSettleUpTo": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  }
 }

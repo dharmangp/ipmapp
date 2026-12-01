@@ -81,6 +81,18 @@ class _PurchasesTabState extends ConsumerState<PurchasesTab> {
     await _act(() => ref.read(accountsRepositoryProvider).markPaymentPaid(p.id, date, mode, refCtl.text.trim()));
   }
 
+  Future<void> _apply(String firmId, VendorPayment p) async {
+    final l10n = AppLocalizations.of(context);
+    final queue = await ref.read(billQueueProvider(firmId).future);
+    if (!mounted) return;
+    final map = await showApplyDialog(context, title: l10n.applyAdvance, availablePaise: p.unallocatedPaise, rows: [
+      for (final q in queue)
+        if (q.vendorId == p.vendorId) (id: q.billId, label: q.billNo, maxPaise: q.outstandingPaise),
+    ]);
+    if (map == null || !mounted) return;
+    await _act(() => ref.read(accountsRepositoryProvider).allocateVendorAdvance(p.id, map));
+  }
+
   Future<void> _void(VendorPayment p) async {
     final l10n = AppLocalizations.of(context);
     final reason = await askReason(context, title: l10n.payVoidTitle, confirm: l10n.payVoid);
@@ -199,6 +211,8 @@ class _PurchasesTabState extends ConsumerState<PurchasesTab> {
                   ].join(' · ')),
                   trailing: canPay
                       ? Wrap(spacing: 4, children: [
+                          if (p.status != PaymentStatus.rejected && p.unallocatedPaise > 0)
+                            TextButton(key: Key('vpay.apply.${p.id}'), onPressed: () => _apply(firmId, p), child: Text(l10n.applyAdvance)),
                           if (p.status == PaymentStatus.pending)
                             TextButton(key: Key('vpay.markPaid.${p.id}'), onPressed: () => _markPaid(p), child: Text(l10n.payMarkPaid)),
                           if ((p.status == PaymentStatus.pending || p.status == PaymentStatus.pendingVerification) &&

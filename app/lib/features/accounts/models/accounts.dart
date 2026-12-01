@@ -517,6 +517,7 @@ class VendorPayment {
     this.reference,
     this.markedByMe = false,
     this.allocations = const [],
+    this.unallocatedPaise = 0,
     required this.createdAt,
   });
 
@@ -535,6 +536,7 @@ class VendorPayment {
         allocations: [
           for (final a in _list(j['allocations'])) (billNo: a['bill_no'] as String, amountPaise: _int(a['amount_paise'])),
         ],
+        unallocatedPaise: _int(j['unallocated_paise']),
         createdAt: _ts(j['created_at']),
       );
 
@@ -550,6 +552,7 @@ class VendorPayment {
   final String? reference;
   final bool markedByMe;
   final List<({String billNo, int amountPaise})> allocations;
+  final int unallocatedPaise;
   final DateTime createdAt;
 }
 
@@ -865,6 +868,7 @@ class Receipt {
     this.reference,
     this.cancelled = false,
     this.allocations = const [],
+    this.unallocatedPaise = 0,
   });
 
   factory Receipt.fromJson(Map<String, dynamic> j) => Receipt(
@@ -879,6 +883,7 @@ class Receipt {
           for (final a in _list(j['allocations']))
             (invoiceNumber: a['invoice_number'] as String? ?? '', amountPaise: _int(a['amount_paise'])),
         ],
+        unallocatedPaise: _int(j['unallocated_paise']),
       );
 
   final String id;
@@ -889,6 +894,7 @@ class Receipt {
   final String? reference;
   final bool cancelled;
   final List<({String invoiceNumber, int amountPaise})> allocations;
+  final int unallocatedPaise;
 }
 
 class ClientSummary {

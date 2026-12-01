@@ -1,6 +1,7 @@
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../core/money/money.dart';
 import '../../../l10n/app_localizations.dart';
 import '../models/accounts.dart';
 
@@ -50,6 +51,60 @@ Future<String?> askReason(BuildContext context, {required String title, required
         ],
       ),
     ),
+  );
+}
+
+/// Spreads up to [availablePaise] over [rows] (each at most its own max, pre-filled in order).
+/// Returns {id: paise} for rows with an amount, or null when cancelled.
+Future<Map<String, int>?> showApplyDialog(BuildContext context,
+    {required String title, required int availablePaise, required List<({String id, String label, int maxPaise})> rows}) {
+  var left = availablePaise;
+  final ctl = <String, TextEditingController>{};
+  for (final r in rows) {
+    final v = left < r.maxPaise ? left : r.maxPaise;
+    left -= v;
+    ctl[r.id] = TextEditingController(text: v <= 0 ? '' : (v % 100 == 0 ? '${v ~/ 100}' : (v / 100).toStringAsFixed(2)));
+  }
+  return showDialog<Map<String, int>>(
+    context: context,
+    builder: (ctx) => StatefulBuilder(builder: (ctx, setState) {
+      final l10n = AppLocalizations.of(ctx);
+      final out = <String, int>{};
+      var ok = true;
+      for (final r in rows) {
+        final text = ctl[r.id]!.text.trim();
+        if (text.isEmpty) continue;
+        final v = rupeesToPaise(text);
+        if (v == null || v > r.maxPaise) {
+          ok = false;
+        } else if (v > 0) {
+          out[r.id] = v;
+        }
+      }
+      final sum = out.values.fold(0, (s, v) => s + v);
+      ok = ok && out.isNotEmpty && sum <= availablePaise;
+      return AlertDialog(
+        title: Text(title),
+        content: SizedBox(
+          width: 380,
+          child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+            Text(l10n.applyLeft(formatInr(availablePaise))),
+            for (final r in rows)
+              TextField(
+                key: Key('apply.${r.id}'),
+                controller: ctl[r.id],
+                keyboardType: const TextInputType.numberWithOptions(decimal: true),
+                decoration: InputDecoration(labelText: '${r.label} · ${formatInr(r.maxPaise)}'),
+                onChanged: (_) => setState(() {}),
+              ),
+          ]),
+        ),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(ctx), child: Text(l10n.actionCancel)),
+          FilledButton(key: const Key('apply.save'), onPressed: ok ? () => Navigator.pop(ctx, out) : null, child: Text(l10n.actionSave)),
+        ],
+      );
+    }),
   );
 }
 

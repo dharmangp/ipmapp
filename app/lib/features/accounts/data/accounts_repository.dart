@@ -52,6 +52,7 @@ abstract interface class AccountsRepository {
   Future<void> cancelPurchaseBill(String billId, String reason);
   Future<String> createVendorPayment(String vendorId, int amountPaise, Map<String, int> allocations, String? projectId, String? note);
   Future<List<VendorPayment>> listVendorPayments(String firmId, String filter);
+  Future<void> allocateVendorAdvance(String paymentId, Map<String, int> allocations);
   Future<void> markPaymentPaid(String paymentId, DateTime paidOn, PayMode mode, String? reference);
   Future<void> confirmPayment(String paymentId);
   Future<void> rejectPayment(String paymentId, String reason);
@@ -77,6 +78,7 @@ abstract interface class AccountsRepository {
   Future<void> setBillingMilestones(String projectId, List<Milestone> milestones);
   Future<String> recordReceipt(Map<String, dynamic> receipt);
   Future<void> cancelReceipt(String receiptId, String reason);
+  Future<void> allocateReceipt(String receiptId, Map<String, int> allocations);
   Future<ClientSummary> clientSummary(String projectId);
 
   // Ledgers
@@ -316,6 +318,14 @@ class SupabaseAccountsRepository implements AccountsRepository {
 
   @override
   Future<String> recordReceipt(Map<String, dynamic> receipt) => _rpc('record_receipt', {'p': receipt});
+
+  @override
+  Future<void> allocateVendorAdvance(String paymentId, Map<String, int> allocations) =>
+      _rpc('allocate_vendor_advance', {'p_payment': paymentId, 'p_allocations': allocations});
+
+  @override
+  Future<void> allocateReceipt(String receiptId, Map<String, int> allocations) =>
+      _rpc('allocate_receipt', {'p_receipt': receiptId, 'p_allocations': allocations});
 
   @override
   Future<void> cancelReceipt(String receiptId, String reason) =>

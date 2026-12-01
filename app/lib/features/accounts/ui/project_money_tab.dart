@@ -244,6 +244,23 @@ class ProjectMoneyTab extends ConsumerWidget {
                       if (r.cancelled) l10n.invStatusCancelled,
                     ].join(' · ')),
                     trailing: Wrap(children: [
+                      if (canAccounts && !r.cancelled && r.unallocatedPaise > 0)
+                        TextButton(
+                          key: Key('receipt.apply.${r.id}'),
+                          onPressed: () async {
+                            final invoices = await ref.read(invoicesProvider((firmId, project.id, 'all')).future);
+                            if (!context.mounted) return;
+                            final map = await showApplyDialog(context, title: l10n.applyReceipt, availablePaise: r.unallocatedPaise, rows: [
+                              for (final i in invoices)
+                                if (i.kind == InvoiceKind.taxInvoice && i.status == InvoiceStatus.issued && i.balancePaise > 0)
+                                  (id: i.id, label: i.number ?? '', maxPaise: i.balancePaise),
+                            ]);
+                            if (map == null || !context.mounted) return;
+                            await runMaterialsAction(context, () => ref.read(accountsRepositoryProvider).allocateReceipt(r.id, map),
+                                after: () => refreshMoney(ref));
+                          },
+                          child: Text(l10n.applyReceipt),
+                        ),
                       IconButton(
                         tooltip: l10n.receiptPdf,
                         icon: const Icon(Icons.picture_as_pdf_outlined),

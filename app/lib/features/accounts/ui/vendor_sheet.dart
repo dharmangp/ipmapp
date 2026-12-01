@@ -9,6 +9,7 @@ import '../../team/state/team_providers.dart';
 import '../data/accounts_repository.dart';
 import '../models/accounts.dart';
 import '../state/accounts_providers.dart';
+import 'money_labels.dart';
 
 /// Vendor master: contact, GSTIN, credit days, rating, bank details (accounts only), documents, ledger, settle.
 class VendorSheet extends ConsumerStatefulWidget {
@@ -38,7 +39,7 @@ class _VendorSheetState extends ConsumerState<VendorSheet> {
     if (widget.vendorId == null) {
       _loaded = true;
     } else {
-      _load();
+      WidgetsBinding.instance.addPostFrameCallback((_) => _load());
     }
   }
 
@@ -173,8 +174,35 @@ class _VendorSheetState extends ConsumerState<VendorSheet> {
                   key: const Key('vendor.settle'),
                   onPressed: () async {
                     final messenger = ScaffoldMessenger.of(context);
+                    final today = DateUtils.dateOnly(DateTime.now());
+                    var upTo = today.subtract(const Duration(days: 1));
+                    final ok = await showDialog<bool>(
+                      context: context,
+                      builder: (ctx) => StatefulBuilder(
+                        builder: (ctx, setState) => AlertDialog(
+                          title: Text(l10n.settleTitle),
+                          content: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
+                            Text(l10n.settleBody),
+                            TextButton.icon(
+                              key: const Key('settle.date'),
+                              icon: const Icon(Icons.event_outlined),
+                              label: Text(l10n.vendorSettleUpTo(shortDate(ctx, upTo))),
+                              onPressed: () async {
+                                final d = await pickDate(ctx, upTo, last: today);
+                                if (d != null) setState(() => upTo = d);
+                              },
+                            ),
+                          ]),
+                          actions: [
+                            TextButton(onPressed: () => Navigator.pop(ctx, false), child: Text(l10n.actionCancel)),
+                            FilledButton(key: const Key('settle.confirm'), onPressed: () => Navigator.pop(ctx, true), child: Text(l10n.settleTitle)),
+                          ],
+                        ),
+                      ),
+                    );
+                    if (ok != true || !context.mounted) return;
                     final id = await runMaterialsAction(context,
-                        () => ref.read(accountsRepositoryProvider).settleVendor(widget.vendorId!, DateTime.now(), false, null),
+                        () => ref.read(accountsRepositoryProvider).settleVendor(widget.vendorId!, upTo, false, null),
                         after: () => refreshMoney(ref));
                     if (id != null) messenger.showSnackBar(SnackBar(content: Text(l10n.vendorSettled)));
                   },

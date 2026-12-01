@@ -2795,7 +2795,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get vendorSettle => 'Settle up to today';
 
   @override
-  String get vendorSettled => 'Settled up to today.';
+  String get vendorSettled => 'Settled.';
 
   @override
   String ledgerTitle(String name) {
@@ -3110,4 +3110,27 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get invOverdue => 'Overdue';
+
+  @override
+  String get applyAdvance => 'Apply to bills';
+
+  @override
+  String get applyReceipt => 'Apply to invoices';
+
+  @override
+  String applyLeft(String amount) {
+    return '$amount available';
+  }
+
+  @override
+  String get settleTitle => 'Settle vendor';
+
+  @override
+  String get settleBody =>
+      'Records the balance up to this date and locks this vendor\'s bills and payments on or before it. It can\'t be undone.';
+
+  @override
+  String vendorSettleUpTo(String date) {
+    return 'Up to $date';
+  }
 }

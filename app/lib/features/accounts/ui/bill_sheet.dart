@@ -77,6 +77,7 @@ class _BillSheetState extends ConsumerState<BillSheet> {
     _projectId = po.projectId;
     _headId ??= heads.where((h) => h.systemKey == 'material').firstOrNull?.id;
     for (final l in po.lines) {
+      if (l.receivedQty != null && l.receivedQty! <= 0) continue;
       _lines.add(_Line(poLineId: l.id, poRate: l.ratePaise, desc: l.itemName, qty: l.receivedQty ?? l.qty, rate: l.ratePaise));
     }
   }

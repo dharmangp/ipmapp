@@ -4879,7 +4879,7 @@ abstract class AppLocalizations {
   /// No description provided for @vendorSettled.
   ///
   /// In en, this message translates to:
-  /// **'Settled up to today.'**
+  /// **'Settled.'**
   String get vendorSettled;
 
   /// No description provided for @ledgerTitle.
@@ -5445,6 +5445,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Overdue'**
   String get invOverdue;
+
+  /// No description provided for @applyAdvance.
+  ///
+  /// In en, this message translates to:
+  /// **'Apply to bills'**
+  String get applyAdvance;
+
+  /// No description provided for @applyReceipt.
+  ///
+  /// In en, this message translates to:
+  /// **'Apply to invoices'**
+  String get applyReceipt;
+
+  /// No description provided for @applyLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} available'**
+  String applyLeft(String amount);
+
+  /// No description provided for @settleTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Settle vendor'**
+  String get settleTitle;
+
+  /// No description provided for @settleBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Records the balance up to this date and locks this vendor\'s bills and payments on or before it. It can\'t be undone.'**
+  String get settleBody;
+
+  /// No description provided for @vendorSettleUpTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Up to {date}'**
+  String vendorSettleUpTo(String date);
 }
 
 class _AppLocalizationsDelegate
