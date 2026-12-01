@@ -29,7 +29,7 @@ select tests.authenticate_as(tests.get_user_id('adm@x.in'));
 select is(public.unread_count(current_setting('t.f')::uuid), 1, 'one unread');
 select public.mark_all_read(current_setting('t.f')::uuid);
 select is(public.unread_count(current_setting('t.f')::uuid), 0, 'all read');
-select is((select count(*)::int from public.get_notification_prefs(current_setting('t.f')::uuid)), 5, 'five categories');
+select is((select count(*)::int from public.get_notification_prefs(current_setting('t.f')::uuid)), cardinality(enum_range(null::public.alert_kind)), 'every category');
 select public.set_notification_pref(current_setting('t.f')::uuid, 'low_stock', true, true);
 select public.set_notification_pref(current_setting('t.f')::uuid, 'budget_crossed', false, false);
 
