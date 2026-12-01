@@ -3862,4 +3862,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get scheduleActive => 'Active';
+
+  @override
+  String get moveConsumption => 'Used on site';
 }

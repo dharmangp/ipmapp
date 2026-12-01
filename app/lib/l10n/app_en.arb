@@ -2241,5 +2241,6 @@
   "scheduleRecipientsHelp": "Type an email address and press Enter. Up to 20.",
   "scheduleBadEmail": "Fix or remove the addresses marked in red.",
   "scheduleSendHour": "Send at",
-  "scheduleActive": "Active"
+  "scheduleActive": "Active",
+  "moveConsumption": "Used on site"
 }

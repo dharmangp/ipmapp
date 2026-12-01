@@ -5,6 +5,8 @@ export interface EmailInput {
   subject: string;
   html: string;
   attachment?: { filename: string; content: Uint8Array };
+  /** Sent as Resend's Idempotency-Key (the outbox row id), so a retried row is never delivered twice. */
+  idempotencyKey?: string;
 }
 
 /**
@@ -22,7 +24,11 @@ export async function sendEmail(input: EmailInput): Promise<{ id?: string; skipp
   }
   const res = await fetch(url, {
     method: 'POST',
-    headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
+    headers: {
+      Authorization: `Bearer ${key}`,
+      'Content-Type': 'application/json',
+      ...(input.idempotencyKey ? { 'Idempotency-Key': input.idempotencyKey } : {}),
+    },
     body: JSON.stringify(body),
   });
   const text = await res.text();

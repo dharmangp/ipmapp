@@ -48,7 +48,8 @@ select is((select status::text from public.transport_requests where id = current
 
 select tests.authenticate_as(tests.get_user_id('pu@x.in'));
 select public.assign_transport(current_setting('t.r')::uuid, current_setting('t.v')::uuid, tests.get_user_id('rider@x.in'), 300000);
-select is((select status || ' ' || amount_paise from public.transport_requests where id = current_setting('t.r')::uuid), 'assigned 300000', 'assigned');
+select is((select (r ->> 'status') || ' ' || (r ->> 'amount_paise') from public.list_transport_requests(current_setting('t.f')::uuid, 'all') r
+           where r ->> 'id' = current_setting('t.r')), 'assigned 300000', 'assigned');
 
 select tests.clear_authentication();
 insert into storage.objects (bucket_id, name) values

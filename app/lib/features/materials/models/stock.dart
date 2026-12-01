@@ -38,13 +38,15 @@ enum StockMoveKind {
   transferIn('transfer_in'),
   adjustment('adjustment'),
   disposal('disposal'),
-  returnIn('return_in');
+  returnIn('return_in'),
+  consumption('consumption');
 
   const StockMoveKind(this.db);
 
   final String db;
 
-  static StockMoveKind fromDb(String v) => values.firstWhere((k) => k.db == v);
+  /// Unknown kinds (added on the server later) read as an adjustment rather than breaking the timeline.
+  static StockMoveKind fromDb(String v) => values.firstWhere((k) => k.db == v, orElse: () => adjustment);
 }
 
 enum TransferStatus {

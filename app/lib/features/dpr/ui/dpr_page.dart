@@ -134,8 +134,21 @@ class _DprBodyState extends ConsumerState<_DprBody> {
             _fill(cached);
             _savedLocally = true;
           });
+          await _syncCached(cached);
         }
       }();
+    }
+  }
+
+  /// A draft kept on this phone after an offline save is sent as soon as the DPR opens with a connection.
+  /// With still no connection (or any other refusal) it stays on the phone, marked "Saved on this phone".
+  Future<void> _syncCached(DprFields cached) async {
+    try {
+      await ref.read(dprRepositoryProvider).saveDpr(d.projectId, d.date, cached);
+      await _cache.clear(d.projectId, d.date);
+      if (mounted) setState(() => _savedLocally = false);
+    } catch (_) {
+      // Keep the phone copy; Save retries.
     }
   }
 

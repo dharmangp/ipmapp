@@ -32,7 +32,7 @@ const stub = http.createServer((req, res) => {
       return res.end('{"message":"stub failure"}');
     }
     const json = JSON.parse(body || '{}');
-    hits.push({ auth: req.headers.authorization, ...json });
+    hits.push({ auth: req.headers.authorization, idem: req.headers['idempotency-key'], ...json });
     res.writeHead(200, { 'content-type': 'application/json' });
     res.end(JSON.stringify({ id: `stub-${hits.length}` }));
   });
@@ -129,6 +129,9 @@ try {
   check(pdfOk, 'attachments are PDFs');
   check(mine().some((h) => h.subject === 'Plain'), 'the plain email went too');
   check(mine().every((h) => h.auth === 'Bearer test'), 'the API key is sent');
+  const keys = mine().map((h) => h.idem);
+  check(keys.every((k) => /^[0-9a-f-]{36}$/.test(k ?? '')) && new Set(keys).size === keys.length,
+    'each email carries its outbox id as the idempotency key', JSON.stringify(keys));
   const sent = psql(`select count(*) from public.email_outbox where firm_id = '${firm}' and status = 'sent';`);
   check(sent === '3', 'three outbox rows sent', sent);
 

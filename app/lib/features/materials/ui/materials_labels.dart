@@ -39,6 +39,7 @@ String moveKindLabel(AppLocalizations l10n, StockMoveKind k) => switch (k) {
       StockMoveKind.adjustment => l10n.moveAdjustment,
       StockMoveKind.disposal => l10n.moveDisposal,
       StockMoveKind.returnIn => l10n.moveReturnIn,
+      StockMoveKind.consumption => l10n.moveConsumption,
     };
 
 String transferStatusLabel(AppLocalizations l10n, TransferStatus s) => switch (s) {

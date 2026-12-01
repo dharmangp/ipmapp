@@ -6627,6 +6627,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Active'**
   String get scheduleActive;
+
+  /// No description provided for @moveConsumption.
+  ///
+  /// In en, this message translates to:
+  /// **'Used on site'**
+  String get moveConsumption;
 }
 
 class _AppLocalizationsDelegate

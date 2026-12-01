@@ -10,6 +10,8 @@ import 'package:ipmapp/features/dpr/models/dpr.dart';
 import 'package:ipmapp/features/dpr/ui/dpr_page.dart';
 import 'package:ipmapp/features/materials/models/stock.dart';
 import 'package:ipmapp/features/materials/state/materials_providers.dart';
+import 'package:ipmapp/features/materials/ui/materials_labels.dart';
+import 'package:ipmapp/l10n/app_localizations_en.dart';
 import 'package:ipmapp/features/projects/data/projects_repository.dart';
 import 'package:ipmapp/features/projects/logic/pickers.dart';
 import 'package:ipmapp/features/transport/data/transport_repository.dart';
@@ -271,5 +273,25 @@ void main() {
     await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 300)));
     await tester.pumpAndSettle();
     expect(pickers.saved.single, endsWith('.pdf'));
+  });
+
+  // Review fixes
+  test('a stock timeline row for DPR material use reads as consumption', () {
+    final e = TimelineEntry.fromJson(
+        {'at': '2026-12-01T06:30:00Z', 'kind': 'consumption', 'qty': -10, 'balance': 20, 'reason': 'Plaster'});
+    expect(e.kind, StockMoveKind.consumption);
+    expect(moveKindLabel(AppLocalizationsEn(), e.kind), 'Used on site');
+    expect(StockMoveKind.fromDb('some_future_kind'), StockMoveKind.adjustment);
+  });
+
+  testWidgets('a draft kept on the phone is saved when the DPR opens with a connection', (tester) async {
+    final cache = MemoryDprDraftCache();
+    await cache.write('p1', _day, const DprFields(weather: 'Heavy rain', safety: 'Nets up'));
+    final (repo, _) = await _pumpDpr(tester, cache: cache);
+    final saved = repo.last('saveDpr');
+    expect(saved[0], 'p1');
+    expect((saved[2] as DprFields).weather, 'Heavy rain');
+    expect(await cache.read('p1', _day), isNull);
+    expect(find.text('Heavy rain'), findsOneWidget);
   });
 }
