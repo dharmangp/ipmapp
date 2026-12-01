@@ -39,8 +39,8 @@ select lives_ok(format($$ select public.update_member_roles(%L, %L, '{site_engin
 select tests.clear_authentication();
 select is_empty($$
   select p.proname from pg_proc p join pg_namespace n on n.oid = p.pronamespace
-  where n.nspname = 'public' and has_function_privilege('anon', p.oid, 'execute') $$,
-  'anon can execute no public function');
+  where n.nspname = 'public' and has_function_privilege('anon', p.oid, 'execute') and p.proname <> 'public_invoice' $$,
+  'anon can execute no public function except the shared-invoice view');
 select ok(not has_function_privilege('authenticated', 'public.firm_write_mode(uuid, timestamptz)', 'execute'), 'firm_write_mode internal');
 select ok(not has_function_privilege('authenticated', 'public.core_user_count(uuid)', 'execute'), 'core_user_count internal');
 select ok(not has_function_privilege('authenticated', 'public.core_user_limit(uuid)', 'execute'), 'core_user_limit internal');
