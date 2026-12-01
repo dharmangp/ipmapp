@@ -5763,6 +5763,474 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Overdue snag'**
   String get alertOverdueSnag;
+
+  /// No description provided for @planTodaysDpr.
+  ///
+  /// In en, this message translates to:
+  /// **'Today\'s DPR'**
+  String get planTodaysDpr;
+
+  /// No description provided for @planRequestTransport.
+  ///
+  /// In en, this message translates to:
+  /// **'Request transport / machine'**
+  String get planRequestTransport;
+
+  /// No description provided for @transportTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Transport and machines'**
+  String get transportTitle;
+
+  /// No description provided for @transportNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New transport request'**
+  String get transportNew;
+
+  /// No description provided for @transportEditTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit transport request'**
+  String get transportEditTitle;
+
+  /// No description provided for @transportFilterMine.
+  ///
+  /// In en, this message translates to:
+  /// **'Mine'**
+  String get transportFilterMine;
+
+  /// No description provided for @transportFilterToApprove.
+  ///
+  /// In en, this message translates to:
+  /// **'To approve'**
+  String get transportFilterToApprove;
+
+  /// No description provided for @transportFilterOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Open'**
+  String get transportFilterOpen;
+
+  /// No description provided for @transportFilterAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get transportFilterAll;
+
+  /// No description provided for @transportNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No transport requests here.'**
+  String get transportNone;
+
+  /// No description provided for @transportNeededOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Needed {date}'**
+  String transportNeededOn(String date);
+
+  /// No description provided for @transportNeededOnLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Needed on'**
+  String get transportNeededOnLabel;
+
+  /// No description provided for @transportKindTransport.
+  ///
+  /// In en, this message translates to:
+  /// **'Transport'**
+  String get transportKindTransport;
+
+  /// No description provided for @transportKindMachine.
+  ///
+  /// In en, this message translates to:
+  /// **'Machine'**
+  String get transportKindMachine;
+
+  /// No description provided for @transportKindTool.
+  ///
+  /// In en, this message translates to:
+  /// **'Tool'**
+  String get transportKindTool;
+
+  /// No description provided for @transportStatusDraft.
+  ///
+  /// In en, this message translates to:
+  /// **'Draft'**
+  String get transportStatusDraft;
+
+  /// No description provided for @transportStatusPendingApproval.
+  ///
+  /// In en, this message translates to:
+  /// **'Pending approval'**
+  String get transportStatusPendingApproval;
+
+  /// No description provided for @transportStatusApproved.
+  ///
+  /// In en, this message translates to:
+  /// **'Approved'**
+  String get transportStatusApproved;
+
+  /// No description provided for @transportStatusAssigned.
+  ///
+  /// In en, this message translates to:
+  /// **'Assigned'**
+  String get transportStatusAssigned;
+
+  /// No description provided for @transportStatusInProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'Picked up'**
+  String get transportStatusInProgress;
+
+  /// No description provided for @transportStatusCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed'**
+  String get transportStatusCompleted;
+
+  /// No description provided for @transportStatusRejected.
+  ///
+  /// In en, this message translates to:
+  /// **'Rejected'**
+  String get transportStatusRejected;
+
+  /// No description provided for @transportStatusCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled'**
+  String get transportStatusCancelled;
+
+  /// No description provided for @transportProject.
+  ///
+  /// In en, this message translates to:
+  /// **'Project'**
+  String get transportProject;
+
+  /// No description provided for @transportWhat.
+  ///
+  /// In en, this message translates to:
+  /// **'What is needed'**
+  String get transportWhat;
+
+  /// No description provided for @transportDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Details'**
+  String get transportDetails;
+
+  /// No description provided for @transportFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'From'**
+  String get transportFrom;
+
+  /// No description provided for @transportTo.
+  ///
+  /// In en, this message translates to:
+  /// **'To'**
+  String get transportTo;
+
+  /// No description provided for @transportQty.
+  ///
+  /// In en, this message translates to:
+  /// **'Quantity (optional)'**
+  String get transportQty;
+
+  /// No description provided for @transportDays.
+  ///
+  /// In en, this message translates to:
+  /// **'Days needed'**
+  String get transportDays;
+
+  /// No description provided for @transportActivity.
+  ///
+  /// In en, this message translates to:
+  /// **'For activity'**
+  String get transportActivity;
+
+  /// No description provided for @transportNoActivity.
+  ///
+  /// In en, this message translates to:
+  /// **'No activity'**
+  String get transportNoActivity;
+
+  /// No description provided for @transportSaveDraft.
+  ///
+  /// In en, this message translates to:
+  /// **'Save draft'**
+  String get transportSaveDraft;
+
+  /// No description provided for @transportSubmit.
+  ///
+  /// In en, this message translates to:
+  /// **'Submit for approval'**
+  String get transportSubmit;
+
+  /// No description provided for @transportEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get transportEdit;
+
+  /// No description provided for @transportApprove.
+  ///
+  /// In en, this message translates to:
+  /// **'Approve'**
+  String get transportApprove;
+
+  /// No description provided for @transportReject.
+  ///
+  /// In en, this message translates to:
+  /// **'Reject'**
+  String get transportReject;
+
+  /// No description provided for @transportRejectTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Reject this request?'**
+  String get transportRejectTitle;
+
+  /// No description provided for @transportRejectReason.
+  ///
+  /// In en, this message translates to:
+  /// **'Reason'**
+  String get transportRejectReason;
+
+  /// No description provided for @transportAssign.
+  ///
+  /// In en, this message translates to:
+  /// **'Assign'**
+  String get transportAssign;
+
+  /// No description provided for @transportReassign.
+  ///
+  /// In en, this message translates to:
+  /// **'Change vendor'**
+  String get transportReassign;
+
+  /// No description provided for @transportAssignTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Assign {number}'**
+  String transportAssignTitle(String number);
+
+  /// No description provided for @transportVendorLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Vendor'**
+  String get transportVendorLabel;
+
+  /// No description provided for @transportRiderLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Rider (optional)'**
+  String get transportRiderLabel;
+
+  /// No description provided for @transportNoRider.
+  ///
+  /// In en, this message translates to:
+  /// **'No rider'**
+  String get transportNoRider;
+
+  /// No description provided for @transportAmountLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Agreed amount (optional)'**
+  String get transportAmountLabel;
+
+  /// No description provided for @transportPickedUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Picked up'**
+  String get transportPickedUp;
+
+  /// No description provided for @transportCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed'**
+  String get transportCompleted;
+
+  /// No description provided for @transportPhotoHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Take at least one photo as proof.'**
+  String get transportPhotoHelp;
+
+  /// No description provided for @transportAddPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Add photo'**
+  String get transportAddPhoto;
+
+  /// No description provided for @transportCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel request'**
+  String get transportCancel;
+
+  /// No description provided for @transportCancelTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel {number}?'**
+  String transportCancelTitle(String number);
+
+  /// No description provided for @transportQtyValue.
+  ///
+  /// In en, this message translates to:
+  /// **'Quantity {qty}'**
+  String transportQtyValue(String qty);
+
+  /// No description provided for @transportDaysValue.
+  ///
+  /// In en, this message translates to:
+  /// **'{days} days'**
+  String transportDaysValue(String days);
+
+  /// No description provided for @transportForActivity.
+  ///
+  /// In en, this message translates to:
+  /// **'For {activity}'**
+  String transportForActivity(String activity);
+
+  /// No description provided for @transportRaisedBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Raised by {name}'**
+  String transportRaisedBy(String name);
+
+  /// No description provided for @transportVendor.
+  ///
+  /// In en, this message translates to:
+  /// **'Vendor: {name}'**
+  String transportVendor(String name);
+
+  /// No description provided for @transportRider.
+  ///
+  /// In en, this message translates to:
+  /// **'Rider: {name}'**
+  String transportRider(String name);
+
+  /// No description provided for @transportAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Agreed {amount}'**
+  String transportAmount(String amount);
+
+  /// No description provided for @transportPickedUpAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Picked up {when}'**
+  String transportPickedUpAt(String when);
+
+  /// No description provided for @transportCompletedAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed {when}'**
+  String transportCompletedAt(String when);
+
+  /// No description provided for @transportRejectedBecause.
+  ///
+  /// In en, this message translates to:
+  /// **'Rejected: {reason}'**
+  String transportRejectedBecause(String reason);
+
+  /// No description provided for @transportPickupPhotos.
+  ///
+  /// In en, this message translates to:
+  /// **'Pickup photos'**
+  String get transportPickupPhotos;
+
+  /// No description provided for @transportDropPhotos.
+  ///
+  /// In en, this message translates to:
+  /// **'Drop photos'**
+  String get transportDropPhotos;
+
+  /// No description provided for @dprPrevDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous day'**
+  String get dprPrevDay;
+
+  /// No description provided for @dprNextDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Next day'**
+  String get dprNextDay;
+
+  /// No description provided for @dprShared.
+  ///
+  /// In en, this message translates to:
+  /// **'Shared with client'**
+  String get dprShared;
+
+  /// No description provided for @dprSavedOnPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved on this phone'**
+  String get dprSavedOnPhone;
+
+  /// No description provided for @dprSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Report saved'**
+  String get dprSaved;
+
+  /// No description provided for @dprSubmit.
+  ///
+  /// In en, this message translates to:
+  /// **'Submit'**
+  String get dprSubmit;
+
+  /// No description provided for @dprSubmitTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Submit this report?'**
+  String get dprSubmitTitle;
+
+  /// No description provided for @dprSubmitHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'The report is frozen as it is now. An approver can reopen it.'**
+  String get dprSubmitHelp;
+
+  /// No description provided for @dprReopen.
+  ///
+  /// In en, this message translates to:
+  /// **'Reopen'**
+  String get dprReopen;
+
+  /// No description provided for @dprShareWithClient.
+  ///
+  /// In en, this message translates to:
+  /// **'Share with client'**
+  String get dprShareWithClient;
+
+  /// No description provided for @dprPdf.
+  ///
+  /// In en, this message translates to:
+  /// **'PDF'**
+  String get dprPdf;
+
+  /// No description provided for @dprOpenProject.
+  ///
+  /// In en, this message translates to:
+  /// **'Open project'**
+  String get dprOpenProject;
+
+  /// No description provided for @dprLogProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'Log progress'**
+  String get dprLogProgress;
+
+  /// No description provided for @dprRecordUse.
+  ///
+  /// In en, this message translates to:
+  /// **'Record material used'**
+  String get dprRecordUse;
 }
 
 class _AppLocalizationsDelegate

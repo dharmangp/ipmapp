@@ -31,6 +31,10 @@ import '../../features/projects/ui/templates_page.dart';
 import '../../features/projects/ui/projects_list_page.dart';
 import '../../features/team/ui/role_permissions_page.dart';
 import '../../features/team/ui/team_page.dart';
+import '../../features/dpr/ui/dpr_page.dart';
+import '../../features/transport/ui/transport_detail_page.dart';
+import '../../features/transport/ui/transport_edit_page.dart';
+import '../../features/transport/ui/transport_list_page.dart';
 import '../layout/app_shell.dart';
 import 'redirect.dart';
 
@@ -66,6 +70,24 @@ List<RouteBase> shellRoutes() => [
       GoRoute(
         path: '/materials/requests/:id',
         builder: (_, s) => RequestDetailPage(requestId: s.pathParameters['id']!),
+      ),
+      GoRoute(path: '/transport', builder: (_, s) => TransportListPage(filter: s.uri.queryParameters['filter'])),
+      GoRoute(
+        path: '/transport/new',
+        builder: (_, s) => TransportEditPage(
+          projectId: s.uri.queryParameters['project'],
+          activityId: s.uri.queryParameters['activity'],
+        ),
+      ),
+      GoRoute(path: '/transport/:id/edit', builder: (_, s) => TransportEditPage(requestId: s.pathParameters['id'])),
+      GoRoute(path: '/transport/:id', builder: (_, s) => TransportDetailPage(requestId: s.pathParameters['id']!)),
+      GoRoute(
+        path: '/dpr',
+        builder: (_, s) => DprPage(
+          key: ValueKey(s.uri.toString()),
+          projectId: s.uri.queryParameters['project'] ?? '',
+          date: DateTime.tryParse(s.uri.queryParameters['date'] ?? ''),
+        ),
       ),
       GoRoute(path: '/me/attendance', builder: (_, _) => const MyAttendancePage()),
       GoRoute(path: '/labour', builder: (_, s) => LabourHubPage(tab: LabourHubPage.tabFrom(s.uri.queryParameters['tab']))),

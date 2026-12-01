@@ -3279,4 +3279,265 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get alertOverdueSnag => 'Overdue snag';
+
+  @override
+  String get planTodaysDpr => 'Today\'s DPR';
+
+  @override
+  String get planRequestTransport => 'Request transport / machine';
+
+  @override
+  String get transportTitle => 'Transport and machines';
+
+  @override
+  String get transportNew => 'New transport request';
+
+  @override
+  String get transportEditTitle => 'Edit transport request';
+
+  @override
+  String get transportFilterMine => 'Mine';
+
+  @override
+  String get transportFilterToApprove => 'To approve';
+
+  @override
+  String get transportFilterOpen => 'Open';
+
+  @override
+  String get transportFilterAll => 'All';
+
+  @override
+  String get transportNone => 'No transport requests here.';
+
+  @override
+  String transportNeededOn(String date) {
+    return 'Needed $date';
+  }
+
+  @override
+  String get transportNeededOnLabel => 'Needed on';
+
+  @override
+  String get transportKindTransport => 'Transport';
+
+  @override
+  String get transportKindMachine => 'Machine';
+
+  @override
+  String get transportKindTool => 'Tool';
+
+  @override
+  String get transportStatusDraft => 'Draft';
+
+  @override
+  String get transportStatusPendingApproval => 'Pending approval';
+
+  @override
+  String get transportStatusApproved => 'Approved';
+
+  @override
+  String get transportStatusAssigned => 'Assigned';
+
+  @override
+  String get transportStatusInProgress => 'Picked up';
+
+  @override
+  String get transportStatusCompleted => 'Completed';
+
+  @override
+  String get transportStatusRejected => 'Rejected';
+
+  @override
+  String get transportStatusCancelled => 'Cancelled';
+
+  @override
+  String get transportProject => 'Project';
+
+  @override
+  String get transportWhat => 'What is needed';
+
+  @override
+  String get transportDetails => 'Details';
+
+  @override
+  String get transportFrom => 'From';
+
+  @override
+  String get transportTo => 'To';
+
+  @override
+  String get transportQty => 'Quantity (optional)';
+
+  @override
+  String get transportDays => 'Days needed';
+
+  @override
+  String get transportActivity => 'For activity';
+
+  @override
+  String get transportNoActivity => 'No activity';
+
+  @override
+  String get transportSaveDraft => 'Save draft';
+
+  @override
+  String get transportSubmit => 'Submit for approval';
+
+  @override
+  String get transportEdit => 'Edit';
+
+  @override
+  String get transportApprove => 'Approve';
+
+  @override
+  String get transportReject => 'Reject';
+
+  @override
+  String get transportRejectTitle => 'Reject this request?';
+
+  @override
+  String get transportRejectReason => 'Reason';
+
+  @override
+  String get transportAssign => 'Assign';
+
+  @override
+  String get transportReassign => 'Change vendor';
+
+  @override
+  String transportAssignTitle(String number) {
+    return 'Assign $number';
+  }
+
+  @override
+  String get transportVendorLabel => 'Vendor';
+
+  @override
+  String get transportRiderLabel => 'Rider (optional)';
+
+  @override
+  String get transportNoRider => 'No rider';
+
+  @override
+  String get transportAmountLabel => 'Agreed amount (optional)';
+
+  @override
+  String get transportPickedUp => 'Picked up';
+
+  @override
+  String get transportCompleted => 'Completed';
+
+  @override
+  String get transportPhotoHelp => 'Take at least one photo as proof.';
+
+  @override
+  String get transportAddPhoto => 'Add photo';
+
+  @override
+  String get transportCancel => 'Cancel request';
+
+  @override
+  String transportCancelTitle(String number) {
+    return 'Cancel $number?';
+  }
+
+  @override
+  String transportQtyValue(String qty) {
+    return 'Quantity $qty';
+  }
+
+  @override
+  String transportDaysValue(String days) {
+    return '$days days';
+  }
+
+  @override
+  String transportForActivity(String activity) {
+    return 'For $activity';
+  }
+
+  @override
+  String transportRaisedBy(String name) {
+    return 'Raised by $name';
+  }
+
+  @override
+  String transportVendor(String name) {
+    return 'Vendor: $name';
+  }
+
+  @override
+  String transportRider(String name) {
+    return 'Rider: $name';
+  }
+
+  @override
+  String transportAmount(String amount) {
+    return 'Agreed $amount';
+  }
+
+  @override
+  String transportPickedUpAt(String when) {
+    return 'Picked up $when';
+  }
+
+  @override
+  String transportCompletedAt(String when) {
+    return 'Completed $when';
+  }
+
+  @override
+  String transportRejectedBecause(String reason) {
+    return 'Rejected: $reason';
+  }
+
+  @override
+  String get transportPickupPhotos => 'Pickup photos';
+
+  @override
+  String get transportDropPhotos => 'Drop photos';
+
+  @override
+  String get dprPrevDay => 'Previous day';
+
+  @override
+  String get dprNextDay => 'Next day';
+
+  @override
+  String get dprShared => 'Shared with client';
+
+  @override
+  String get dprSavedOnPhone => 'Saved on this phone';
+
+  @override
+  String get dprSaved => 'Report saved';
+
+  @override
+  String get dprSubmit => 'Submit';
+
+  @override
+  String get dprSubmitTitle => 'Submit this report?';
+
+  @override
+  String get dprSubmitHelp =>
+      'The report is frozen as it is now. An approver can reopen it.';
+
+  @override
+  String get dprReopen => 'Reopen';
+
+  @override
+  String get dprShareWithClient => 'Share with client';
+
+  @override
+  String get dprPdf => 'PDF';
+
+  @override
+  String get dprOpenProject => 'Open project';
+
+  @override
+  String get dprLogProgress => 'Log progress';
+
+  @override
+  String get dprRecordUse => 'Record material used';
 }

@@ -1,4 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -163,6 +164,18 @@ class _PlanTabState extends ConsumerState<PlanTab> {
         crossAxisAlignment: WrapCrossAlignment.center,
         children: [
           viewToggle,
+          ActionChip(
+            key: const Key('plan.dpr'),
+            avatar: const Icon(Icons.assignment_outlined, size: 18),
+            label: Text(l10n.planTodaysDpr),
+            onPressed: () => context.go('/dpr?project=${p.id}'),
+          ),
+          ActionChip(
+            key: const Key('plan.transport'),
+            avatar: const Icon(Icons.local_shipping_outlined, size: 18),
+            label: Text(l10n.planRequestTransport),
+            onPressed: () => context.go('/transport/new?project=${p.id}'),
+          ),
           if (p.canManage && !timeline)
             FilterChip(
               key: const Key('plan.edit'),

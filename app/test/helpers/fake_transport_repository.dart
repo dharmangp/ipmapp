@@ -1,6 +1,7 @@
 import 'dart:typed_data';
 
 import 'package:ipmapp/features/transport/data/transport_repository.dart';
+import 'package:ipmapp/features/transport/models/transport.dart';
 
 /// Records every call. Return values come from [results] (a closure per method name, so the `Future` has the right
 /// type); methods returning `Future<void>` need none. [failNext] throws once for a method.
@@ -23,6 +24,14 @@ class FakeTransportRepository implements TransportRepository {
   Future<String> uploadTransportPhoto(String firmId, String requestId, Uint8List bytes) async {
     _record('uploadTransportPhoto', [firmId, requestId]);
     return transportPhotoPath(firmId, requestId, 'p${_photos++}');
+  }
+
+  /// Picks the id out of `results['listTransportRequests']`, as the real repository does.
+  @override
+  Future<TransportRequest> getTransportRequest(String firmId, String id) async {
+    _record('getTransportRequest', [firmId, id]);
+    final all = await (results['listTransportRequests']!() as Future<List<TransportRequest>>);
+    return all.firstWhere((r) => r.id == id);
   }
 
   @override

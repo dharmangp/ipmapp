@@ -1863,5 +1863,174 @@
   "alertOffSitePunch": "Off-site punch",
   "alertMissedPunchOut": "Missed punch-out",
   "alertLowStock": "Low stock",
-  "alertOverdueSnag": "Overdue snag"
+  "alertOverdueSnag": "Overdue snag",
+  "planTodaysDpr": "Today's DPR",
+  "planRequestTransport": "Request transport / machine",
+  "transportTitle": "Transport and machines",
+  "transportNew": "New transport request",
+  "transportEditTitle": "Edit transport request",
+  "transportFilterMine": "Mine",
+  "transportFilterToApprove": "To approve",
+  "transportFilterOpen": "Open",
+  "transportFilterAll": "All",
+  "transportNone": "No transport requests here.",
+  "transportNeededOn": "Needed {date}",
+  "@transportNeededOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "transportNeededOnLabel": "Needed on",
+  "transportKindTransport": "Transport",
+  "transportKindMachine": "Machine",
+  "transportKindTool": "Tool",
+  "transportStatusDraft": "Draft",
+  "transportStatusPendingApproval": "Pending approval",
+  "transportStatusApproved": "Approved",
+  "transportStatusAssigned": "Assigned",
+  "transportStatusInProgress": "Picked up",
+  "transportStatusCompleted": "Completed",
+  "transportStatusRejected": "Rejected",
+  "transportStatusCancelled": "Cancelled",
+  "transportProject": "Project",
+  "transportWhat": "What is needed",
+  "transportDetails": "Details",
+  "transportFrom": "From",
+  "transportTo": "To",
+  "transportQty": "Quantity (optional)",
+  "transportDays": "Days needed",
+  "transportActivity": "For activity",
+  "transportNoActivity": "No activity",
+  "transportSaveDraft": "Save draft",
+  "transportSubmit": "Submit for approval",
+  "transportEdit": "Edit",
+  "transportApprove": "Approve",
+  "transportReject": "Reject",
+  "transportRejectTitle": "Reject this request?",
+  "transportRejectReason": "Reason",
+  "transportAssign": "Assign",
+  "transportReassign": "Change vendor",
+  "transportAssignTitle": "Assign {number}",
+  "@transportAssignTitle": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "transportVendorLabel": "Vendor",
+  "transportRiderLabel": "Rider (optional)",
+  "transportNoRider": "No rider",
+  "transportAmountLabel": "Agreed amount (optional)",
+  "transportPickedUp": "Picked up",
+  "transportCompleted": "Completed",
+  "transportPhotoHelp": "Take at least one photo as proof.",
+  "transportAddPhoto": "Add photo",
+  "transportCancel": "Cancel request",
+  "transportCancelTitle": "Cancel {number}?",
+  "@transportCancelTitle": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "transportQtyValue": "Quantity {qty}",
+  "@transportQtyValue": {
+    "placeholders": {
+      "qty": {
+        "type": "String"
+      }
+    }
+  },
+  "transportDaysValue": "{days} days",
+  "@transportDaysValue": {
+    "placeholders": {
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "transportForActivity": "For {activity}",
+  "@transportForActivity": {
+    "placeholders": {
+      "activity": {
+        "type": "String"
+      }
+    }
+  },
+  "transportRaisedBy": "Raised by {name}",
+  "@transportRaisedBy": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "transportVendor": "Vendor: {name}",
+  "@transportVendor": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "transportRider": "Rider: {name}",
+  "@transportRider": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "transportAmount": "Agreed {amount}",
+  "@transportAmount": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "transportPickedUpAt": "Picked up {when}",
+  "@transportPickedUpAt": {
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "transportCompletedAt": "Completed {when}",
+  "@transportCompletedAt": {
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "transportRejectedBecause": "Rejected: {reason}",
+  "@transportRejectedBecause": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "transportPickupPhotos": "Pickup photos",
+  "transportDropPhotos": "Drop photos",
+  "dprPrevDay": "Previous day",
+  "dprNextDay": "Next day",
+  "dprShared": "Shared with client",
+  "dprSavedOnPhone": "Saved on this phone",
+  "dprSaved": "Report saved",
+  "dprSubmit": "Submit",
+  "dprSubmitTitle": "Submit this report?",
+  "dprSubmitHelp": "The report is frozen as it is now. An approver can reopen it.",
+  "dprReopen": "Reopen",
+  "dprShareWithClient": "Share with client",
+  "dprPdf": "PDF",
+  "dprOpenProject": "Open project",
+  "dprLogProgress": "Log progress",
+  "dprRecordUse": "Record material used"
 }
