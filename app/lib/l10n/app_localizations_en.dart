@@ -2391,4 +2391,16 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get punchNotSaved =>
       'The punch couldn\'t be saved on this phone. Try again.';
+
+  @override
+  String get payVoid => 'Void';
+
+  @override
+  String get payVoidTitle => 'Void this payment?';
+
+  @override
+  String get peopleLedgerPdf => 'Ledger PDF';
+
+  @override
+  String get peopleReportPdf => 'This month\'s attendance PDF';
 }

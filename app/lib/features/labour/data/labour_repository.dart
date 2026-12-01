@@ -42,6 +42,12 @@ abstract interface class LabourRepository {
   Future<void> decideContractorRequest(String paymentId, bool approve, String? reason);
   Future<void> markPaymentPaid(String paymentId, DateTime paidOn, PayMode mode, String? reference);
   Future<void> confirmPayment(String paymentId);
+
+  /// Voids a payment entered by mistake.
+  Future<void> rejectPayment(String paymentId, String reason);
+
+  /// One person's days in a month (table read; RLS decides what is visible).
+  Future<List<DaySummary>> personDays(String? workerId, String? contractorId, DateTime month);
   Future<String> addChowkEntry(String projectId, DateTime date, String trade, int headcount, int ratePaise, double days);
   Future<String> settleParty(String? workerId, String? contractorId, DateTime upTo, bool writeOff, String? reason,
       {String? firmId});
@@ -204,6 +210,20 @@ class SupabaseLabourRepository implements LabourRepository {
 
   @override
   Future<void> confirmPayment(String paymentId) => _rpc('confirm_payment', {'p_payment': paymentId});
+
+  @override
+  Future<void> rejectPayment(String paymentId, String reason) =>
+      _rpc('reject_payment', {'p_payment': paymentId, 'p_reason': reason});
+
+  @override
+  Future<List<DaySummary>> personDays(String? workerId, String? contractorId, DateTime month) => guarded(() async {
+        final start = DateTime(month.year, month.month);
+        final end = DateTime(month.year, month.month + 1);
+        var q = _client.from('attendance_days').select('date, day_type, project_id, flagged');
+        q = workerId != null ? q.eq('worker_id', workerId) : q.eq('contractor_id', contractorId!);
+        final rows = await q.gte('date', dbDay(start)).lt('date', dbDay(end)).order('date', ascending: true);
+        return [for (final r in rows) DaySummary.fromJson(r)];
+      });
 
   @override
   Future<String> addChowkEntry(String projectId, DateTime date, String trade, int headcount, int ratePaise, double days) =>

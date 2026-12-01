@@ -1373,5 +1373,9 @@
     }
   },
   "punchQueueFull": "Too many punches are waiting to sync. Get a signal, then try again.",
-  "punchNotSaved": "The punch couldn't be saved on this phone. Try again."
+  "punchNotSaved": "The punch couldn't be saved on this phone. Try again.",
+  "payVoid": "Void",
+  "payVoidTitle": "Void this payment?",
+  "peopleLedgerPdf": "Ledger PDF",
+  "peopleReportPdf": "This month's attendance PDF"
 }

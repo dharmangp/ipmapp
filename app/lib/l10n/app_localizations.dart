@@ -4113,6 +4113,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The punch couldn\'t be saved on this phone. Try again.'**
   String get punchNotSaved;
+
+  /// No description provided for @payVoid.
+  ///
+  /// In en, this message translates to:
+  /// **'Void'**
+  String get payVoid;
+
+  /// No description provided for @payVoidTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Void this payment?'**
+  String get payVoidTitle;
+
+  /// No description provided for @peopleLedgerPdf.
+  ///
+  /// In en, this message translates to:
+  /// **'Ledger PDF'**
+  String get peopleLedgerPdf;
+
+  /// No description provided for @peopleReportPdf.
+  ///
+  /// In en, this message translates to:
+  /// **'This month\'s attendance PDF'**
+  String get peopleReportPdf;
 }
 
 class _AppLocalizationsDelegate

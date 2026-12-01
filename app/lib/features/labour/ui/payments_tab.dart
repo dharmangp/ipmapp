@@ -46,6 +46,25 @@ class _PaymentsTabState extends ConsumerState<PaymentsTab> {
     await _act(() => ref.read(labourRepositoryProvider).decideContractorRequest(p.id, false, reason));
   }
 
+  Future<void> _void(Payment p) async {
+    final l10n = AppLocalizations.of(context);
+    final c = TextEditingController();
+    final reason = await showDialog<String>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: Text(l10n.payVoidTitle),
+        content: TextField(key: const Key('void.reason'), controller: c, autofocus: true,
+            decoration: InputDecoration(labelText: l10n.stockReason)),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(ctx), child: Text(l10n.actionCancel)),
+          FilledButton(key: const Key('void.confirm'), onPressed: () => Navigator.pop(ctx, c.text.trim()), child: Text(l10n.payVoid)),
+        ],
+      ),
+    );
+    if (reason == null || reason.isEmpty || !mounted) return;
+    await _act(() => ref.read(labourRepositoryProvider).rejectPayment(p.id, reason));
+  }
+
   Future<void> _markPaid(Payment p) async {
     final l10n = AppLocalizations.of(context);
     var mode = PayMode.upi;
@@ -140,6 +159,10 @@ class _PaymentsTabState extends ConsumerState<PaymentsTab> {
                   ],
                   if (p.status == PaymentStatus.pending && canPay)
                     TextButton(key: Key('payment.markPaid.${p.id}'), onPressed: () => _markPaid(p), child: Text(l10n.payMarkPaid)),
+                  if ((p.status == PaymentStatus.pending || p.status == PaymentStatus.pendingVerification) &&
+                      canPay &&
+                      (!p.markedByMe || isAdmin))
+                    TextButton(key: Key('payment.void.${p.id}'), onPressed: () => _void(p), child: Text(l10n.payVoid)),
                   if (p.status == PaymentStatus.pendingVerification && canPay && (!p.markedByMe || isAdmin))
                     TextButton(
                       key: Key('payment.confirm.${p.id}'),

@@ -4,8 +4,11 @@ import 'package:material_ui/material_ui.dart';
 import '../../../core/money/money.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../materials/ui/materials_helpers.dart';
+import '../../firm/state/session_controller.dart';
+import '../../projects/logic/pickers.dart';
 import '../../team/state/team_providers.dart';
 import '../data/labour_repository.dart';
+import '../logic/labour_pdf.dart';
 import '../models/labour.dart';
 import '../state/labour_providers.dart';
 import 'labour_labels.dart';
@@ -117,6 +120,7 @@ class _PersonSheet extends ConsumerWidget {
     final canPay = ref.watch(myPermissionProvider('payroll.manage')).value ?? false;
     final canManage = ref.watch(myPermissionProvider('labour.manage')).value ?? false;
     final balance = ref.watch(balanceProvider((_worker, _contractor)));
+    final firmName = ref.watch(sessionControllerProvider).activeFirm?.name ?? '';
     return Padding(
       padding: const EdgeInsets.all(16),
       child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
@@ -130,6 +134,16 @@ class _PersonSheet extends ConsumerWidget {
             ])),
         const SizedBox(height: 12),
         Wrap(spacing: 8, runSpacing: 8, children: [
+          OutlinedButton(
+            key: const Key('person.report'),
+            onPressed: () => runMaterialsAction(context, () async {
+              final month = DateTime(DateTime.now().year, DateTime.now().month);
+              final days = await ref.read(labourRepositoryProvider).personDays(_worker, _contractor, month);
+              final bytes = await monthlyLabourReportPdf(l10n, firmName, month, days, person.name);
+              return ref.read(pickersProvider).saveFile('Attendance ${person.name}.pdf', bytes, 'application/pdf');
+            }),
+            child: Text(l10n.peopleReportPdf),
+          ),
           if (canManage)
             OutlinedButton(
               key: const Key('person.edit'),
@@ -145,6 +159,19 @@ class _PersonSheet extends ConsumerWidget {
               onPressed: () => showDialog<void>(
                   context: context, builder: (_) => _PayDialog(firmId: firmId, workerId: _worker, contractorId: _contractor)),
               child: Text(l10n.peoplePay),
+            ),
+            OutlinedButton(
+              key: const Key('person.ledger'),
+              onPressed: () => runMaterialsAction(context, () async {
+                final payments = [
+                  for (final p in await ref.read(labourRepositoryProvider).listPayments(firmId, 'all'))
+                    if (p.workerId == person.id || p.contractorId == person.id) p,
+                ];
+                final b = await ref.read(balanceProvider((_worker, _contractor)).future);
+                final bytes = await ledgerPdf(l10n, person.name, payments, b.earned);
+                return ref.read(pickersProvider).saveFile('Ledger ${person.name}.pdf', bytes, 'application/pdf');
+              }),
+              child: Text(l10n.peopleLedgerPdf),
             ),
             OutlinedButton(
               key: const Key('person.settle'),
