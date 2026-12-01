@@ -195,7 +195,8 @@ class FakeProjectsRepository implements ProjectsRepository {
   @override
   Future<List<ProjectComment>> listComments(String projectId) async => comments;
   @override
-  Future<String> addComment(String projectId, String body) => _call('addComment', [projectId, body], 'c1');
+  Future<String> addComment(String projectId, String body, {bool clientVisible = false}) =>
+      _call('addComment', [projectId, body, clientVisible], 'c1');
   @override
   Future<List<ProjectTemplate>> listTemplates(String firmId) async => templates;
   @override

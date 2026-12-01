@@ -34,11 +34,16 @@ class _CommentsTabState extends ConsumerState<CommentsTab> {
     super.dispose();
   }
 
+  bool _shared = false;
+
   Future<void> _send() async {
     setState(() => _busy = true);
     final ok = await runProjectAction(context, ref, widget.project.id,
-        () => ref.read(projectsRepositoryProvider).addComment(widget.project.id, _text.text.trim()));
-    if (ok) _text.clear();
+        () => ref.read(projectsRepositoryProvider).addComment(widget.project.id, _text.text.trim(), clientVisible: _shared));
+    if (ok) {
+      _text.clear();
+      _shared = false;
+    }
     if (mounted) setState(() => _busy = false);
   }
 
@@ -63,6 +68,7 @@ class _CommentsTabState extends ConsumerState<CommentsTab> {
                     subtitle: Text([
                       widget.project.memberById(c.authorId)?.displayName ?? l10n.commentsFormerMember,
                       fmt.format(c.createdAt),
+                      if (c.clientVisible) l10n.commentsClientVisible,
                     ].join(' · ')),
                   ),
               ],
@@ -74,6 +80,14 @@ class _CommentsTabState extends ConsumerState<CommentsTab> {
       Padding(
         padding: const EdgeInsets.all(8),
         child: Row(children: [
+          FilterChip(
+            key: const Key('comments.clientVisible'),
+            avatar: const Icon(Icons.visibility_outlined, size: 18),
+            label: Text(l10n.commentsShareWithClient),
+            selected: _shared,
+            onSelected: (v) => setState(() => _shared = v),
+          ),
+          const SizedBox(width: 8),
           Expanded(
             child: TextField(
               key: const Key('comments.input'),

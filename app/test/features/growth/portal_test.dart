@@ -129,7 +129,7 @@ void main() {
     await tester.enterText(find.byKey(const Key('comment.input')), 'Looks great');
     await tester.tap(find.byKey(const Key('comment.send')));
     await tester.pumpAndSettle();
-    expect(projects.calls['addComment']!.last, ['p1', 'Looks great']);
+    expect(projects.calls['addComment']!.last, ['p1', 'Looks great', false]);
   });
 
   testWidgets('approving needs an option; changes need a comment', (tester) async {

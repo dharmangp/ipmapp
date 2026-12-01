@@ -4498,4 +4498,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get portalWaitingForDesigner =>
       'Your answer is with the designer; a new revision will come here.';
+
+  @override
+  String get commentsClientVisible => 'Client can see this';
+
+  @override
+  String get commentsShareWithClient => 'Visible to the client';
 }

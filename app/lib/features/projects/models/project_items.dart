@@ -195,19 +195,23 @@ class ProjectFile {
 }
 
 class ProjectComment {
-  const ProjectComment({required this.id, this.authorId, required this.body, required this.createdAt});
+  const ProjectComment({required this.id, this.authorId, required this.body, required this.createdAt, this.clientVisible = false});
 
   factory ProjectComment.fromJson(Map<String, dynamic> j) => ProjectComment(
         id: j['id'] as String,
         authorId: j['author_id'] as String?,
         body: j['body'] as String,
         createdAt: _ts(j['created_at']!),
+        clientVisible: j['client_visible'] as bool? ?? false,
       );
 
   final String id;
   final String? authorId;
   final String body;
   final DateTime createdAt;
+
+  /// Shown in the client portal (the client's own comments, or firm comments marked for the client).
+  final bool clientVisible;
 }
 
 class ActivityUpdate {

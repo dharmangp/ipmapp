@@ -63,7 +63,7 @@ void main() {
     await tester.pump();
     await tester.tap(find.byKey(const Key('comments.send')));
     await tester.pumpAndSettle();
-    expect(repo.calls['addComment']!.single, ['p1', 'Tiles arrive Monday']);
+    expect(repo.calls['addComment']!.single, ['p1', 'Tiles arrive Monday', false]);
   });
 
   testWidgets('adding a firm member to the project keeps the existing ones', (tester) async {

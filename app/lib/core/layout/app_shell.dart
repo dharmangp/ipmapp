@@ -43,7 +43,7 @@ class AppShell extends ConsumerWidget {
         ('/leads', NavDestination(icon: Icons.contact_phone_outlined, selectedIcon: Icons.contact_phone, label: l10n.navLeads)),
       if (session.activeFirm?.roles.any((r) => r.isCore && r != AppRole.rider) ?? false)
         ('/reports', NavDestination(icon: Icons.summarize_outlined, selectedIcon: Icons.summarize, label: l10n.navReports)),
-      ('/team', NavDestination(icon: Icons.group_outlined, selectedIcon: Icons.group, label: l10n.navTeam)),
+      if (!clientOnly) ('/team', NavDestination(icon: Icons.group_outlined, selectedIcon: Icons.group, label: l10n.navTeam)),
       if (session.isPlatformAdmin)
         (
           '/owner',

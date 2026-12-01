@@ -7755,6 +7755,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Your answer is with the designer; a new revision will come here.'**
   String get portalWaitingForDesigner;
+
+  /// No description provided for @commentsClientVisible.
+  ///
+  /// In en, this message translates to:
+  /// **'Client can see this'**
+  String get commentsClientVisible;
+
+  /// No description provided for @commentsShareWithClient.
+  ///
+  /// In en, this message translates to:
+  /// **'Visible to the client'**
+  String get commentsShareWithClient;
 }
 
 class _AppLocalizationsDelegate

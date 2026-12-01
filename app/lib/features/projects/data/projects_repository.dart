@@ -59,7 +59,8 @@ abstract interface class ProjectsRepository {
   Future<String> signedUrl(String path);
 
   Future<List<ProjectComment>> listComments(String projectId);
-  Future<String> addComment(String projectId, String body);
+  /// [clientVisible] shows a firm comment in the client portal; a client's own comments are always visible.
+  Future<String> addComment(String projectId, String body, {bool clientVisible = false});
 
   Future<List<ProjectTemplate>> listTemplates(String firmId);
   Future<String> saveAsTemplate(String projectId, String name, {String? replaceTemplateId});
@@ -263,8 +264,8 @@ class SupabaseProjectsRepository implements ProjectsRepository {
       });
 
   @override
-  Future<String> addComment(String projectId, String body) =>
-      _rpc<String>('add_comment', {'p_project_id': projectId, 'p_body': body});
+  Future<String> addComment(String projectId, String body, {bool clientVisible = false}) =>
+      _rpc<String>('add_comment', {'p_project_id': projectId, 'p_body': body, 'p_client_visible': clientVisible});
 
   @override
   Future<List<ProjectTemplate>> listTemplates(String firmId) => guarded(() async {
