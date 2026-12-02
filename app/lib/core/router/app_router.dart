@@ -2,8 +2,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../../features/ai/ui/ai_project_setup_page.dart';
-import '../../features/ai/ui/ask_page.dart';
 import '../../features/auth/ui/check_email_page.dart';
 import '../../features/auth/ui/forgot_password_page.dart';
 import '../../features/auth/ui/otp_page.dart';
@@ -59,8 +57,6 @@ List<RouteBase> shellRoutes() => [
       GoRoute(path: '/', builder: (_, _) => const HomePage()),
       GoRoute(path: '/projects', builder: (_, _) => const ProjectsListPage()),
       GoRoute(path: '/projects/new', builder: (_, _) => const CreateProjectPage()),
-      GoRoute(path: '/projects/new/ai', builder: (_, _) => const AiProjectSetupPage()),
-      GoRoute(path: '/ask', builder: (_, _) => const AskPage()),
       GoRoute(path: '/projects/templates', builder: (_, _) => const TemplatesPage()),
       GoRoute(
         path: '/projects/:id',

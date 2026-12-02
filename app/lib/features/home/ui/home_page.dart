@@ -70,13 +70,6 @@ class HomePage extends ConsumerWidget {
               onTap: () => context.go('/projects'),
             ),
             _Tile(
-              key: const Key('home.ask'),
-              icon: Icons.auto_awesome_outlined,
-              title: l10n.askTitle,
-              body: l10n.homeAskTileBody,
-              onTap: () => context.go('/ask'),
-            ),
-            _Tile(
               key: const Key('home.materials'),
               icon: Icons.inventory_2_outlined,
               title: l10n.navMaterials,

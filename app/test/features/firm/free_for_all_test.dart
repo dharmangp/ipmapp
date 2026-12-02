@@ -3,7 +3,6 @@ import 'package:go_router/go_router.dart';
 import 'package:ipmapp/features/auth/data/auth_repository.dart';
 import 'package:ipmapp/features/auth/ui/sign_up_page.dart';
 import 'package:ipmapp/l10n/app_localizations_en.dart';
-import 'package:material_ui/material_ui.dart';
 
 import '../../helpers/fake_auth_repository.dart';
 import '../../helpers/pump_app.dart';

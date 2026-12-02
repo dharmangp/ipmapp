@@ -19,7 +19,6 @@ class OwnerFirm {
     required this.ownerEmail,
     required this.createdAt,
     required this.trialEndsAt,
-    this.aiUsedMonth = 0,
   });
 
   factory OwnerFirm.fromJson(Map<String, dynamic> j) => OwnerFirm(
@@ -34,7 +33,6 @@ class OwnerFirm {
         ownerEmail: j['owner_email'] as String?,
         createdAt: DateTime.parse(j['created_at'] as String).toLocal(),
         trialEndsAt: DateTime.parse(j['trial_ends_at'] as String).toLocal(),
-        aiUsedMonth: (j['ai_used_month'] as num?)?.toInt() ?? 0,
       );
 
   final String id;
@@ -50,17 +48,13 @@ class OwnerFirm {
   final String? ownerEmail;
   final DateTime createdAt;
   final DateTime trialEndsAt;
-
-  /// AI requests this IST month.
-  final int aiUsedMonth;
 }
 
 class PlanOption {
-  const PlanOption({required this.id, required this.name, this.aiMonthlyLimit = 0});
+  const PlanOption({required this.id, required this.name});
 
   final String id;
   final String name;
-  final int aiMonthlyLimit;
 }
 
 /// Seller details used on subscription invoices (keys seeded in `platform_settings`).
@@ -81,9 +75,6 @@ abstract interface class OwnerConsoleRepository {
   Future<void> extendTrial(String firmId, int days);
 
   Future<void> setPlan(String firmId, String planId, int extraCoreUsers, int extraProjects);
-
-  /// The monthly AI request limit for every firm on [planId].
-  Future<void> setPlanAiLimit(String planId, int limit);
 
   Future<Map<String, dynamic>> exportFirm(String firmId);
 
@@ -108,13 +99,9 @@ class SupabaseOwnerConsoleRepository implements OwnerConsoleRepository {
 
   @override
   Future<List<PlanOption>> listPlans() => guarded(() async {
-        final rows = await _client.from('plans').select('id, name, ai_monthly_limit').eq('is_active', true).order('core_user_limit');
-        return [for (final r in rows) PlanOption(id: r['id'] as String, name: r['name'] as String, aiMonthlyLimit: (r['ai_monthly_limit'] as num?)?.toInt() ?? 0)];
+        final rows = await _client.from('plans').select('id, name').eq('is_active', true).order('core_user_limit');
+        return [for (final r in rows) PlanOption(id: r['id'] as String, name: r['name'] as String)];
       });
-
-  @override
-  Future<void> setPlanAiLimit(String planId, int limit) =>
-      guarded(() => _client.rpc('admin_set_plan_ai_limit', params: {'p_plan': planId, 'p_limit': limit}));
 
   @override
   Future<void> setStatus(String firmId, FirmStatus status) => guarded(

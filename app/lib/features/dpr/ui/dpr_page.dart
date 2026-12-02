@@ -15,7 +15,6 @@ import '../../projects/models/activity.dart';
 import '../../projects/models/project.dart';
 import '../../projects/state/projects_providers.dart';
 import '../../projects/ui/plan/progress_sheet.dart';
-import '../../ai/data/ai_repository.dart';
 import '../../team/state/team_providers.dart';
 import '../data/dpr_repository.dart';
 import '../logic/dpr_draft_cache.dart';
@@ -119,7 +118,6 @@ class _DprBodyState extends ConsumerState<_DprBody> {
   final _note = TextEditingController();
   String? _itemId;
   bool _busy = false;
-  bool _drafting = false;
   bool _savedLocally = false;
 
   Dpr get d => widget.dpr;
@@ -182,27 +180,6 @@ class _DprBodyState extends ConsumerState<_DprBody> {
   }
 
   void _refresh() => refreshDpr(ref);
-
-  /// Fills work done and hindrances from an AI draft; nothing is saved until Save.
-  Future<void> _aiDraft() async {
-    final firmId = ref.read(sessionControllerProvider).activeFirm?.id;
-    if (firmId == null) return;
-    setState(() => _drafting = true);
-    final notes = _workDone.text.trim();
-    final draft = await runMaterialsAction(context, () => ref.read(aiRepositoryProvider).draft('dpr', firmId, {
-          'project_id': d.projectId,
-          'date': dbDay(d.date),
-          if (notes.isNotEmpty) 'notes': notes,
-        }));
-    if (!mounted) return;
-    setState(() {
-      _drafting = false;
-      if (draft != null) {
-        _workDone.text = draft['work_done'] as String? ?? _workDone.text;
-        _hindrances.text = draft['hindrances'] as String? ?? _hindrances.text;
-      }
-    });
-  }
 
   void _snack(String text) => ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(text)));
 
@@ -523,12 +500,6 @@ class _DprBodyState extends ConsumerState<_DprBody> {
         const SizedBox(height: 24),
         Wrap(spacing: 8, runSpacing: 8, crossAxisAlignment: WrapCrossAlignment.center, children: [
           if (editable) ...[
-            TextButton.icon(
-              key: const Key('dpr.ai'),
-              onPressed: _busy || _drafting ? null : _aiDraft,
-              icon: const Icon(Icons.auto_awesome_outlined),
-              label: Text(l10n.aiDraft),
-            ),
             OutlinedButton(key: const Key('dpr.save'), onPressed: _busy ? null : () => _save(), child: Text(l10n.actionSave)),
             FilledButton(key: const Key('dpr.submit'), onPressed: _busy ? null : _submit, child: Text(l10n.dprSubmit)),
           ],

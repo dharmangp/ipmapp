@@ -1,5 +1,3 @@
-import 'dart:convert';
-
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -7,7 +5,6 @@ import 'package:material_ui/material_ui.dart';
 import '../../../core/money/money.dart';
 import '../../../core/money/quantity.dart';
 import '../../../l10n/app_localizations.dart';
-import '../../ai/data/ai_repository.dart';
 import '../../projects/logic/pickers.dart';
 import '../../projects/state/projects_providers.dart';
 import '../../team/state/team_providers.dart';
@@ -68,10 +65,6 @@ class _RequestEditPageState extends ConsumerState<RequestEditPage> {
   final _remarks = TextEditingController();
   final _lines = <_Line>[];
   final _photos = <PickedFile>[];
-
-  /// AI-drafted lines with no catalogue match; each must be matched to an item or removed before saving.
-  final _unmatched = <({String name, String qty, String unit})>[];
-  bool _drafting = false;
   Map<String, RecentOrder> _recent = {};
   bool _busy = false;
   bool _loadedExisting = false;
@@ -136,49 +129,6 @@ class _RequestEditPageState extends ConsumerState<RequestEditPage> {
     setState(() {
       _lines.add(_Line(item));
       _searchKey = '${_lines.length}'; // clears the search field
-    });
-    _refreshRecent();
-  }
-
-  static String _qtyText(num q) => q == q.roundToDouble() ? '${q.toInt()}' : '$q';
-
-  /// Drafts lines from a note and/or photos with AI. Matched items become lines; the rest wait in [_unmatched].
-  Future<void> _aiLines(String firmId, List<CatalogItem> catalog) async {
-    final input = await showModalBottomSheet<({String text, List<PickedFile> photos})>(
-        context: context, isScrollControlled: true, showDragHandle: true, builder: (_) => const _AiRequestSheet());
-    if (input == null || !mounted) return;
-    setState(() => _drafting = true);
-    final draft = await runMaterialsAction(
-        context,
-        () => ref.read(aiRepositoryProvider).draft('material', firmId, {
-              if (_location?.projectId != null) 'project_id': _location!.projectId,
-              if (input.text.isNotEmpty) 'text': input.text,
-              if (input.photos.isNotEmpty)
-                'photos': [for (final p in input.photos) {'mime': p.mime ?? 'image/jpeg', 'base64': base64Encode(p.bytes)}],
-            }));
-    if (!mounted) return;
-    setState(() => _drafting = false);
-    if (draft == null) return;
-    setState(() {
-      for (final l in (draft['lines'] as List? ?? const []).cast<Map>()) {
-        final qty = _qtyText(l['qty'] as num? ?? 1);
-        final item = catalog.where((c) => c.id == l['item_id']).firstOrNull;
-        if (item != null) {
-          _lines.add(_Line(item, qty: qty));
-        } else {
-          _unmatched.add((name: l['name'] as String? ?? '', qty: qty, unit: l['unit'] as String? ?? ''));
-        }
-      }
-    });
-    _refreshRecent();
-  }
-
-  Future<void> _pickFor(int i, List<CatalogItem> catalog) async {
-    final item = await showDialog<CatalogItem>(context: context, builder: (_) => _PickItemDialog(catalog: catalog));
-    if (item == null || !mounted) return;
-    setState(() {
-      final u = _unmatched.removeAt(i);
-      _lines.add(_Line(item, qty: u.qty));
     });
     _refreshRecent();
   }
@@ -251,8 +201,8 @@ class _RequestEditPageState extends ConsumerState<RequestEditPage> {
     ];
     final ready = _location != null &&
         !_busy &&
-        (photoOnly ? _photos.isNotEmpty : _lines.isNotEmpty && _lines.every((l) => l.valid) && _unmatched.isEmpty && !_drafting);
-    final draftReady = _location != null && !_busy && _lines.every((l) => l.valid) && _unmatched.isEmpty && !_drafting && !photoOnly;
+        (photoOnly ? _photos.isNotEmpty : _lines.isNotEmpty && _lines.every((l) => l.valid));
+    final draftReady = _location != null && !_busy && _lines.every((l) => l.valid) && !photoOnly;
 
     return Scaffold(
       appBar: AppBar(title: Text(widget.requestId == null ? l10n.requestNewTitle : l10n.requestEditTitle)),
@@ -295,33 +245,7 @@ class _RequestEditPageState extends ConsumerState<RequestEditPage> {
         if (!photoOnly) ...[
           Text(l10n.requestItems, style: Theme.of(context).textTheme.titleMedium),
           const SizedBox(height: 8),
-          Align(
-            alignment: Alignment.centerLeft,
-            child: TextButton.icon(
-              key: const Key('request.ai'),
-              onPressed: _busy || _drafting ? null : () => _aiLines(firmId, catalog),
-              icon: const Icon(Icons.auto_awesome_outlined),
-              label: Text(l10n.requestAi),
-            ),
-          ),
-          if (_drafting) const LinearProgressIndicator(key: Key('request.ai.drafting')),
           for (var i = 0; i < _lines.length; i++) _lineRow(l10n, i),
-          for (final (i, u) in _unmatched.indexed)
-            ListTile(
-              key: Key('request.unmatched.$i'),
-              contentPadding: EdgeInsets.zero,
-              leading: Icon(Icons.help_outline, color: Theme.of(context).colorScheme.error),
-              title: Text(l10n.requestNotInCatalogue(u.name)),
-              subtitle: Text('${u.qty} ${u.unit}'),
-              trailing: Row(mainAxisSize: MainAxisSize.min, children: [
-                TextButton(key: Key('request.unmatched.pick.$i'), onPressed: () => _pickFor(i, catalog), child: Text(l10n.requestPickItem)),
-                IconButton(
-                  key: Key('request.unmatched.remove.$i'),
-                  icon: const Icon(Icons.close),
-                  onPressed: () => setState(() => _unmatched.removeAt(i)),
-                ),
-              ]),
-            ),
           Autocomplete<CatalogItem>(
             key: ValueKey('search-$_searchKey'),
             displayStringForOption: (c) => c.name,
@@ -472,114 +396,4 @@ String recentOrderText(AppLocalizations l10n, RecentOrder r, String unit) {
     if (r.lastVendor != null) b.write(' ${l10n.requestRecentFrom(r.lastVendor!)}');
   }
   return b.toString();
-}
-
-/// What's needed, in words (the keyboard's mic works for speech) and/or up to four photos.
-/// Keys: `reqai.text`, `reqai.photos`, `reqai.go`.
-class _AiRequestSheet extends ConsumerStatefulWidget {
-  const _AiRequestSheet();
-
-  @override
-  ConsumerState<_AiRequestSheet> createState() => _AiRequestSheetState();
-}
-
-class _AiRequestSheetState extends ConsumerState<_AiRequestSheet> {
-  final _text = TextEditingController();
-  final _photos = <PickedFile>[];
-
-  @override
-  void dispose() {
-    _text.dispose();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context);
-    final ok = _text.text.trim().isNotEmpty || _photos.isNotEmpty;
-    return Padding(
-      padding: EdgeInsets.fromLTRB(16, 0, 16, 16 + MediaQuery.viewInsetsOf(context).bottom),
-      child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-        Text(l10n.requestAi, style: Theme.of(context).textTheme.titleLarge),
-        const SizedBox(height: 8),
-        TextField(
-          key: const Key('reqai.text'),
-          controller: _text,
-          minLines: 2,
-          maxLines: 6,
-          maxLength: 2000,
-          decoration: InputDecoration(hintText: l10n.requestAiHint),
-          onChanged: (_) => setState(() {}),
-        ),
-        Row(children: [
-          OutlinedButton.icon(
-            key: const Key('reqai.photos'),
-            onPressed: _photos.length >= 4
-                ? null
-                : () async {
-                    final picked = await ref.read(pickersProvider).photos(max: 4 - _photos.length, maxWidth: 1600);
-                    if (mounted) setState(() => _photos.addAll(picked.take(4 - _photos.length)));
-                  },
-            icon: const Icon(Icons.photo_camera_outlined),
-            label: Text(l10n.requestAiPhotos),
-          ),
-          const SizedBox(width: 12),
-          if (_photos.isNotEmpty) Text('${_photos.length}'),
-          const Spacer(),
-          FilledButton(
-            key: const Key('reqai.go'),
-            onPressed: ok ? () => Navigator.of(context).pop((text: _text.text.trim(), photos: [..._photos])) : null,
-            child: Text(l10n.requestAiGo),
-          ),
-        ]),
-      ]),
-    );
-  }
-}
-
-/// Picks a catalogue item for an unmatched AI line. Keys: `pick.search`, `pick.item.<id>`.
-class _PickItemDialog extends StatefulWidget {
-  const _PickItemDialog({required this.catalog});
-
-  final List<CatalogItem> catalog;
-
-  @override
-  State<_PickItemDialog> createState() => _PickItemDialogState();
-}
-
-class _PickItemDialogState extends State<_PickItemDialog> {
-  String _q = '';
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context);
-    final items = (_q.trim().isEmpty ? widget.catalog : widget.catalog.where((c) => c.matches(_q))).take(50).toList();
-    return AlertDialog(
-      title: Text(l10n.requestPickItem),
-      content: SizedBox(
-        width: 400,
-        height: 400,
-        child: Column(children: [
-          TextField(
-            key: const Key('pick.search'),
-            autofocus: true,
-            decoration: InputDecoration(prefixIcon: const Icon(Icons.search), hintText: l10n.requestPickSearch),
-            onChanged: (v) => setState(() => _q = v),
-          ),
-          Expanded(
-            child: ListView(children: [
-              for (final c in items)
-                ListTile(
-                  key: Key('pick.item.${c.id}'),
-                  title: Text(c.name),
-                  subtitle: Text(c.unit),
-                  onTap: () => Navigator.of(context).pop(c),
-                ),
-            ]),
-          ),
-        ]),
-      ),
-      actions: [TextButton(onPressed: () => Navigator.of(context).pop(), child: Text(MaterialLocalizations.of(context).cancelButtonLabel))],
-    );
-  }
 }

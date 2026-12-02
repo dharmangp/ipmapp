@@ -34,15 +34,7 @@ class _CreateProjectPageState extends ConsumerState<CreateProjectPage> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Row(children: [
-                Expanded(child: Text(l10n.projectsNew, style: Theme.of(context).textTheme.headlineSmall)),
-                TextButton.icon(
-                  key: const Key('cp.ai'),
-                  onPressed: () => context.go('/projects/new/ai'),
-                  icon: const Icon(Icons.auto_awesome_outlined),
-                  label: Text(l10n.aiSetupStart),
-                ),
-              ]),
+              Text(l10n.projectsNew, style: Theme.of(context).textTheme.headlineSmall),
               const SizedBox(height: 16),
               ProjectForm(
                 submitLabel: l10n.projectsCreate,

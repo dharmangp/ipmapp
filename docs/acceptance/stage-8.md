@@ -1,5 +1,7 @@
 # Stage 8 (AI): acceptance, local
 
+> **Removed on 2 Dec 2026 (owner decision).** The AI features below were taken out of IPMAPP: migration `20261211000001_remove_ai.sql` dropped their tables and functions, and the `ai` function and the app's AI screens and buttons were deleted. Two things stayed: the DPR's work-done text (people type it by hand) and the review fix that hides project budgets from the API. This record is kept as history.
+
 Run on 2 Dec 2026 against the local Supabase stack, on branch `stage-8-ai`.
 
 ## Automated suites
