@@ -63,6 +63,28 @@ To leave out a target (for example Android, until the Android SDK is installed),
 | Windows | `app/build/windows/x64/runner/Release/ipmapp.msix` | Install locally; Microsoft Store later |
 | iOS / macOS | built on a Mac or in Codemagic | TestFlight |
 
+### Store release checklist
+
+IPMAPP is free for every firm (owner decision, Stage 9), so a release has no payment setup. Before the first production release:
+
+1. **Version.**
+   - Raise `version:` in `app/pubspec.yaml`. The number after `+` must go up for every Play upload.
+   - Raise `msix_version` too.
+2. **Production database:** follow "First-time setup for each environment" with `-Env production`.
+3. **Edge Function secrets.** Set them with `npx supabase secrets set --env-file <file> --project-ref <ref>`:
+   - `ANTHROPIC_API_KEY` (AI features)
+   - `RESEND_API_KEY` and `EMAIL_FROM` (emails and scheduled reports)
+4. **AI limits.** Check them in Owner console → AI limits. Every firm uses the starter plan's limit unless you move it to another plan.
+5. **Web:** build with `./scripts/build-all.ps1 -Env production`, then `firebase deploy --only hosting:production`.
+6. **Android (Play Console → Internal testing):**
+   - Upload `app-release.aab`, signed as described below.
+   - Fill in the store listing: name, short and full description, icon, screenshots.
+   - Fill in the Data safety form: account details, location for attendance, photos, and the firm's business data.
+   - Add a **privacy policy URL**. Host the policy on the web domain; Play needs the URL, not a screen in the app.
+7. **Windows:** sign the MSIX with a real code-signing certificate, as described below.
+8. **iOS and macOS:** wait for a Mac or Codemagic, then use TestFlight.
+9. **Backups:** turn on daily backups (and PITR if the plan allows it), and do the restore drill once, as described below.
+
 ### Android signing
 
 Create the upload key once:
