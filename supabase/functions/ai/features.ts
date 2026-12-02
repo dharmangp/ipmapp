@@ -1,5 +1,5 @@
 import type { SupabaseClient } from 'npm:@supabase/supabase-js@2';
-import { draft, type Meter } from '../_shared/claude.ts';
+import { AiFailed, create, draft, type Meter } from '../_shared/claude.ts';
 
 /** The request is malformed; nothing is sent to Claude. */
 export class BadInput extends Error {}
@@ -128,4 +128,205 @@ const bill: Feature = {
   },
 };
 
-export const features: Record<string, Feature> = { project_setup: projectSetup, bill };
+// ---------------------------------------------------------------- DPR draft
+
+/** The caller may not see what they asked about. */
+export class Forbidden extends Error {}
+
+const DATE = /^\d{4}-\d{2}-\d{2}$/;
+const MAX_DPR_PHOTOS = 6;
+
+function toBase64(buf: ArrayBuffer): string {
+  const bytes = new Uint8Array(buf);
+  let bin = '';
+  for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
+  return btoa(bin);
+}
+
+const dpr: Feature = {
+  check(input) {
+    if (!(typeof input.project_id === 'string' && UUID.test(input.project_id))) throw new BadInput('project_id');
+    if (!(typeof input.date === 'string' && DATE.test(input.date))) throw new BadInput('date');
+    if (input.notes != null && !str(input.notes, 0, 2000)) throw new BadInput('notes');
+  },
+  async run({ user, input, meter }) {
+    const { data: report, error } = await user.rpc('get_dpr', { p_project: input.project_id, p_date: input.date });
+    if (error) throw error.message === 'not_authorized' ? new Forbidden() : new Error(error.message);
+
+    // The day's site photos (IST day), at most six.
+    const from = new Date(`${input.date}T00:00:00+05:30`);
+    const to = new Date(from.getTime() + 24 * 3600 * 1000);
+    const files = await rows<{ path: string; mime: string }>(
+      user.from('project_files').select('path, mime').eq('project_id', input.project_id as string).eq('kind', 'photo')
+        .gte('created_at', from.toISOString()).lt('created_at', to.toISOString()).order('created_at').limit(MAX_DPR_PHOTOS));
+    const photos = [];
+    for (const f of files) {
+      if (!IMAGE_MIMES.includes(f.mime)) continue;
+      const { data } = await user.storage.from('project-files').download(f.path);
+      if (data) photos.push(fileBlock({ mime: f.mime, base64: toBase64(await data.arrayBuffer()) }));
+    }
+
+    const out = await draft(meter, {
+      effort: 'low',
+      system:
+        "You draft the daily progress report (DPR) of an interior fit-out site in India. From the day's activity updates, " +
+        "attendance, material movements, issues, the site engineer's notes and the site photos, write two short plain-text " +
+        'sections: work_done (what was done today, by area or trade) and hindrances (what held work up; empty when nothing ' +
+        'did). Use only what the data and photos show. No headings, no markdown.',
+      content: [
+        ...photos,
+        { type: 'text', text: `Report data:\n${JSON.stringify(report)}\n\nSite engineer's notes:\n${(input.notes as string | undefined)?.trim() || '(none)'}` },
+      ],
+      schema: obj({ work_done: { type: 'string' }, hindrances: { type: 'string' } }),
+    });
+    return { work_done: String(out.work_done ?? ''), hindrances: String(out.hindrances ?? '') };
+  },
+};
+
+// ---------------------------------------------------------------- material request
+
+const MAX_CATALOGUE = 800;
+
+const material: Feature = {
+  check(input) {
+    if (!(typeof input.project_id === 'string' && UUID.test(input.project_id))) throw new BadInput('project_id');
+    const photos = input.photos ?? [];
+    if (!Array.isArray(photos) || photos.length > 4 || !photos.every((p) => isFile(p, IMAGE_MIMES))) throw new BadInput('photos');
+    const hasText = str(input.text, 1, 2000);
+    if (input.text != null && !hasText) throw new BadInput('text');
+    if (!hasText && photos.length === 0) throw new BadInput('empty');
+  },
+  async run({ user, firmId, input, meter }) {
+    const items = await rows<{ id: string; name: string; unit: string }>(
+      user.from('catalog_items').select('id, name, unit').eq('firm_id', firmId).eq('active', true).order('name').limit(MAX_CATALOGUE));
+    const out = await draft(meter, {
+      effort: 'low',
+      system: [
+        {
+          type: 'text',
+          text:
+            'You turn a site request for materials (a note and/or photos) from an interior fit-out site in India into ' +
+            "request lines matched to the firm's catalogue. For each thing asked for, give the catalogue item_id when an item " +
+            'clearly matches, otherwise null, plus the name, quantity and unit. Do not invent quantities that are not asked ' +
+            'for or visible; use 1 when the count is unclear.\n\nCatalogue (id, name, unit):\n' +
+            items.map((i) => `${i.id}\t${i.name}\t${i.unit}`).join('\n'),
+          cache_control: { type: 'ephemeral' },
+        },
+      ],
+      content: [
+        ...((input.photos as FileIn[] | undefined) ?? []).map(fileBlock),
+        { type: 'text', text: `Request:\n${(input.text as string | undefined)?.trim() || '(see photos)'}` },
+      ],
+      schema: obj({
+        lines: arr(obj({ item_id: nullable('string'), name: { type: 'string' }, qty: { type: 'number' }, unit: { type: 'string' } })),
+      }),
+    });
+    const known = new Set(items.map((i) => i.id));
+    return {
+      lines: ((out.lines as { item_id: string | null; name: string; qty: number; unit: string }[]) ?? []).map((l) => ({
+        item_id: l.item_id && known.has(l.item_id) ? l.item_id : null,
+        name: String(l.name ?? ''),
+        qty: typeof l.qty === 'number' && l.qty > 0 ? l.qty : 1,
+        unit: String(l.unit ?? ''),
+      })),
+    };
+  },
+};
+
+// ---------------------------------------------------------------- Ask IPMAPP
+
+const ASK_TABLES = [
+  'projects', 'activities', 'issues', 'snags', 'variations', 'material_requests', 'purchase_bills', 'payments',
+  'sales_invoices', 'client_receipts', 'expenses', 'vendors', 'dprs', 'leads', 'boq_lines',
+];
+const ASK_OPS = ['eq', 'neq', 'gt', 'gte', 'lt', 'lte', 'ilike', 'is'];
+const MAX_TOOL_ROUNDS = 6;
+const IDENT = /^[a-z_][a-z0-9_]*$/;
+const SELECT = /^\s*(\*|[a-z_][a-z0-9_]*(\s*,\s*[a-z_][a-z0-9_]*)*)\s*$/;
+
+type Query = {
+  table: string;
+  select: string;
+  filters: { column: string; op: string; value: string | number | boolean | null }[];
+  order: { column: string; ascending: boolean } | null;
+  limit: number;
+};
+
+/** Runs one read as the asking user: RLS and column grants decide what comes back; the firm is always fixed. */
+async function runQuery(user: SupabaseClient, firmId: string, q: Query): Promise<{ ok: boolean; text: string }> {
+  if (!ASK_TABLES.includes(q?.table)) return { ok: false, text: `Unknown table. Use one of: ${ASK_TABLES.join(', ')}` };
+  if (typeof q.select !== 'string' || !SELECT.test(q.select)) return { ok: false, text: 'select must be * or a comma-separated list of columns' };
+  let b = user.from(q.table).select(q.select).eq('firm_id', firmId);
+  for (const f of q.filters ?? []) {
+    if (!IDENT.test(f?.column ?? '') || !ASK_OPS.includes(f?.op)) return { ok: false, text: `Bad filter ${JSON.stringify(f)}` };
+    b = b.filter(f.column, f.op, f.op === 'is' ? String(f.value) : (f.value as string));
+  }
+  if (q.order && IDENT.test(q.order.column ?? '')) b = b.order(q.order.column, { ascending: !!q.order.ascending });
+  const { data, error } = await b.limit(Math.min(Math.max(Number(q.limit) || 50, 1), 200));
+  return error ? { ok: false, text: error.message } : { ok: true, text: JSON.stringify(data) };
+}
+
+const ask: Feature = {
+  check(input) {
+    if (!str(input.question, 3, 500)) throw new BadInput('question');
+    const h = input.history ?? [];
+    if (!Array.isArray(h) || h.length > 10 || !h.every((m) => (m?.role === 'user' || m?.role === 'assistant') && str(m?.text, 1, 4000))) {
+      throw new BadInput('history');
+    }
+  },
+  async run({ user, firmId, input, meter }) {
+    const today = new Date(Date.now() + 5.5 * 3600 * 1000).toISOString().slice(0, 10);
+    const system =
+      "You answer questions about an Indian interior design firm's own projects, money and site work, for one person in " +
+      `that firm. Firm id: ${firmId}. Today (IST): ${today}. Use the query tool to read data; it runs with this person's ` +
+      'own access, so some tables, rows or columns may be hidden or refused. Answer only from what the queries return; ' +
+      "if the data isn't visible to this person, say so plainly. Money columns ending in _paise are in paise: show rupees " +
+      '(divide by 100) in Indian format, e.g. ₹1,25,000. Keep answers short and plain, without markdown tables.';
+    const tools = [{
+      name: 'query',
+      description:
+        'Read rows from one table of the firm, as the asking person. Filters are ANDed. Returns JSON rows or an error. ' +
+        `Tables: ${ASK_TABLES.join(', ')}. Use select "*" first if unsure of the columns.`,
+      strict: true,
+      input_schema: obj({
+        table: { type: 'string', enum: ASK_TABLES },
+        select: { type: 'string' },
+        filters: arr(obj({ column: { type: 'string' }, op: { type: 'string', enum: ASK_OPS }, value: { anyOf: [{ type: 'string' }, { type: 'number' }, { type: 'boolean' }, { type: 'null' }] } })),
+        order: { anyOf: [obj({ column: { type: 'string' }, ascending: { type: 'boolean' } }), { type: 'null' }] },
+        limit: { type: 'integer' },
+      }),
+    }];
+    // deno-lint-ignore no-explicit-any
+    const messages: any[] = [
+      ...((input.history as { role: string; text: string }[] | undefined) ?? []).map((m) => ({ role: m.role, content: m.text })),
+      { role: 'user', content: (input.question as string).trim() },
+    ];
+    for (let round = 0; round <= MAX_TOOL_ROUNDS; round++) {
+      const r = await create(meter, {
+        system,
+        messages,
+        // deno-lint-ignore no-explicit-any
+        tools: tools as any,
+        // @ts-ignore: output_config may be newer than the SDK's beta types
+        output_config: { effort: 'medium' },
+      });
+      if (r.stop_reason !== 'tool_use') {
+        const answer = r.content.filter((b) => b.type === 'text').map((b) => (b as { text: string }).text).join('').trim();
+        if (!answer) throw new AiFailed('empty');
+        return { answer };
+      }
+      if (round === MAX_TOOL_ROUNDS) break;
+      messages.push({ role: 'assistant', content: r.content });
+      const results = [];
+      for (const b of r.content) {
+        if (b.type !== 'tool_use') continue;
+        const res = b.name === 'query' ? await runQuery(user, firmId, b.input as Query) : { ok: false, text: 'Unknown tool' };
+        results.push({ type: 'tool_result', tool_use_id: b.id, content: res.text, ...(res.ok ? {} : { is_error: true }) });
+      }
+      messages.push({ role: 'user', content: results });
+    }
+    throw new AiFailed('too_many_rounds');
+  },
+};
+
+export const features: Record<string, Feature> = { project_setup: projectSetup, bill, dpr, material, ask };

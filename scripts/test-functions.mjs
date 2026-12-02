@@ -269,6 +269,70 @@ try {
     'at the limit the request is refused without calling Claude', JSON.stringify(limited));
   psql(`update public.plans set ai_monthly_limit = 100 where id = 'starter';`);
 
+  // ---- ai: DPR draft, material request, Ask IPMAPP ----
+  const proj = psql(`
+    begin;
+    select tests.authenticate_as(tests.get_user_id('ai-adm-${TAG}@x.in'));
+    select set_config('t.p', public.create_project('${aiFirm}', 'AI Site ${TAG}', '{"start_date":"2026-11-02"}')::text, false);
+    select tests.clear_authentication();
+    commit;
+    select current_setting('t.p') || ' ' || (now() at time zone 'Asia/Kolkata')::date;`).split('\n').pop().split(' ');
+  const [aiProject, today] = proj;
+  const photoPath = `${aiFirm}/projects/${aiProject}/ai-${TAG}.png`;
+  const up = await fetch(`${API}/storage/v1/object/project-files/${photoPath}`, {
+    method: 'POST', headers: { Authorization: `Bearer ${SERVICE}`, 'Content-Type': 'image/png' }, body: Buffer.from(png, 'base64'),
+  });
+  check(up.ok, 'test photo uploaded', `${up.status}`);
+  psql(`insert into public.project_files (firm_id, project_id, kind, path, name, mime, size_bytes)
+        values ('${aiFirm}', '${aiProject}', 'photo', '${photoPath}', 'site.png', 'image/png', 68);`);
+  canned.dpr = { work_done: 'Kitchen base units fixed.', hindrances: 'Laminate delivery late.' };
+  const dpr = await ai(adm, { feature: 'dpr', firm_id: aiFirm, project_id: aiProject, date: today, notes: 'plumber absent' });
+  check(dpr.status === 200 && dpr.json?.draft?.work_done === 'Kitchen base units fixed.' && dpr.json?.draft?.hindrances === 'Laminate delivery late.',
+    'the DPR draft returns work done and hindrances', JSON.stringify(dpr));
+  const dprHit = aiHits.at(-1);
+  check(dprHit?.messages?.[0]?.content?.some((b) => b.type === 'image') && dprHit?.output_config?.effort === 'low',
+    'the day\'s photo is sent, at low effort', JSON.stringify(dprHit?.messages?.[0]?.content?.map((b) => b.type)));
+  const dprSe = await ai(se, { feature: 'dpr', firm_id: aiFirm, project_id: aiProject, date: today });
+  check(dprSe.status === 403 && !dprSe.json?.draft, 'no DPR draft for a project the caller cannot see', JSON.stringify(dprSe));
+
+  const items = psql(`
+    insert into public.catalog_items (firm_id, name, unit) values ('${aiFirm}', 'Plywood 18mm BWR', 'sheet') returning id;`).split('\n')[0];
+  canned.material = { lines: [
+    { item_id: items, name: 'Plywood 18mm BWR', qty: 12, unit: 'sheet' },
+    { item_id: '00000000-0000-0000-0000-000000000000', name: 'Edge band 2mm', qty: 50, unit: 'm' },
+  ] };
+  const mat = await ai(adm, { feature: 'material', firm_id: aiFirm, project_id: aiProject, text: '12 sheets ply and 50 m edge band' });
+  check(mat.status === 200 && mat.json?.draft?.lines?.[0]?.item_id === items && mat.json?.draft?.lines?.[1]?.item_id === null,
+    'material lines keep known catalogue items and clear unknown ones', JSON.stringify(mat));
+  check(JSON.stringify(aiHits.at(-1)?.system ?? '').includes('Plywood 18mm BWR'), 'the catalogue is sent to Claude');
+  const matBad = await ai(adm, { feature: 'material', firm_id: aiFirm, project_id: aiProject });
+  check(matBad.status === 400, 'a material request needs text or photos', JSON.stringify(matBad));
+
+  psql(`insert into public.purchase_bills (id, firm_id, vendor_id, cost_head_id, bill_no, bill_date, due_date, bill_type, total_paise)
+        select gen_random_uuid(), '${aiFirm}', id, '${headId}', 'PB-${TAG}', current_date, current_date, 'gst', 1770000 from public.vendors
+        where firm_id = '${aiFirm}' order by name limit 1;`);
+  const askWith = (token) => {
+    aiQueue.push(() => ({ stop_reason: 'tool_use', content: [{ type: 'tool_use', id: 'tu_1', name: 'query',
+      input: { table: 'purchase_bills', select: 'bill_no, total_paise', filters: [], order: null, limit: 10 } }] }));
+    aiQueue.push(() => ({ stop_reason: 'end_turn', content: [{ type: 'text', text: 'Here is what I found.' }] }));
+    return ai(token, { feature: 'ask', firm_id: aiFirm, question: 'What purchase bills are pending?' });
+  };
+  const toolResult = () => JSON.stringify(aiHits.at(-1)?.messages?.at(-1)?.content ?? []);
+  const askAdm = await askWith(adm);
+  check(askAdm.status === 200 && askAdm.json?.draft?.answer === 'Here is what I found.' && toolResult().includes('1770000'),
+    'Ask runs the query as the admin and answers', `${JSON.stringify(askAdm)} ${toolResult()}`);
+  const askSe = await askWith(se);
+  check(askSe.status === 200 && toolResult().includes('tool_result') && !toolResult().includes('1770000'),
+    'Ask as a site engineer cannot read bill amounts', toolResult());
+  check((aiHits.at(-1)?.tools ?? []).length === 1 && aiHits.at(-1)?.tools?.[0]?.name === 'query', 'Ask offers one read-only query tool');
+  for (let i = 0; i < 8; i++) { // 6 tool rounds + 1 last call that still asks for a tool
+    aiQueue.push(() => ({ stop_reason: 'tool_use', content: [{ type: 'tool_use', id: `tu_l${i}`, name: 'query',
+      input: { table: 'projects', select: 'name', filters: [], order: null, limit: 1 } }] }));
+  }
+  const loop = await ai(adm, { feature: 'ask', firm_id: aiFirm, question: 'Keep looking forever' });
+  check(loop.status === 422 && aiQueue.length === 1, 'Ask stops after 6 tool rounds', `${JSON.stringify(loop)} queue=${aiQueue.length}`);
+  aiQueue.length = 0;
+
   // ---- no API key: skipped ----
   await startServe('supabase/functions/.env.nokey');
   psql(`insert into public.email_outbox (firm_id, to_email, subject, html) values ('${firm}', 'e-${TAG}@x.in', 'Nokey', '<p>n</p>');`);

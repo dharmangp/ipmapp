@@ -4,7 +4,7 @@
 import { createClient } from 'npm:@supabase/supabase-js@2';
 import { json, serviceClient } from '../_shared/client.ts';
 import { AiFailed, newMeter } from '../_shared/claude.ts';
-import { BadInput, features } from './features.ts';
+import { BadInput, features, Forbidden } from './features.ts';
 
 const MAX_BODY = 12 * 1024 * 1024;
 const STATUS: Record<string, number> = { not_authorized: 403, firm_read_only: 403, ai_limit_reached: 429 };
@@ -52,6 +52,7 @@ Deno.serve(async (req) => {
     return json({ draft });
   } catch (e) {
     if (e instanceof BadInput) return json({ error: 'bad_input' }, 400);
+    if (e instanceof Forbidden) return json({ error: 'not_authorized' }, 403);
     if (!(e instanceof AiFailed)) console.error('ai', input.feature, e);
     return json({ error: 'ai_failed' }, 422);
   } finally {
