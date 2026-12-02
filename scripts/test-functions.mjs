@@ -39,6 +39,38 @@ const stub = http.createServer((req, res) => {
 });
 await new Promise((r) => stub.listen(STUB_PORT, '0.0.0.0', r));
 
+// ---- Anthropic stub: answers /v1/messages from canned drafts, picked by the requested output schema ----
+const AI_PORT = 54398;
+const aiHits = [];
+const aiQueue = []; // functions (body) => partial message, used before the canned drafts
+const canned = {};
+const aiKind = (b) => {
+  const props = Object.keys(b.output_config?.format?.schema?.properties ?? {});
+  if (props.includes('skip_codes')) return 'project_setup';
+  if (props.includes('vendor_name')) return 'bill';
+  if (props.includes('work_done')) return 'dpr';
+  if (props.includes('lines')) return 'material';
+  return 'ask';
+};
+const aiStub = http.createServer((req, res) => {
+  let body = '';
+  req.on('data', (c) => (body += c));
+  req.on('end', () => {
+    const b = JSON.parse(body || '{}');
+    aiHits.push(b);
+    const last = JSON.stringify(b.messages?.at(-1)?.content ?? '');
+    let reply;
+    if (aiQueue.length) reply = aiQueue.shift()(b);
+    else if (last.includes('#refuse')) reply = { stop_reason: 'refusal', content: [] };
+    else if (last.includes('#badjson')) reply = { stop_reason: 'end_turn', content: [{ type: 'text', text: 'not json' }] };
+    else reply = { stop_reason: 'end_turn', content: [{ type: 'text', text: JSON.stringify(canned[aiKind(b)] ?? {}) }] };
+    res.writeHead(200, { 'content-type': 'application/json' });
+    res.end(JSON.stringify({ id: `msg_${aiHits.length}`, type: 'message', role: 'assistant', model: 'claude-opus-5-5',
+      stop_sequence: null, stop_details: null, usage: { input_tokens: 100, output_tokens: 20 }, ...reply }));
+  });
+});
+await new Promise((r) => aiStub.listen(AI_PORT, '0.0.0.0', r));
+
 // ---- helpers ----
 const statusText = execFileSync(NPX, ['supabase', 'status', '-o', 'json'], { cwd: root, shell: true }).toString();
 const status = JSON.parse(statusText.slice(statusText.indexOf('{')));
@@ -148,6 +180,95 @@ try {
   const afterRetry = psql(`select status from public.email_outbox where to_email = 'd-${TAG}@x.in';`);
   check(afterRetry === 'sent', 'and is sent on the next run', afterRetry);
 
+  // ---- ai: auth, limits, project setup, bill reading ----
+  const signIn = async (email) => {
+    const r = await fetch(`${API}/auth/v1/token?grant_type=password`, {
+      method: 'POST', headers: { apikey: status.ANON_KEY, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email, password: 'password123' }),
+    });
+    return (await r.json()).access_token;
+  };
+  const ai = async (token, body) => {
+    const res = await fetch(`${API}/functions/v1/ai`, {
+      method: 'POST',
+      headers: { ...(token ? { Authorization: `Bearer ${token}` } : {}), apikey: status.ANON_KEY, 'Content-Type': 'application/json' },
+      body: JSON.stringify(body),
+    });
+    const text = await res.text();
+    try { return { status: res.status, json: JSON.parse(text) }; } catch { return { status: res.status, text }; }
+  };
+  const aiSeed = psql(`
+    begin;
+    select tests.create_user('ai-adm-${TAG}@x.in');
+    select tests.create_user('ai-se-${TAG}@x.in');
+    select tests.authenticate_as(tests.get_user_id('ai-adm-${TAG}@x.in'));
+    select set_config('t.f', public.create_firm('AI ${TAG}', null)::text, false);
+    select public.invite_member(current_setting('t.f')::uuid, 'ai-se-${TAG}@x.in', null, '{site_engineer}');
+    select tests.clear_authentication();
+    update public.firms set status = 'free_forever' where id = current_setting('t.f')::uuid;
+    commit;
+    select current_setting('t.f') || ' ' ||
+      (select min(code) from public.template_activities t join public.project_templates p on p.id = t.template_id
+        where p.firm_id = current_setting('t.f')::uuid and p.is_default and t.optional) || ' ' ||
+      (select id::text from public.cost_heads where firm_id = current_setting('t.f')::uuid order by position limit 1);`);
+  const [aiFirm, optCode, headId] = aiSeed.split('\n').pop().split(' ');
+  const adm = await signIn(`ai-adm-${TAG}@x.in`);
+  const se = await signIn(`ai-se-${TAG}@x.in`);
+  canned.project_setup = {
+    skip_codes: [optCode, 'ZZ9'], days: [{ code: optCode, days: 4 }, { code: 'ZZ9', days: 3 }],
+    add: [{ phase_no: 3, name: 'Wallpaper', days: 2 }],
+    budget: [{ cost_head_id: headId, amount_paise: 1500000 }, { cost_head_id: '00000000-0000-0000-0000-000000000000', amount_paise: 5 }],
+    notes: 'Kitchen first',
+  };
+  canned.bill = {
+    vendor_name: 'Shree Traders', gstin: '27AAPFU0939F1ZV', bill_no: 'B-77', bill_date: '2026-11-30',
+    lines: [{ description: 'Plywood 18mm', qty: 10, rate_paise: 150000, gst_rate: 18 }],
+    taxable_paise: 1500000, tax_paise: 270000, total_paise: 1770000,
+  };
+  const usageRows = () => psql(`select count(*) || ' ' || count(*) filter (where ok) from public.ai_usage where firm_id = '${aiFirm}';`);
+
+  const noAuth = await ai(null, { feature: 'ask', firm_id: aiFirm, question: 'hi there' });
+  check(noAuth.status === 401, 'ai refuses a call without a user token', `${noAuth.status}`);
+  const seSetup = await ai(se, { feature: 'project_setup', firm_id: aiFirm, brief: '3BHK, 1400 sqft, budget 18 lakh' });
+  check(seSetup.status === 403, 'a site engineer cannot draft a project', JSON.stringify(seSetup));
+  const bad = await ai(adm, { feature: 'project_setup', firm_id: aiFirm, brief: 'short' });
+  check(bad.status === 400 && usageRows() === '0 0', 'bad input is refused before a slot is used', `${JSON.stringify(bad)} ${usageRows()}`);
+
+  const setup = await ai(adm, { feature: 'project_setup', firm_id: aiFirm, brief: '3BHK, 1400 sqft, modular kitchen, budget 18 lakh' });
+  const d = setup.json?.draft ?? {};
+  check(setup.status === 200 && JSON.stringify(d.skip_codes) === JSON.stringify([optCode]) && d.days?.[optCode] === 4 && !('ZZ9' in (d.days ?? {}))
+    && d.budget?.length === 1 && d.add?.length === 1 && typeof d.template_id === 'string',
+    'project setup returns a proposal with unknown codes and heads dropped', JSON.stringify(setup));
+  const lastHit = aiHits.at(-1);
+  check(lastHit?.model === 'claude-opus-5-5' && lastHit?.fallbacks === 'default' && lastHit?.output_config?.effort === 'medium',
+    'Claude is called with the model, fallbacks and effort', JSON.stringify({ m: lastHit?.model, f: lastHit?.fallbacks, o: lastHit?.output_config?.effort }));
+  check(aiHits.length === 1, 'one Claude call per draft', `${aiHits.length}`);
+
+  psql(`insert into public.vendors (firm_id, name, gstin) values ('${aiFirm}', 'Shree Traders', '27AAPFU0939F1ZV');`);
+  const png = 'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==';
+  const bill = await ai(adm, { feature: 'bill', firm_id: aiFirm, file: { mime: 'image/png', base64: png } });
+  check(bill.status === 200 && bill.json?.draft?.bill_no === 'B-77' && typeof bill.json?.draft?.vendor_id === 'string',
+    'bill reading prefills the bill and matches the vendor by GSTIN', JSON.stringify(bill));
+  check(aiHits.at(-1)?.messages?.[0]?.content?.[0]?.type === 'image', 'the bill photo is sent as an image');
+  psql(`insert into public.vendors (firm_id, name, gstin) values ('${aiFirm}', 'Shree Traders Two', '27AAPFU0939F1ZV');`);
+  const bill2 = await ai(adm, { feature: 'bill', firm_id: aiFirm, file: { mime: 'image/png', base64: png } });
+  check(bill2.status === 200 && bill2.json?.draft?.vendor_id === null, 'two vendors with that GSTIN leave the vendor unset', JSON.stringify(bill2));
+
+  const refused = await ai(adm, { feature: 'project_setup', firm_id: aiFirm, brief: 'please #refuse this brief' });
+  check(refused.status === 422 && refused.json?.error === 'ai_failed', 'a refusal is reported as ai_failed', JSON.stringify(refused));
+  const badJson = await ai(adm, { feature: 'project_setup', firm_id: aiFirm, brief: 'please #badjson this brief' });
+  check(badJson.status === 422, 'an unreadable answer is reported as ai_failed', JSON.stringify(badJson));
+  check(usageRows() === '5 3', 'every call that passed the limit is logged, failures as not ok', usageRows());
+  const tokens = psql(`select coalesce(sum(input_tokens), 0) || ' ' || count(*) filter (where model is null) from public.ai_usage where firm_id = '${aiFirm}';`);
+  check(tokens === '500 0', 'tokens are recorded for every call', tokens);
+
+  psql(`update public.plans set ai_monthly_limit = 5 where id = 'starter';`);
+  const before = aiHits.length;
+  const limited = await ai(adm, { feature: 'project_setup', firm_id: aiFirm, brief: '2BHK refresh, budget 6 lakh' });
+  check(limited.status === 429 && limited.json?.error === 'ai_limit_reached' && aiHits.length === before,
+    'at the limit the request is refused without calling Claude', JSON.stringify(limited));
+  psql(`update public.plans set ai_monthly_limit = 100 where id = 'starter';`);
+
   // ---- no API key: skipped ----
   await startServe('supabase/functions/.env.nokey');
   psql(`insert into public.email_outbox (firm_id, to_email, subject, html) values ('${firm}', 'e-${TAG}@x.in', 'Nokey', '<p>n</p>');`);
@@ -166,6 +287,7 @@ try {
 } finally {
   await stopServe();
   stub.close();
+  aiStub.close();
 }
 
 console.log(failures === 0 ? 'ALL FUNCTION CHECKS PASSED' : `${failures} FUNCTION CHECK(S) FAILED`);
