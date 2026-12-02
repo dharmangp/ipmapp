@@ -10,6 +10,10 @@ select tests.authenticate_as(tests.get_user_id('other@x.in'));
 select public.create_firm('Other Firm', null);
 select tests.authenticate_as(tests.get_user_id('adm@x.in'));
 select set_config('t.f', public.create_firm('Firm F', null)::text, true);
+-- New firms are free since Stage 9; this test checks trial behaviour, so it puts the firm on a trial.
+select tests.clear_authentication();
+update public.firms set status = 'trial' where id = current_setting('t.f')::uuid;
+select tests.authenticate_as(tests.get_user_id('adm@x.in'));
 select public.invite_member(current_setting('t.f')::uuid, 'se@x.in', null, '{site_engineer}');
 
 select set_config('t.p', public.create_project(current_setting('t.f')::uuid, 'Sharma Residence',

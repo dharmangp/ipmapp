@@ -6,6 +6,10 @@ select tests.create_user('adm@x.in');
 select tests.create_user('con@x.in');
 select tests.authenticate_as(tests.get_user_id('adm@x.in'));
 select set_config('t.f', public.create_firm('Firm F', null)::text, true);
+-- New firms are free since Stage 9; this test checks trial behaviour, so it puts the firm on a trial.
+select tests.clear_authentication();
+update public.firms set status = 'trial' where id = current_setting('t.f')::uuid;
+select tests.authenticate_as(tests.get_user_id('adm@x.in'));
 select public.invite_member(current_setting('t.f')::uuid, 'con@x.in', null, '{contractor}');
 select set_config('t.p', public.create_project(current_setting('t.f')::uuid, 'Proj P', '{"start_date":"2026-12-01"}')::text, true);
 select set_config('t.q', public.create_project(current_setting('t.f')::uuid, 'Proj Q', '{"start_date":"2026-12-01"}')::text, true);

@@ -15,7 +15,11 @@ select set_config('t.firm', public.create_firm('Studio O21', '27aapfu0939f1zv'):
 select isnt(nullif(current_setting('t.firm'), ''), null, 'create_firm returns an id');
 select is((select gstin from public.firms where id = current_setting('t.firm')::uuid), '27AAPFU0939F1ZV', 'GSTIN stored upper-case');
 select is((select state_code from public.firms where id = current_setting('t.firm')::uuid), '27', 'state_code from GSTIN');
-select is((select status::text from public.firms where id = current_setting('t.firm')::uuid), 'trial', 'new firm is on trial');
+select is((select status::text from public.firms where id = current_setting('t.firm')::uuid), 'free_forever', 'new firm is free (Stage 9)');
+-- New firms are free since Stage 9; this test checks trial behaviour, so it puts the firm on a trial.
+select tests.clear_authentication();
+update public.firms set status = 'trial' where id = current_setting('t.firm')::uuid;
+select tests.authenticate_as(tests.get_user_id('u@x.in'));
 select ok((select trial_ends_at between now() + interval '14 days' - interval '1 minute'
                                    and now() + interval '14 days' + interval '1 minute'
            from public.firms where id = current_setting('t.firm')::uuid), 'trial ends in 14 days');
@@ -45,7 +49,7 @@ select is(public.bootstrap_firm_from_signup(), null, 'no firm_name metadata → 
 select tests.clear_authentication();
 
 -- Write mode by status and time (trial ends at T = now()).
-insert into public.firms (id, name, trial_ends_at) values ('00000000-0000-0000-0000-0000000000f1', 'Mode Test', now());
+insert into public.firms (id, name, status, trial_ends_at) values ('00000000-0000-0000-0000-0000000000f1', 'Mode Test', 'trial', now());
 select is(public.firm_write_mode('00000000-0000-0000-0000-0000000000f1', now() - interval '1 day'), 'full', 'trial before end → full');
 select is(public.firm_write_mode('00000000-0000-0000-0000-0000000000f1', now() + interval '1 day'), 'free_roles_only', 'trial just ended → free_roles_only');
 select is(public.firm_write_mode('00000000-0000-0000-0000-0000000000f1', now() + interval '31 days'), 'none', 'trial ended >30 days → none');

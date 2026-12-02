@@ -14,6 +14,10 @@ select throws_ok($$ select public.normalize_in_phone('5876543210') $$, 'P0001', 
 select tests.create_user('adm@x.in');
 select tests.authenticate_as(tests.get_user_id('adm@x.in'));
 select set_config('t.f', public.create_firm('Firm F', null)::text, true);
+-- New firms are free since Stage 9; this test checks trial behaviour, so it puts the firm on a trial.
+select tests.clear_authentication();
+update public.firms set status = 'trial' where id = current_setting('t.f')::uuid;
+select tests.authenticate_as(tests.get_user_id('adm@x.in'));
 
 -- Invite by phone, accept after OTP sign-in (auth stores phone without '+').
 select lives_ok(format($$ select public.invite_member(%L, null, '98765 43210', '{contractor}') $$, current_setting('t.f')),

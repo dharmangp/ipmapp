@@ -7,6 +7,10 @@ insert into public.platform_admins (user_id) values (tests.get_user_id('owner@x.
 select tests.create_user('adm@x.in');
 select tests.authenticate_as(tests.get_user_id('adm@x.in'));
 select set_config('t.f', public.create_firm('Firm F', null)::text, true);
+-- New firms are free since Stage 9; this test checks the trial plan's project limit, so it puts the firm on a trial.
+select tests.clear_authentication();
+update public.firms set status = 'trial' where id = current_setting('t.f')::uuid;
+select tests.authenticate_as(tests.get_user_id('adm@x.in'));
 select public.create_project(current_setting('t.f')::uuid, 'One', '{"start_date":"2026-12-01"}');
 select public.create_project(current_setting('t.f')::uuid, 'Two', '{"start_date":"2026-12-01"}');
 select public.set_project_status(public.create_project(current_setting('t.f')::uuid, 'Three', '{"start_date":"2026-12-01"}'), 'archived');
