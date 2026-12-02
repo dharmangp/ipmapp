@@ -46,8 +46,8 @@
 - [ ] **Step 1:** `git checkout -b stage-8-ai` from `main` (at `e41b9c0`).
 - [ ] **Step 2:** Create `.superpowers/sdd/2026-12-02-ipmapp-stage8-ai/` holding:
   - `progress.md` (the ledger)
-  - `dbgate.sh [reset] [file]`, recreated: it puts Docker's `resourcesin` on PATH, optionally runs `npx supabase db reset`, then `npx supabase test db` and prints the tail
-  - `apptest.sh [path]`, recreated: it sets `PUB_CACHE=C:\dev\pub-cache` and puts `C:\devlutterin` on PATH, then runs `flutter test [path]` in `app/`
+  - `dbgate.sh [reset] [file]`, recreated: it puts Docker's `resources\bin` on PATH, optionally runs `npx supabase db reset`, then `npx supabase test db` and prints the tail
+  - `apptest.sh [path]`, recreated: it sets `PUB_CACHE=C:\dev\pub-cache` and puts `C:\dev\flutter\bin` on PATH, then runs `flutter test [path]` in `app/`
   - `add_arb.py KEY VALUE [placeholders-json]`, recreated: it adds a key to `app/lib/l10n/app_en.arb` and exits 1 when the key already exists
 
   The 7B copies of these scripts were deleted with that workspace.
