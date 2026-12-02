@@ -247,7 +247,7 @@ abstract class AppLocalizations {
   /// No description provided for @signUpTrialNote.
   ///
   /// In en, this message translates to:
-  /// **'14-day free trial. No card needed.'**
+  /// **'Free for every firm. No card needed.'**
   String get signUpTrialNote;
 
   /// No description provided for @tabEmail.
@@ -361,7 +361,7 @@ abstract class AppLocalizations {
   /// No description provided for @actionCreateFirmAndTrial.
   ///
   /// In en, this message translates to:
-  /// **'Create firm & start free trial'**
+  /// **'Create firm'**
   String get actionCreateFirmAndTrial;
 
   /// No description provided for @actionBackToSignIn.
@@ -1321,7 +1321,7 @@ abstract class AppLocalizations {
   /// No description provided for @createFirmBody.
   ///
   /// In en, this message translates to:
-  /// **'Create your firm to start a 14-day free trial.'**
+  /// **'Create your firm to get started. IPMAPP is free.'**
   String get createFirmBody;
 
   /// No description provided for @actionCreateFirm.

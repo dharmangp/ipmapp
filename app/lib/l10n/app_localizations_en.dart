@@ -96,7 +96,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get signUpTitle => 'Create your firm\'s account';
 
   @override
-  String get signUpTrialNote => '14-day free trial. No card needed.';
+  String get signUpTrialNote => 'Free for every firm. No card needed.';
 
   @override
   String get tabEmail => 'Email';
@@ -153,7 +153,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get actionHaveAccount => 'Already have an account? Sign in';
 
   @override
-  String get actionCreateFirmAndTrial => 'Create firm & start free trial';
+  String get actionCreateFirmAndTrial => 'Create firm';
 
   @override
   String get actionBackToSignIn => 'Back to sign in';
@@ -715,7 +715,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get createFirmTitle => 'Set up your firm';
 
   @override
-  String get createFirmBody => 'Create your firm to start a 14-day free trial.';
+  String get createFirmBody =>
+      'Create your firm to get started. IPMAPP is free.';
 
   @override
   String get actionCreateFirm => 'Create firm';
