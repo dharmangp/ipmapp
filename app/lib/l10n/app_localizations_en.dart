@@ -4900,4 +4900,29 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get requestPickSearch => 'Search the catalogue';
+
+  @override
+  String get askTitle => 'Ask IPMAPP';
+
+  @override
+  String get askHelp =>
+      'Ask about your firm\'s projects, money and site work in plain English. Answers use only what you can see in the app.';
+
+  @override
+  String askUsage(int used, int limit) {
+    return '$used of $limit AI requests used this month';
+  }
+
+  @override
+  String get askHint => 'e.g. What is pending payment for Sharma Residence?';
+
+  @override
+  String get askSend => 'Ask';
+
+  @override
+  String get askFailed => 'Couldn\'t answer that. Try rephrasing.';
+
+  @override
+  String get homeAskTileBody =>
+      'Questions about your projects and money, in plain English';
 }

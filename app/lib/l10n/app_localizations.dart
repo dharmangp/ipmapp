@@ -8409,6 +8409,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Search the catalogue'**
   String get requestPickSearch;
+
+  /// No description provided for @askTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask IPMAPP'**
+  String get askTitle;
+
+  /// No description provided for @askHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask about your firm\'s projects, money and site work in plain English. Answers use only what you can see in the app.'**
+  String get askHelp;
+
+  /// No description provided for @askUsage.
+  ///
+  /// In en, this message translates to:
+  /// **'{used} of {limit} AI requests used this month'**
+  String askUsage(int used, int limit);
+
+  /// No description provided for @askHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. What is pending payment for Sharma Residence?'**
+  String get askHint;
+
+  /// No description provided for @askSend.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask'**
+  String get askSend;
+
+  /// No description provided for @askFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t answer that. Try rephrasing.'**
+  String get askFailed;
+
+  /// No description provided for @homeAskTileBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Questions about your projects and money, in plain English'**
+  String get homeAskTileBody;
 }
 
 class _AppLocalizationsDelegate

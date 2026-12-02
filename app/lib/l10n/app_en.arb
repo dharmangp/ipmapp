@@ -2901,5 +2901,22 @@
     }
   },
   "requestPickItem": "Pick item",
-  "requestPickSearch": "Search the catalogue"
+  "requestPickSearch": "Search the catalogue",
+  "askTitle": "Ask IPMAPP",
+  "askHelp": "Ask about your firm's projects, money and site work in plain English. Answers use only what you can see in the app.",
+  "askUsage": "{used} of {limit} AI requests used this month",
+  "@askUsage": {
+    "placeholders": {
+      "used": {
+        "type": "int"
+      },
+      "limit": {
+        "type": "int"
+      }
+    }
+  },
+  "askHint": "e.g. What is pending payment for Sharma Residence?",
+  "askSend": "Ask",
+  "askFailed": "Couldn't answer that. Try rephrasing.",
+  "homeAskTileBody": "Questions about your projects and money, in plain English"
 }
