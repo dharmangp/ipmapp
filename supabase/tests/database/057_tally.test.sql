@@ -83,7 +83,7 @@ select is((select sum((e ->> 'amount_paise')::bigint)::bigint from jsonb_array_e
 select is(pg_temp.amt('receipt', 'RC-1', 'Bank'), 5000000::bigint, 'receipt: Dr Bank');
 select is((select string_agg((e ->> 'ledger') || '=' || (e ->> 'amount_paise'), ', ' order by (e ->> 'amount_paise')::bigint desc)
            from jsonb_array_elements(pg_temp.v('journal') -> 'vouchers') x, jsonb_array_elements(x -> 'entries') e),
-  'Wages=2200000, Salary deductions=-50000, Staff advances=-200000, Ramesh=-1950000', 'wages journal');
+  'Wages=2200000, Salary deductions=-50000, Ramesh=-2150000', 'wages journal (advance recovery settles the worker''s own ledger)');
 select ok(not (pg_temp.v('purchase')::text like '%Other Firm Vendor%'), 'another firm''s bill never appears');
 
 -- Mapping and unmapped
