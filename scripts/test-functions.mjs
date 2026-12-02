@@ -334,6 +334,37 @@ try {
   check(loop.status === 422 && aiQueue.length === 1, 'Ask stops after 6 tool rounds', `${JSON.stringify(loop)} queue=${aiQueue.length}`);
   aiQueue.length = 0;
 
+  // ---- ai: review fixes (CORS for the web app, project budgets hidden from Ask, long history) ----
+  const pre = await fetch(`${API}/functions/v1/ai`, {
+    method: 'OPTIONS',
+    headers: { Origin: 'http://localhost:3000', 'Access-Control-Request-Method': 'POST',
+      'Access-Control-Request-Headers': 'authorization,apikey,content-type,x-client-info' },
+  });
+  const allowHeaders = (pre.headers.get('access-control-allow-headers') ?? '').toLowerCase();
+  check(pre.status === 200 && pre.headers.get('access-control-allow-origin') && allowHeaders.includes('authorization')
+    && allowHeaders.includes('x-client-info'), 'the browser preflight is answered with CORS headers',
+    `${pre.status} ${pre.headers.get('access-control-allow-origin')} ${allowHeaders}`);
+  const badCors = await fetch(`${API}/functions/v1/ai`, {
+    method: 'POST', headers: { Authorization: `Bearer ${adm}`, apikey: status.ANON_KEY, 'Content-Type': 'application/json', Origin: 'http://localhost:3000' },
+    body: JSON.stringify({ feature: 'ask', firm_id: aiFirm, question: 'x' }),
+  });
+  check(badCors.status === 400 && badCors.headers.get('access-control-allow-origin') === '*',
+    'error answers carry CORS headers too, so the web app can read the error', `${badCors.status} ${badCors.headers.get('access-control-allow-origin')}`);
+
+  psql(`update public.projects set budget_paise = 180000000 where id = '${aiProject}';`);
+  aiQueue.push(() => ({ stop_reason: 'tool_use', content: [{ type: 'tool_use', id: 'tu_b', name: 'query',
+    input: { table: 'projects', select: 'name, budget_paise', filters: [], order: null, limit: 10 } }] }));
+  aiQueue.push(() => ({ stop_reason: 'end_turn', content: [{ type: 'text', text: 'I cannot see budgets.' }] }));
+  const askBudget = await ai(se, { feature: 'ask', firm_id: aiFirm, question: 'What is the budget for AI Site?' });
+  check(askBudget.status === 200 && toolResult().includes('"is_error":true') && !toolResult().includes('180000000'),
+    'Ask as a site engineer cannot read project budgets', toolResult());
+
+  const longAnswer = 'x'.repeat(6000);
+  const askLong = await ai(adm, { feature: 'ask', firm_id: aiFirm, question: 'And the next one?',
+    history: [{ role: 'user', text: 'List everything' }, { role: 'assistant', text: longAnswer }] });
+  check(askLong.status === 200, 'a long earlier answer in the history does not block the next question', JSON.stringify(askLong).slice(0, 200));
+  check(JSON.stringify(aiHits.at(-1)?.messages ?? []).length < 6000, 'long history is clipped before it goes to Claude');
+
   // ---- no API key: skipped ----
   await startServe('supabase/functions/.env.nokey');
   psql(`insert into public.email_outbox (firm_id, to_email, subject, html) values ('${firm}', 'e-${TAG}@x.in', 'Nokey', '<p>n</p>');`);

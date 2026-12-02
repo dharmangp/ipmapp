@@ -243,6 +243,7 @@ const ASK_TABLES = [
 ];
 const ASK_OPS = ['eq', 'neq', 'gt', 'gte', 'lt', 'lte', 'ilike', 'is'];
 const MAX_TOOL_ROUNDS = 6;
+const MAX_HISTORY_TEXT = 4000;
 const IDENT = /^[a-z_][a-z0-9_]*$/;
 const SELECT = /^\s*(\*|[a-z_][a-z0-9_]*(\s*,\s*[a-z_][a-z0-9_]*)*)\s*$/;
 
@@ -272,7 +273,7 @@ const ask: Feature = {
   check(input) {
     if (!str(input.question, 3, 500)) throw new BadInput('question');
     const h = input.history ?? [];
-    if (!Array.isArray(h) || h.length > 10 || !h.every((m) => (m?.role === 'user' || m?.role === 'assistant') && str(m?.text, 1, 4000))) {
+    if (!Array.isArray(h) || h.length > 10 || !h.every((m) => (m?.role === 'user' || m?.role === 'assistant') && str(m?.text, 1, 100000))) {
       throw new BadInput('history');
     }
   },
@@ -300,7 +301,8 @@ const ask: Feature = {
     }];
     // deno-lint-ignore no-explicit-any
     const messages: any[] = [
-      ...((input.history as { role: string; text: string }[] | undefined) ?? []).map((m) => ({ role: m.role, content: m.text })),
+      // Earlier answers can be long; only their start is needed for context.
+      ...((input.history as { role: string; text: string }[] | undefined) ?? []).map((m) => ({ role: m.role, content: m.text.slice(0, MAX_HISTORY_TEXT) })),
       { role: 'user', content: (input.question as string).trim() },
     ];
     for (let round = 0; round <= MAX_TOOL_ROUNDS; round++) {

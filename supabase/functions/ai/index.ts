@@ -2,14 +2,27 @@
 // user's RLS. Reserves a usage slot (ai_begin), asks Claude for a draft, records the tokens (ai_finish) and
 // returns the draft. It never writes business data: the person reviews the draft and saves it themselves.
 import { createClient } from 'npm:@supabase/supabase-js@2';
-import { json, serviceClient } from '../_shared/client.ts';
+import { json as plainJson, serviceClient } from '../_shared/client.ts';
 import { AiFailed, newMeter } from '../_shared/claude.ts';
 import { BadInput, features, Forbidden } from './features.ts';
 
 const MAX_BODY = 12 * 1024 * 1024;
+
+// The web app calls this from the browser, so every answer (errors too) carries CORS headers and the preflight is answered.
+const CORS = {
+  'Access-Control-Allow-Origin': '*',
+  'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type',
+  'Access-Control-Allow-Methods': 'POST, OPTIONS',
+};
+const json = (body: unknown, status = 200) => {
+  const r = plainJson(body, status);
+  for (const [k, v] of Object.entries(CORS)) r.headers.set(k, v);
+  return r;
+};
 const STATUS: Record<string, number> = { not_authorized: 403, firm_read_only: 403, ai_limit_reached: 429 };
 
 Deno.serve(async (req) => {
+  if (req.method === 'OPTIONS') return new Response('ok', { headers: CORS });
   const auth = req.headers.get('Authorization') ?? '';
   if (!/^Bearer\s+\S+/i.test(auth)) return json({ error: 'unauthorized' }, 401);
   if (req.method !== 'POST') return json({ error: 'bad_input' }, 405);
