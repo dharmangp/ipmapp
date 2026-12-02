@@ -9,6 +9,8 @@ This runbook covers how IPMAPP runs, gets updated and is backed up.
 The studio's real data lives in the **site stack**: a second local Supabase that runs beside the development one. It has its own name (`ipmapp-site`), ports (API on `http://127.0.0.1:55321`, database on 55322, Studio on 55323) and Docker volumes. Development commands such as `npx supabase db reset` and the test suites only touch the dev stack, so they can't wipe the studio's data.
 
 > **Never run `npx supabase db reset --workdir deploy/site`.** It would erase the studio's data. The scripts below never do.
+>
+> `./scripts/site.ps1 update` copies migrations into the real data, so it only runs from a clean `main` branch.
 
 ### First-time setup
 
@@ -56,7 +58,7 @@ The studio's real data lives in the **site stack**: a second local Supabase that
 
 ### After each new version of IPMAPP
 
-1. Update the site. This applies only the new migrations; data is kept.
+1. On `main`, with the new version merged, update the site. This applies only the new migrations; data is kept.
 
    ```powershell
    ./scripts/site.ps1 update
@@ -85,7 +87,12 @@ The studio's real data lives in the **site stack**: a second local Supabase that
 - **Old backups.** Only after a checked backup are backups older than 30 days removed.
 - **The log.** Each run adds a line to `backup.log` in the backup folder. `FAILED` means no backup was made that night; old ones are kept.
 - **Same drive is refused.** A folder on the same drive as Docker's data (normally C:) is refused, because a backup there dies with the drive.
-- **If the PC was off** at backup time, the backup runs at the next sign-in.
+- **If the PC was off** at backup time, the backup runs at the next sign-in. It waits for Docker to start, and retries up to 3 times.
+- **The newest 7 backups are always kept**, however old they are. Only older ones beyond that are removed after 30 days.
+- **Failures are always logged.** Every run is also written to `%LOCALAPPDATA%\IPMAPPackup.log`, which exists even when the backup drive is missing.
+- **Stale backups show up.** `./scripts/site.ps1 start` (which runs at every sign-in) and `status` warn when the newest backup is more than 2 days old.
+- **A site that has lost its firms is not rotated.** If the site suddenly has no firms but the last backup had some, the run fails, keeps every old backup, and saves itself as `.suspect`. Check the site before doing anything else.
+- **The site's ports are kept off the network.** The installer adds a Windows Firewall rule blocking ports 55320–55329 from other devices. It needs administrator rights; the installer prints the command when run without them.
 
 ### Restore after a disk failure or on a new PC
 
@@ -99,6 +106,14 @@ The studio's real data lives in the **site stack**: a second local Supabase that
    Type `RESTORE` to confirm. It loads the database and the stored files.
 
    It refuses to run on a site that already has firms or logins, so it can never overwrite real data.
+
+   **The backup must match the site's migrations.** If you set up the site from a newer version than the backup, the restore refuses and lists the difference. In that case:
+   1. Check out the version the backup was made with (`git checkout <commit>`).
+   2. Run `./scripts/site.ps1 update -AllowBranch`.
+   3. Restore.
+   4. Switch back to `main` and run `./scripts/site.ps1 update`.
+
+   **A failed restore changes nothing**, because the whole restore runs as one transaction. You can fix the cause and run it again.
 3. Rebuild and install the app (step 4), then sign in as before.
 
 The full backup → wipe → restore cycle is tested on the dev stack by `./scripts/site-restore-test.ps1`.

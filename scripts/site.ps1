@@ -3,17 +3,24 @@
   Runs the single-machine "site" Supabase stack, which holds the studio's real data. It sits beside the dev stack with
   its own project id (ipmapp-site), ports (5532x) and Docker volumes, so dev commands never touch it.
 .DESCRIPTION
-  start   Wait for Docker, start the site, print its API URL and publishable key.
+  start   Wait for Docker, start the site, print its API URL and warn when the newest backup is old. Refuses to create
+          a new empty database when the site's database volume is missing (run `update` to create the site).
   stop    Stop the site. Its data stays in its Docker volumes.
-  update  Regenerate the site config, copy in the repo's migrations and functions, apply only pending migrations
-          (never a reset), and set the vault secrets the scheduled jobs use.
+  update  Regenerate the site config, copy in the migrations and functions from a clean `main`, start the site if
+          needed, apply only pending migrations (never a reset), and set the vault secrets the scheduled jobs use.
+          -AllowBranch lets it run from another branch or a changed supabase/ folder (testing, or a restore that needs
+          an older version).
   status  The site's state, pending migrations and the newest backup.
   env     Write .env.site (API URL and publishable key) for ./scripts/build-all.ps1 -Env site.
   Never run `supabase db reset --workdir deploy/site`: it would wipe the real data.
 .EXAMPLE
   ./scripts/site.ps1 update
 #>
-param([Parameter(Mandatory)][ValidateSet('start', 'stop', 'update', 'status', 'env')][string]$Cmd)
+param(
+    [Parameter(Mandatory)][ValidateSet('start', 'stop', 'update', 'status', 'env')][string]$Cmd,
+    [switch]$AllowBranch,
+    [string]$VolumeName = 'supabase_db_ipmapp-site'
+)
 $ErrorActionPreference = 'Stop'
 $root = Split-Path $PSScriptRoot -Parent
 $site = Join-Path $root 'deploy\site'
@@ -28,16 +35,18 @@ function Invoke-Cli([string[]]$cliArgs) {
     $ErrorActionPreference = 'Stop'
     return @{ Code = $LASTEXITCODE; Out = $out }
 }
-function Test-SiteRunning {
+function Get-Health {
     $ErrorActionPreference = 'Continue'  # docker writes "no such object" to stderr when the site was never started
-    $h = docker inspect -f '{{.State.Health.Status}}' $db 2>$null
-    return $h -eq 'healthy'
+    return (docker inspect -f '{{.State.Health.Status}}' $db 2>$null)
+}
+function Get-Json([string]$text) {
+    $from = $text.IndexOf('{')
+    return ($text.Substring($from, $text.LastIndexOf('}') - $from + 1) | ConvertFrom-Json)
 }
 function Get-SiteStatus {
     $r = Invoke-Cli @('status', '-o', 'json')
     if ($r.Code -ne 0) { throw "supabase status failed:`n$($r.Out)" }
-    $from = $r.Out.IndexOf('{')
-    return ($r.Out.Substring($from, $r.Out.LastIndexOf('}') - $from + 1) | ConvertFrom-Json)
+    return Get-Json $r.Out
 }
 function Wait-Docker {
     $ErrorActionPreference = 'Continue'
@@ -48,13 +57,39 @@ function Wait-Docker {
     }
     throw 'Docker is not running. Start Docker Desktop (Settings > General > Start Docker Desktop when you sign in).'
 }
-function Start-Site {
+function Wait-Healthy {
+    for ($i = 0; $i -lt 36; $i++) {
+        if ((Get-Health) -eq 'healthy') { return }
+        Start-Sleep -Seconds 5
+    }
+    throw "The site database did not become ready ($(Get-Health))."
+}
+function Test-VolumeExists {
+    $ErrorActionPreference = 'Continue'
+    docker volume inspect $VolumeName *> $null
+    return $LASTEXITCODE -eq 0
+}
+function Start-Site([switch]$Create) {
     Wait-Docker
     if (-not (Test-Path (Join-Path $siteSupabase 'config.jsonc'))) { throw 'The site is not set up yet. Run ./scripts/site.ps1 update first.' }
+    # Without its volume, `supabase start` would quietly make a brand-new empty database, and the nightly backups would
+    # then copy an empty site. Only `update` (first-time setup, or before a restore) may create it.
+    if (-not $Create -and -not (Test-VolumeExists)) {
+        throw "There is no site database (Docker volume $VolumeName is missing). If this is a new PC or the data was lost, run ./scripts/site.ps1 update, then restore the newest backup (docs/operations.md). Nothing was created."
+    }
     $r = Invoke-Cli @('start')
     if ($r.Code -ne 0) { throw "supabase start failed:`n$($r.Out)" }
-    $s = Get-SiteStatus
-    Write-Host "Site running. API: $($s.API_URL)"
+    Wait-Healthy
+    Write-Host "Site running. API: $((Get-SiteStatus).API_URL)"
+}
+function Assert-CleanMain {
+    if ($AllowBranch) { return }
+    $ErrorActionPreference = 'Continue'
+    $branch = (git -C $root rev-parse --abbrev-ref HEAD 2>$null | Out-String).Trim()
+    $changes = (git -C $root status --porcelain -- supabase 2>$null | Out-String).Trim()
+    $ErrorActionPreference = 'Stop'
+    if ($branch -ne 'main') { throw "update copies migrations into the real data, so it runs from main only (this is '$branch'). Switch to main, or pass -AllowBranch if you mean it." }
+    if ($changes) { throw "supabase/ has uncommitted changes; commit them on main first (or pass -AllowBranch):`n$changes" }
 }
 function Set-VaultSecrets {
     $s = Get-SiteStatus
@@ -88,36 +123,45 @@ function Sync-Repo {
     }
     $global:LASTEXITCODE = 0
 }
+function Show-Backups {
+    $dir = $env:IPMAPP_BACKUP_DIR
+    if (-not $dir) { Write-Host 'Backups: no backup folder set (run ./scripts/site-install-tasks.ps1).'; return }
+    if (-not (Test-Path $dir)) { Write-Host "Backups: the backup folder $dir is missing (is the drive plugged in?). No backups are being made."; return }
+    $last = Get-ChildItem $dir -File | Where-Object { $_.Name -match '^ipmapp-\d{8}-\d{4}\.dump$' } | Sort-Object LastWriteTime -Descending | Select-Object -First 1
+    if (-not $last) { Write-Host "Backups: none yet in $dir."; return }
+    $days = ((Get-Date) - $last.LastWriteTime).TotalDays
+    if ($days -gt 2) { Write-Host "Backups: WARNING the newest backup ($($last.Name)) is $([int]$days) days old. Check $dir\backup.log." }
+    else { Write-Host "Backups: newest is $($last.Name), $([int]($days * 24)) hours old." }
+}
 
 switch ($Cmd) {
-    'start' { Start-Site }
+    'start' {
+        Start-Site
+        Show-Backups
+    }
     'stop' {
         $r = Invoke-Cli @('stop')
         if ($r.Code -ne 0) { throw "supabase stop failed:`n$($r.Out)" }
         Write-Host 'Site stopped. Its data is kept.'
     }
     'update' {
+        Assert-CleanMain
         Sync-Repo
-        if (Test-SiteRunning) {
-            $r = Invoke-Cli @('migration', 'up', '--local')
-            if ($r.Code -ne 0) { throw "migration up failed:`n$($r.Out)" }
-            Write-Host 'Pending migrations applied.'
-        } else {
-            Start-Site  # a first start applies every migration
-        }
+        if ((Get-Health) -ne 'healthy') { Start-Site -Create }
+        # Always apply pending migrations: starting a site that already has its volume does not apply them.
+        $r = Invoke-Cli @('migration', 'up')
+        if ($r.Code -ne 0) { throw "migration up failed:`n$($r.Out)" }
         Set-VaultSecrets
         Write-Host 'Site updated.'
     }
     'status' {
-        if (Test-SiteRunning) { Write-Host 'Site: running' } else { Write-Host 'Site: stopped' }
-        $r = Invoke-Cli @('migration', 'list', '--local')
-        Write-Host $r.Out
-        $dir = $env:IPMAPP_BACKUP_DIR
-        if ($dir -and (Test-Path $dir)) {
-            $last = Get-ChildItem $dir -Filter 'ipmapp-*.dump' | Sort-Object LastWriteTime -Descending | Select-Object -First 1
-            if ($last) { Write-Host "Newest backup: $($last.Name), $([int]((Get-Date) - $last.LastWriteTime).TotalHours) hours old" }
-            else { Write-Host "No backups yet in $dir" }
-        } else { Write-Host 'Backup folder not set (IPMAPP_BACKUP_DIR).' }
+        if ((Get-Health) -eq 'healthy') { Write-Host 'Site: running' } else { Write-Host 'Site: stopped' }
+        $r = Invoke-Cli @('migration', 'list')
+        if ($r.Code -eq 0 -and $r.Out.Contains('"migrations"')) {
+            $pending = @((Get-Json $r.Out).migrations | Where-Object { -not $_.remote }).Count
+            Write-Host "Pending migrations: $pending"
+        } else { Write-Host 'Pending migrations: unknown (is the site running?)' }
+        Show-Backups
     }
     'env' {
         $s = Get-SiteStatus
