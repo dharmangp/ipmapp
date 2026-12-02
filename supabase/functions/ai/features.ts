@@ -88,6 +88,8 @@ const projectSetup: Feature = {
       budget: ((out.budget as { cost_head_id: string; amount_paise: number }[]) ?? [])
         .filter((b) => headIds.has(b.cost_head_id) && Number.isInteger(b.amount_paise) && b.amount_paise >= 0),
       notes: typeof out.notes === 'string' ? out.notes : '',
+      activities: acts,
+      cost_heads: heads,
     };
   },
 };

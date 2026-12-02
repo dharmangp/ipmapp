@@ -8235,6 +8235,108 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Bill draft created and sent to accounts to check and issue.'**
   String get boqBillSentToAccounts;
+
+  /// No description provided for @errorAiLimitReached.
+  ///
+  /// In en, this message translates to:
+  /// **'Your firm has used this month\'s AI requests.'**
+  String get errorAiLimitReached;
+
+  /// No description provided for @errorAiFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t get an AI draft. Try again, or fill it in yourself.'**
+  String get errorAiFailed;
+
+  /// No description provided for @aiSetupStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan with AI'**
+  String get aiSetupStart;
+
+  /// No description provided for @aiSetupTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan a project with AI'**
+  String get aiSetupTitle;
+
+  /// No description provided for @aiBrief.
+  ///
+  /// In en, this message translates to:
+  /// **'Brief'**
+  String get aiBrief;
+
+  /// No description provided for @aiBriefHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Rooms, scope, area, budget and dates, in a few lines'**
+  String get aiBriefHint;
+
+  /// No description provided for @aiPropose.
+  ///
+  /// In en, this message translates to:
+  /// **'Propose a plan'**
+  String get aiPropose;
+
+  /// No description provided for @aiProposalTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Proposed plan'**
+  String get aiProposalTitle;
+
+  /// No description provided for @aiProposalHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Check the plan: untick optional work to skip it, change the days, remove added activities. Nothing is saved until you create the project.'**
+  String get aiProposalHelp;
+
+  /// No description provided for @aiDays.
+  ///
+  /// In en, this message translates to:
+  /// **'Days'**
+  String get aiDays;
+
+  /// No description provided for @aiAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'Added activities'**
+  String get aiAdded;
+
+  /// No description provided for @aiBudget.
+  ///
+  /// In en, this message translates to:
+  /// **'Budget split'**
+  String get aiBudget;
+
+  /// No description provided for @aiCreateProject.
+  ///
+  /// In en, this message translates to:
+  /// **'Create project'**
+  String get aiCreateProject;
+
+  /// No description provided for @ownerColAi.
+  ///
+  /// In en, this message translates to:
+  /// **'AI'**
+  String get ownerColAi;
+
+  /// No description provided for @ownerAiShort.
+  ///
+  /// In en, this message translates to:
+  /// **'AI {count}'**
+  String ownerAiShort(int count);
+
+  /// No description provided for @ownerAiLimits.
+  ///
+  /// In en, this message translates to:
+  /// **'AI limits'**
+  String get ownerAiLimits;
+
+  /// No description provided for @ownerAiLimitsHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'AI requests a firm on each plan can make per month.'**
+  String get ownerAiLimitsHelp;
 }
 
 class _AppLocalizationsDelegate

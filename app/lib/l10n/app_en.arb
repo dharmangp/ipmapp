@@ -2848,5 +2848,29 @@
   "tallyKindClients": "Clients (projects)",
   "tallyKindCostHeads": "Cost heads",
   "tallyKindFixed": "Bank, cash, GST and others",
-  "boqBillSentToAccounts": "Bill draft created and sent to accounts to check and issue."
+  "boqBillSentToAccounts": "Bill draft created and sent to accounts to check and issue.",
+  "errorAiLimitReached": "Your firm has used this month's AI requests.",
+  "errorAiFailed": "Couldn't get an AI draft. Try again, or fill it in yourself.",
+  "aiSetupStart": "Plan with AI",
+  "aiSetupTitle": "Plan a project with AI",
+  "aiBrief": "Brief",
+  "aiBriefHint": "Rooms, scope, area, budget and dates, in a few lines",
+  "aiPropose": "Propose a plan",
+  "aiProposalTitle": "Proposed plan",
+  "aiProposalHelp": "Check the plan: untick optional work to skip it, change the days, remove added activities. Nothing is saved until you create the project.",
+  "aiDays": "Days",
+  "aiAdded": "Added activities",
+  "aiBudget": "Budget split",
+  "aiCreateProject": "Create project",
+  "ownerColAi": "AI",
+  "ownerAiShort": "AI {count}",
+  "@ownerAiShort": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ownerAiLimits": "AI limits",
+  "ownerAiLimitsHelp": "AI requests a firm on each plan can make per month."
 }

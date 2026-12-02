@@ -35,7 +35,10 @@ class FakeOwnerConsoleRepository implements OwnerConsoleRepository {
 
   @override
   Future<List<PlanOption>> listPlans() async =>
-      const [PlanOption(id: 'starter', name: 'Starter'), PlanOption(id: 'growth', name: 'Growth')];
+      const [PlanOption(id: 'starter', name: 'Starter', aiMonthlyLimit: 100), PlanOption(id: 'growth', name: 'Growth', aiMonthlyLimit: 300)];
+
+  @override
+  Future<void> setPlanAiLimit(String planId, int limit) async => _record('setPlanAiLimit', [planId, limit]);
 
   @override
   Future<void> setStatus(String firmId, FirmStatus status) async => _record('setStatus', [firmId, status]);
@@ -58,4 +61,11 @@ class FakeOwnerConsoleRepository implements OwnerConsoleRepository {
 
   @override
   Future<void> setSetting(String key, Object? value) async => _record('setSetting', [key, value]);
+}
+
+extension OwnerFirmAi on OwnerFirm {
+  OwnerFirm copyWithAi(int used) => OwnerFirm(
+        id: id, name: name, status: status, planId: planId, coreUsers: coreUsers, activeProjects: activeProjects,
+        membersTotal: membersTotal, storageBytes: storageBytes, ownerEmail: ownerEmail, createdAt: createdAt,
+        trialEndsAt: trialEndsAt, aiUsedMonth: used);
 }

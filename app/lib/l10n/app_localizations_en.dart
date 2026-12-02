@@ -4801,4 +4801,62 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get boqBillSentToAccounts =>
       'Bill draft created and sent to accounts to check and issue.';
+
+  @override
+  String get errorAiLimitReached =>
+      'Your firm has used this month\'s AI requests.';
+
+  @override
+  String get errorAiFailed =>
+      'Couldn\'t get an AI draft. Try again, or fill it in yourself.';
+
+  @override
+  String get aiSetupStart => 'Plan with AI';
+
+  @override
+  String get aiSetupTitle => 'Plan a project with AI';
+
+  @override
+  String get aiBrief => 'Brief';
+
+  @override
+  String get aiBriefHint =>
+      'Rooms, scope, area, budget and dates, in a few lines';
+
+  @override
+  String get aiPropose => 'Propose a plan';
+
+  @override
+  String get aiProposalTitle => 'Proposed plan';
+
+  @override
+  String get aiProposalHelp =>
+      'Check the plan: untick optional work to skip it, change the days, remove added activities. Nothing is saved until you create the project.';
+
+  @override
+  String get aiDays => 'Days';
+
+  @override
+  String get aiAdded => 'Added activities';
+
+  @override
+  String get aiBudget => 'Budget split';
+
+  @override
+  String get aiCreateProject => 'Create project';
+
+  @override
+  String get ownerColAi => 'AI';
+
+  @override
+  String ownerAiShort(int count) {
+    return 'AI $count';
+  }
+
+  @override
+  String get ownerAiLimits => 'AI limits';
+
+  @override
+  String get ownerAiLimitsHelp =>
+      'AI requests a firm on each plan can make per month.';
 }

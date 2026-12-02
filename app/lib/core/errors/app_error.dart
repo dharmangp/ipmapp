@@ -32,6 +32,8 @@ enum AppErrorCode {
   signoffPending('signoff_pending'),
   approvalLocked('approval_locked'),
   overBilled('over_billed'),
+  aiLimitReached('ai_limit_reached'),
+  aiFailed('ai_failed'),
   network(null),
   unknown(null);
 
@@ -51,6 +53,11 @@ class AppException implements Exception {
   @override
   String toString() => 'AppException(${code.name})';
 }
+
+/// The app error for a server code such as `ai_limit_reached`; [AppErrorCode.unknown] when it isn't one we explain.
+AppErrorCode appErrorFromServerCode(String? code) => code == 'bad_input'
+    ? AppErrorCode.invalidInput
+    : AppErrorCode.values.firstWhere((c) => c.serverCode != null && c.serverCode == code, orElse: () => AppErrorCode.unknown);
 
 AppErrorCode appErrorFrom(Object error) {
   if (error is AppException) return error.code;
@@ -99,6 +106,8 @@ String appErrorMessage(AppLocalizations l10n, AppErrorCode code) => switch (code
       AppErrorCode.signoffPending => l10n.errorSignoffPending,
       AppErrorCode.approvalLocked => l10n.errorApprovalLocked,
       AppErrorCode.overBilled => l10n.errorOverBilled,
+      AppErrorCode.aiLimitReached => l10n.errorAiLimitReached,
+      AppErrorCode.aiFailed => l10n.errorAiFailed,
       AppErrorCode.network => l10n.errorNetwork,
       AppErrorCode.unknown => l10n.errorUnknown,
     };

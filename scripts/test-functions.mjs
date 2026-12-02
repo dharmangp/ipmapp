@@ -237,7 +237,8 @@ try {
   const setup = await ai(adm, { feature: 'project_setup', firm_id: aiFirm, brief: '3BHK, 1400 sqft, modular kitchen, budget 18 lakh' });
   const d = setup.json?.draft ?? {};
   check(setup.status === 200 && JSON.stringify(d.skip_codes) === JSON.stringify([optCode]) && d.days?.[optCode] === 4 && !('ZZ9' in (d.days ?? {}))
-    && d.budget?.length === 1 && d.add?.length === 1 && typeof d.template_id === 'string',
+    && d.budget?.length === 1 && d.add?.length === 1 && typeof d.template_id === 'string'
+    && d.activities?.length > 20 && d.cost_heads?.some((h) => h.id === headId),
     'project setup returns a proposal with unknown codes and heads dropped', JSON.stringify(setup));
   const lastHit = aiHits.at(-1);
   check(lastHit?.model === 'claude-opus-5-5' && lastHit?.fallbacks === 'default' && lastHit?.output_config?.effort === 'medium',
