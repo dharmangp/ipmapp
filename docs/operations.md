@@ -89,7 +89,7 @@ The studio's real data lives in the **site stack**: a second local Supabase that
 - **Same drive is refused.** A folder on the same drive as Docker's data (normally C:) is refused, because a backup there dies with the drive.
 - **If the PC was off** at backup time, the backup runs at the next sign-in. It waits for Docker to start, and retries up to 3 times.
 - **The newest 7 backups are always kept**, however old they are. Only older ones beyond that are removed after 30 days.
-- **Failures are always logged.** Every run is also written to `%LOCALAPPDATA%\IPMAPPackup.log`, which exists even when the backup drive is missing.
+- **Failures are always logged.** Every run is also written to `%LOCALAPPDATA%\IPMAPP\backup.log`, which exists even when the backup drive is missing.
 - **Stale backups show up.** `./scripts/site.ps1 start` (which runs at every sign-in) and `status` warn when the newest backup is more than 2 days old.
 - **A site that has lost its firms is not rotated.** If the site suddenly has no firms but the last backup had some, the run fails, keeps every old backup, and saves itself as `.suspect`. Check the site before doing anything else.
 - **The site's ports are kept off the network.** The installer adds a Windows Firewall rule blocking ports 55320–55329 from other devices. It needs administrator rights; the installer prints the command when run without them.
