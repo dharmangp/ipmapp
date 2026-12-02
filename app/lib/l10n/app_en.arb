@@ -2872,5 +2872,34 @@
     }
   },
   "ownerAiLimits": "AI limits",
-  "ownerAiLimitsHelp": "AI requests a firm on each plan can make per month."
+  "ownerAiLimitsHelp": "AI requests a firm on each plan can make per month.",
+  "dprWorkDone": "Work done today",
+  "aiDraft": "Draft with AI",
+  "billAiRead": "Read bill photo",
+  "billAiReadPdf": "Read bill PDF",
+  "billAiVendorHint": "On the bill: {name} ({gstin}). Pick the vendor, or add it first.",
+  "@billAiVendorHint": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "gstin": {
+        "type": "String"
+      }
+    }
+  },
+  "requestAi": "From a note or photo",
+  "requestAiHint": "What's needed, e.g. 12 sheets 18mm ply, 50 m edge band. Tap the keyboard mic to speak.",
+  "requestAiPhotos": "Add photos",
+  "requestAiGo": "Draft lines",
+  "requestNotInCatalogue": "Not in catalogue: {name}",
+  "@requestNotInCatalogue": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "requestPickItem": "Pick item",
+  "requestPickSearch": "Search the catalogue"
 }

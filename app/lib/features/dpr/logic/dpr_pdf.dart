@@ -79,6 +79,7 @@ Future<Uint8List> dprPdf(AppLocalizations l10n, Dpr d, String projectName, Strin
             '${w.photoCount}',
           ],
       ]),
+      _note(l10n.dprWorkDone, f.workDone),
       // 3. Material received and used
       _heading('3. ${l10n.dprSectionMaterial}'),
       _table(l10n, [l10n.dprColMovement, l10n.dprColItem, l10n.dprColQty, l10n.dprColNote], [

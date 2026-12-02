@@ -16,9 +16,10 @@ enum DprStatus {
   static DprStatus fromDb(String v) => values.firstWhere((s) => s.db == v);
 }
 
-/// The five text fields a person types into a DPR (everything else is gathered from other modules).
+/// The text fields a person types into a DPR (everything else is gathered from other modules).
 class DprFields {
   const DprFields({
+    this.workDone = '',
     this.manpowerNote = '',
     this.hindrances = '',
     this.safety = '',
@@ -26,6 +27,8 @@ class DprFields {
     this.weather = '',
   });
 
+  /// A short summary of the day's work (the AI DPR draft fills it).
+  final String workDone;
   final String manpowerNote;
   final String hindrances;
   final String safety;
@@ -33,6 +36,7 @@ class DprFields {
   final String weather;
 
   factory DprFields.fromJson(Map<String, dynamic> j) => DprFields(
+        workDone: j['work_done'] as String? ?? '',
         manpowerNote: j['manpower_note'] as String? ?? '',
         hindrances: j['hindrances'] as String? ?? '',
         safety: j['safety'] as String? ?? '',
@@ -41,6 +45,7 @@ class DprFields {
       );
 
   Map<String, String> toJson() => {
+        'work_done': workDone,
         'manpower_note': manpowerNote,
         'hindrances': hindrances,
         'safety': safety,
@@ -51,6 +56,7 @@ class DprFields {
   @override
   bool operator ==(Object other) =>
       other is DprFields &&
+      other.workDone == workDone &&
       other.manpowerNote == manpowerNote &&
       other.hindrances == hindrances &&
       other.safety == safety &&
@@ -58,7 +64,7 @@ class DprFields {
       other.weather == weather;
 
   @override
-  int get hashCode => Object.hash(manpowerNote, hindrances, safety, tomorrowNote, weather);
+  int get hashCode => Object.hash(workDone, manpowerNote, hindrances, safety, tomorrowNote, weather);
 }
 
 /// One person (or chowk group) in the manpower section. [kind]: worker | contractor | chowk.

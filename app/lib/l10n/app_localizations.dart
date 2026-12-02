@@ -8337,6 +8337,78 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'AI requests a firm on each plan can make per month.'**
   String get ownerAiLimitsHelp;
+
+  /// No description provided for @dprWorkDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Work done today'**
+  String get dprWorkDone;
+
+  /// No description provided for @aiDraft.
+  ///
+  /// In en, this message translates to:
+  /// **'Draft with AI'**
+  String get aiDraft;
+
+  /// No description provided for @billAiRead.
+  ///
+  /// In en, this message translates to:
+  /// **'Read bill photo'**
+  String get billAiRead;
+
+  /// No description provided for @billAiReadPdf.
+  ///
+  /// In en, this message translates to:
+  /// **'Read bill PDF'**
+  String get billAiReadPdf;
+
+  /// No description provided for @billAiVendorHint.
+  ///
+  /// In en, this message translates to:
+  /// **'On the bill: {name} ({gstin}). Pick the vendor, or add it first.'**
+  String billAiVendorHint(String name, String gstin);
+
+  /// No description provided for @requestAi.
+  ///
+  /// In en, this message translates to:
+  /// **'From a note or photo'**
+  String get requestAi;
+
+  /// No description provided for @requestAiHint.
+  ///
+  /// In en, this message translates to:
+  /// **'What\'s needed, e.g. 12 sheets 18mm ply, 50 m edge band. Tap the keyboard mic to speak.'**
+  String get requestAiHint;
+
+  /// No description provided for @requestAiPhotos.
+  ///
+  /// In en, this message translates to:
+  /// **'Add photos'**
+  String get requestAiPhotos;
+
+  /// No description provided for @requestAiGo.
+  ///
+  /// In en, this message translates to:
+  /// **'Draft lines'**
+  String get requestAiGo;
+
+  /// No description provided for @requestNotInCatalogue.
+  ///
+  /// In en, this message translates to:
+  /// **'Not in catalogue: {name}'**
+  String requestNotInCatalogue(String name);
+
+  /// No description provided for @requestPickItem.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick item'**
+  String get requestPickItem;
+
+  /// No description provided for @requestPickSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Search the catalogue'**
+  String get requestPickSearch;
 }
 
 class _AppLocalizationsDelegate

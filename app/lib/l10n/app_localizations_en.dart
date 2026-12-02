@@ -4859,4 +4859,45 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get ownerAiLimitsHelp =>
       'AI requests a firm on each plan can make per month.';
+
+  @override
+  String get dprWorkDone => 'Work done today';
+
+  @override
+  String get aiDraft => 'Draft with AI';
+
+  @override
+  String get billAiRead => 'Read bill photo';
+
+  @override
+  String get billAiReadPdf => 'Read bill PDF';
+
+  @override
+  String billAiVendorHint(String name, String gstin) {
+    return 'On the bill: $name ($gstin). Pick the vendor, or add it first.';
+  }
+
+  @override
+  String get requestAi => 'From a note or photo';
+
+  @override
+  String get requestAiHint =>
+      'What\'s needed, e.g. 12 sheets 18mm ply, 50 m edge band. Tap the keyboard mic to speak.';
+
+  @override
+  String get requestAiPhotos => 'Add photos';
+
+  @override
+  String get requestAiGo => 'Draft lines';
+
+  @override
+  String requestNotInCatalogue(String name) {
+    return 'Not in catalogue: $name';
+  }
+
+  @override
+  String get requestPickItem => 'Pick item';
+
+  @override
+  String get requestPickSearch => 'Search the catalogue';
 }

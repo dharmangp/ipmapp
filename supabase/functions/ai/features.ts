@@ -191,7 +191,7 @@ const MAX_CATALOGUE = 800;
 
 const material: Feature = {
   check(input) {
-    if (!(typeof input.project_id === 'string' && UUID.test(input.project_id))) throw new BadInput('project_id');
+    if (input.project_id != null && !(typeof input.project_id === 'string' && UUID.test(input.project_id))) throw new BadInput('project_id');
     const photos = input.photos ?? [];
     if (!Array.isArray(photos) || photos.length > 4 || !photos.every((p) => isFile(p, IMAGE_MIMES))) throw new BadInput('photos');
     const hasText = str(input.text, 1, 2000);

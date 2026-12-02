@@ -1,9 +1,12 @@
+import 'dart:convert';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:uuid/uuid.dart';
 
 import '../../../core/money/money.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../ai/data/ai_repository.dart';
 import '../../materials/ui/materials_helpers.dart';
 import '../../projects/logic/pickers.dart';
 import '../../projects/state/projects_providers.dart';
@@ -57,6 +60,8 @@ class _BillSheetState extends ConsumerState<BillSheet> {
   bool _prefilled = false;
   final _photos = <PickedFile>[];
   bool _saving = false;
+  String? _aiHint;
+  int _epoch = 0; // bumped when a read bill refills the form, so dropdowns show the new values
 
   bool get _ok =>
       !_saving && _vendorId != null && _headId != null && _no.text.trim().isNotEmpty && _lines.isNotEmpty && _lines.every((l) => l.ok);
@@ -80,6 +85,43 @@ class _BillSheetState extends ConsumerState<BillSheet> {
       if (l.receivedQty != null && l.receivedQty! <= 0) continue;
       _lines.add(_Line(poLineId: l.id, poRate: l.ratePaise, desc: l.itemName, qty: l.receivedQty ?? l.qty, rate: l.ratePaise));
     }
+  }
+
+  /// Reads a bill photo or PDF with AI and fills the form; nothing is saved until Save. An unmatched vendor is left
+  /// for the person to pick, with what the bill says shown as a hint.
+  Future<void> _readBill({required bool pdf}) async {
+    final l10n = AppLocalizations.of(context);
+    final pickers = ref.read(pickersProvider);
+    final file = pdf ? await pickers.document() : (await pickers.photos(max: 1)).firstOrNull;
+    if (file == null || !mounted) return;
+    final mime = file.mime ?? '';
+    if (mime != 'application/pdf' && !mime.startsWith('image/')) return;
+    final draft = await runMaterialsAction(
+        context,
+        () => ref.read(aiRepositoryProvider).draft('bill', widget.firmId, {
+              'file': {'mime': mime, 'base64': base64Encode(file.bytes)},
+            }));
+    if (draft == null || !mounted) return;
+    final lines = [for (final l in (draft['lines'] as List? ?? const [])) Map<String, dynamic>.from(l as Map)];
+    final date = DateTime.tryParse(draft['bill_date'] as String? ?? '');
+    setState(() {
+      if (mime.startsWith('image/')) _photos.add(file);
+      _no.text = draft['bill_no'] as String? ?? _no.text;
+      if (date != null && !date.isAfter(DateTime.now())) _date = DateUtils.dateOnly(date);
+      _vendorId = draft['vendor_id'] as String?;
+      _aiHint = _vendorId == null ? l10n.billAiVendorHint(draft['vendor_name'] as String? ?? '', draft['gstin'] as String? ?? '-') : null;
+      if (lines.isNotEmpty) {
+        _lines
+          ..clear()
+          ..addAll([
+            for (final l in lines)
+              _Line(desc: l['description'] as String? ?? '', qty: (l['qty'] as num? ?? 1).toDouble(), rate: (l['rate_paise'] as num?)?.toInt())
+                ..gst = gstRates.contains((l['gst_rate'] as num? ?? 18).toDouble()) ? (l['gst_rate'] as num).toDouble() : 18,
+          ]);
+        _gst = lines.any((l) => ((l['gst_rate'] as num?) ?? 0) > 0);
+      }
+      _epoch++;
+    });
   }
 
   Future<void> _save() async {
@@ -133,14 +175,39 @@ class _BillSheetState extends ConsumerState<BillSheet> {
               style: Theme.of(context).textTheme.titleLarge),
           const SizedBox(height: 8),
           if (widget.poId == null) ...[
-            DropdownButtonFormField<String>(
-              key: const Key('bill.vendor'),
-              isExpanded: true,
-              initialValue: _vendorId,
-              decoration: InputDecoration(labelText: l10n.billVendor),
-              items: [for (final v in vendors) DropdownMenuItem(value: v.id, child: Text(v.name))],
-              onChanged: (v) => setState(() => _vendorId = v),
+            Wrap(spacing: 8, children: [
+              TextButton.icon(
+                key: const Key('bill.ai'),
+                onPressed: _saving ? null : () => _readBill(pdf: false),
+                icon: const Icon(Icons.auto_awesome_outlined),
+                label: Text(l10n.billAiRead),
+              ),
+              TextButton.icon(
+                key: const Key('bill.aiPdf'),
+                onPressed: _saving ? null : () => _readBill(pdf: true),
+                icon: const Icon(Icons.picture_as_pdf_outlined),
+                label: Text(l10n.billAiReadPdf),
+              ),
+            ]),
+            KeyedSubtree(
+              key: ValueKey('vendor-$_epoch'),
+              child: DropdownButtonFormField<String>(
+                key: const Key('bill.vendor'),
+                isExpanded: true,
+                initialValue: _vendorId,
+                decoration: InputDecoration(labelText: l10n.billVendor),
+                items: [for (final v in vendors) DropdownMenuItem(value: v.id, child: Text(v.name))],
+                onChanged: (v) => setState(() {
+                  _vendorId = v;
+                  _aiHint = null;
+                }),
+              ),
             ),
+            if (_aiHint != null)
+              Padding(
+                padding: const EdgeInsets.only(top: 4),
+                child: Text(_aiHint!, key: const Key('bill.ai.hint'), style: TextStyle(color: Theme.of(context).colorScheme.tertiary)),
+              ),
             DropdownButtonFormField<String?>(
               key: const Key('bill.project'),
               isExpanded: true,
@@ -184,6 +251,7 @@ class _BillSheetState extends ConsumerState<BillSheet> {
           const SizedBox(height: 8),
           for (final (i, l) in _lines.indexed)
             Padding(
+              key: ValueKey('line-$i-$_epoch'),
               padding: const EdgeInsets.only(bottom: 8),
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                 TextField(
