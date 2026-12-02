@@ -152,7 +152,7 @@ msix_config:
   display_name: IPMAPP
   publisher_display_name: IPMAPP
   identity_name: app.ipmapp.desktop
-  msix_version: 1.0.0.0
+  msix_version: 1.0.1.0
   logo_path: ../brand/ipmapp-icon-1024.png
   protocol_activation: app.ipmapp
   capabilities: internetClient

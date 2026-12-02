@@ -64,7 +64,8 @@ The studio's real data lives in the **site stack**: a second local Supabase that
    ./scripts/site.ps1 update
    ```
 
-2. Rebuild the Windows app with `./scripts/build-all.ps1 -Env site -Skip android,web`, then reinstall the MSIX.
+2. Raise `msix_version` in `app/pubspec.yaml` (for example 1.0.1.0 to 1.0.2.0). If the version doesn't change, Windows keeps the old app.
+3. Rebuild the Windows app with `./scripts/build-all.ps1 -Env site -Skip android,web`, then double-click the MSIX to upgrade.
 
 ### Day to day
 
