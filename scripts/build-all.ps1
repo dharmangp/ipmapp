@@ -10,7 +10,7 @@
   ./scripts/build-all.ps1 -Env local -Skip android
 #>
 param(
-    [Parameter(Mandatory)][ValidateSet('local', 'staging', 'production')][string]$Env,
+    [Parameter(Mandatory)][ValidateSet('local', 'site', 'staging', 'production')][string]$Env,
     [ValidateSet('web', 'android', 'windows')][string[]]$Skip = @()
 )
 $ErrorActionPreference = 'Stop'
