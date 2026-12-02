@@ -2604,5 +2604,184 @@
   "portalWaitingForDesigner": "Your answer is with the designer; a new revision will come here.",
   "commentsClientVisible": "Client can see this",
   "commentsShareWithClient": "Visible to the client",
-  "errorOverBilled": "More than the measured quantity would be billed."
+  "errorOverBilled": "More than the measured quantity would be billed.",
+  "tabBoq": "BOQ",
+  "boqImport": "Import BOQ",
+  "boqRunningBill": "Running bill",
+  "boqNone": "No BOQ lines yet. Import the client's BOQ to start.",
+  "boqUncategorised": "Other items",
+  "boqContractTotal": "Contract {amount}",
+  "@boqContractTotal": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "boqDoneTotal": "Done {amount}",
+  "@boqDoneTotal": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "boqBilledTotal": "Billed {amount}",
+  "@boqBilledTotal": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "boqChanges": "changes {qty}",
+  "@boqChanges": {
+    "placeholders": {
+      "qty": {
+        "type": "String"
+      }
+    }
+  },
+  "boqBilledQty": "billed {qty} {unit}",
+  "@boqBilledQty": {
+    "placeholders": {
+      "qty": {
+        "type": "String"
+      },
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "boqLineMoney": "{rate} each · contract {contract} · done {done}",
+  "@boqLineMoney": {
+    "placeholders": {
+      "rate": {
+        "type": "String"
+      },
+      "contract": {
+        "type": "String"
+      },
+      "done": {
+        "type": "String"
+      }
+    }
+  },
+  "boqMeasure": "Measure",
+  "boqChangeOrder": "Change order",
+  "boqHistory": "MB history",
+  "boqChangeDone": "Change order created as a draft variation.",
+  "boqMeasureTitle": "Measure · {item}",
+  "@boqMeasureTitle": {
+    "placeholders": {
+      "item": {
+        "type": "String"
+      }
+    }
+  },
+  "boqMeasured": "Measured {done} of {contract} {unit}",
+  "@boqMeasured": {
+    "placeholders": {
+      "done": {
+        "type": "String"
+      },
+      "contract": {
+        "type": "String"
+      },
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "boqQty": "Quantity",
+  "boqMeasuredOn": "Measured on",
+  "boqNote": "Note",
+  "boqChangeTitle": "Title (optional)",
+  "boqChangeQty": "Quantity change (− to reduce)",
+  "boqChangeAmount": "Amount (optional)",
+  "boqChangeDefault": "Default {amount}",
+  "@boqChangeDefault": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "boqRunningBillHelp": "Bill measured work that isn't billed yet. The bill opens as an invoice draft for accounts to check and issue.",
+  "boqBillable": "{qty} {unit} billable",
+  "@boqBillable": {
+    "placeholders": {
+      "qty": {
+        "type": "String"
+      },
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "boqGstRate": "GST rate",
+  "boqCreateBill": "Create bill draft",
+  "boqMbHistory": "Measurement Book · {item}",
+  "@boqMbHistory": {
+    "placeholders": {
+      "item": {
+        "type": "String"
+      }
+    }
+  },
+  "boqMbNone": "Nothing measured yet.",
+  "boqImportHelp": "Pick the client's BOQ as an .xlsx file. Item, unit and quantity are needed; rate or amount is optional. Your column choices are remembered for the next file in this format.",
+  "boqImportPick": "Pick a BOQ file",
+  "boqRowsReady": "{count} rows ready",
+  "@boqRowsReady": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "boqTargetNewPhase": "Into a new \"BOQ items\" phase",
+  "boqTargetPhase": "Into a phase",
+  "boqTargetActivity": "Under an activity, as sub-tasks",
+  "boqImportGo": "Import",
+  "boqImportResult": "{added} added · {skipped} skipped · {mismatched} rate ≠ amount",
+  "@boqImportResult": {
+    "placeholders": {
+      "added": {
+        "type": "int"
+      },
+      "skipped": {
+        "type": "int"
+      },
+      "mismatched": {
+        "type": "int"
+      }
+    }
+  },
+  "boqImportInvalid": "Row {n} skipped: item, unit and a quantity above 0 are needed",
+  "@boqImportInvalid": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "boqImportMismatch": "Row {n}: rate × quantity doesn't match the amount; the rate was kept",
+  "@boqImportMismatch": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "boqOpenTab": "Open the BOQ",
+  "boqColItem": "Item",
+  "boqColUnit": "Unit",
+  "boqColQty": "Quantity",
+  "boqColCode": "Code",
+  "boqColCategory": "Category",
+  "boqColDescription": "Description",
+  "boqColRoom": "Room",
+  "boqColRate": "Rate",
+  "boqColAmount": "Amount"
 }

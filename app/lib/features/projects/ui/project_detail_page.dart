@@ -12,7 +12,7 @@ import 'project_labels.dart';
 import 'tabs/project_tabs.dart';
 
 /// Tabs on the project page, in order. `settings` is shown only to managers.
-enum ProjectTab { plan, materials, ffe, approvals, snags, issues, variations, money, gallery, files, comments, team, settings }
+enum ProjectTab { plan, materials, ffe, approvals, boq, snags, issues, variations, money, gallery, files, comments, team, settings }
 
 class ProjectDetailPage extends ConsumerWidget {
   const ProjectDetailPage({super.key, required this.projectId, this.tab = ProjectTab.plan});
@@ -27,6 +27,7 @@ class ProjectDetailPage extends ConsumerWidget {
       ProjectTab.materials => l10n.navMaterials,
       ProjectTab.ffe => l10n.tabFfe,
         ProjectTab.approvals => l10n.tabApprovals,
+        ProjectTab.boq => l10n.tabBoq,
         ProjectTab.snags => l10n.tabSnags,
         ProjectTab.issues => l10n.tabIssues,
         ProjectTab.variations => l10n.tabVariations,

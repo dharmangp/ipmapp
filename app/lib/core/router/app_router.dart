@@ -32,6 +32,7 @@ import '../../features/projects/ui/projects_list_page.dart';
 import '../../features/team/ui/role_permissions_page.dart';
 import '../../features/team/ui/team_page.dart';
 import '../../features/approvals/ui/approval_editor_page.dart';
+import '../../features/boq/ui/boq_import_page.dart';
 import '../../features/crm/ui/lead_detail_page.dart';
 import '../../features/crm/ui/lead_edit_page.dart';
 import '../../features/crm/ui/lead_import_page.dart';
@@ -106,6 +107,7 @@ List<RouteBase> shellRoutes() => [
       GoRoute(path: '/leads/:id/edit', builder: (_, s) => LeadEditPage(leadId: s.pathParameters['id'])),
       GoRoute(path: '/leads/:id', builder: (_, s) => LeadDetailPage(leadId: s.pathParameters['id']!)),
       GoRoute(path: '/settings/message-templates', builder: (_, _) => const MessageTemplatesPage()),
+      GoRoute(path: '/projects/:id/boq/import', builder: (_, s) => BoqImportPage(projectId: s.pathParameters['id']!)),
       GoRoute(path: '/approvals/:id', builder: (_, s) => ApprovalEditorPage(itemId: s.pathParameters['id']!)),
       GoRoute(path: '/portal/approvals/:id', builder: (_, s) => PortalApprovalPage(itemId: s.pathParameters['id']!)),
       GoRoute(

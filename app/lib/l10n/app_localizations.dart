@@ -7773,6 +7773,306 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'More than the measured quantity would be billed.'**
   String get errorOverBilled;
+
+  /// No description provided for @tabBoq.
+  ///
+  /// In en, this message translates to:
+  /// **'BOQ'**
+  String get tabBoq;
+
+  /// No description provided for @boqImport.
+  ///
+  /// In en, this message translates to:
+  /// **'Import BOQ'**
+  String get boqImport;
+
+  /// No description provided for @boqRunningBill.
+  ///
+  /// In en, this message translates to:
+  /// **'Running bill'**
+  String get boqRunningBill;
+
+  /// No description provided for @boqNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No BOQ lines yet. Import the client\'s BOQ to start.'**
+  String get boqNone;
+
+  /// No description provided for @boqUncategorised.
+  ///
+  /// In en, this message translates to:
+  /// **'Other items'**
+  String get boqUncategorised;
+
+  /// No description provided for @boqContractTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Contract {amount}'**
+  String boqContractTotal(String amount);
+
+  /// No description provided for @boqDoneTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Done {amount}'**
+  String boqDoneTotal(String amount);
+
+  /// No description provided for @boqBilledTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Billed {amount}'**
+  String boqBilledTotal(String amount);
+
+  /// No description provided for @boqChanges.
+  ///
+  /// In en, this message translates to:
+  /// **'changes {qty}'**
+  String boqChanges(String qty);
+
+  /// No description provided for @boqBilledQty.
+  ///
+  /// In en, this message translates to:
+  /// **'billed {qty} {unit}'**
+  String boqBilledQty(String qty, String unit);
+
+  /// No description provided for @boqLineMoney.
+  ///
+  /// In en, this message translates to:
+  /// **'{rate} each · contract {contract} · done {done}'**
+  String boqLineMoney(String rate, String contract, String done);
+
+  /// No description provided for @boqMeasure.
+  ///
+  /// In en, this message translates to:
+  /// **'Measure'**
+  String get boqMeasure;
+
+  /// No description provided for @boqChangeOrder.
+  ///
+  /// In en, this message translates to:
+  /// **'Change order'**
+  String get boqChangeOrder;
+
+  /// No description provided for @boqHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'MB history'**
+  String get boqHistory;
+
+  /// No description provided for @boqChangeDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Change order created as a draft variation.'**
+  String get boqChangeDone;
+
+  /// No description provided for @boqMeasureTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Measure · {item}'**
+  String boqMeasureTitle(String item);
+
+  /// No description provided for @boqMeasured.
+  ///
+  /// In en, this message translates to:
+  /// **'Measured {done} of {contract} {unit}'**
+  String boqMeasured(String done, String contract, String unit);
+
+  /// No description provided for @boqQty.
+  ///
+  /// In en, this message translates to:
+  /// **'Quantity'**
+  String get boqQty;
+
+  /// No description provided for @boqMeasuredOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Measured on'**
+  String get boqMeasuredOn;
+
+  /// No description provided for @boqNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Note'**
+  String get boqNote;
+
+  /// No description provided for @boqChangeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Title (optional)'**
+  String get boqChangeTitle;
+
+  /// No description provided for @boqChangeQty.
+  ///
+  /// In en, this message translates to:
+  /// **'Quantity change (− to reduce)'**
+  String get boqChangeQty;
+
+  /// No description provided for @boqChangeAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount (optional)'**
+  String get boqChangeAmount;
+
+  /// No description provided for @boqChangeDefault.
+  ///
+  /// In en, this message translates to:
+  /// **'Default {amount}'**
+  String boqChangeDefault(String amount);
+
+  /// No description provided for @boqRunningBillHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Bill measured work that isn\'t billed yet. The bill opens as an invoice draft for accounts to check and issue.'**
+  String get boqRunningBillHelp;
+
+  /// No description provided for @boqBillable.
+  ///
+  /// In en, this message translates to:
+  /// **'{qty} {unit} billable'**
+  String boqBillable(String qty, String unit);
+
+  /// No description provided for @boqGstRate.
+  ///
+  /// In en, this message translates to:
+  /// **'GST rate'**
+  String get boqGstRate;
+
+  /// No description provided for @boqCreateBill.
+  ///
+  /// In en, this message translates to:
+  /// **'Create bill draft'**
+  String get boqCreateBill;
+
+  /// No description provided for @boqMbHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'Measurement Book · {item}'**
+  String boqMbHistory(String item);
+
+  /// No description provided for @boqMbNone.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing measured yet.'**
+  String get boqMbNone;
+
+  /// No description provided for @boqImportHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick the client\'s BOQ as an .xlsx file. Item, unit and quantity are needed; rate or amount is optional. Your column choices are remembered for the next file in this format.'**
+  String get boqImportHelp;
+
+  /// No description provided for @boqImportPick.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a BOQ file'**
+  String get boqImportPick;
+
+  /// No description provided for @boqRowsReady.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} rows ready'**
+  String boqRowsReady(int count);
+
+  /// No description provided for @boqTargetNewPhase.
+  ///
+  /// In en, this message translates to:
+  /// **'Into a new \"BOQ items\" phase'**
+  String get boqTargetNewPhase;
+
+  /// No description provided for @boqTargetPhase.
+  ///
+  /// In en, this message translates to:
+  /// **'Into a phase'**
+  String get boqTargetPhase;
+
+  /// No description provided for @boqTargetActivity.
+  ///
+  /// In en, this message translates to:
+  /// **'Under an activity, as sub-tasks'**
+  String get boqTargetActivity;
+
+  /// No description provided for @boqImportGo.
+  ///
+  /// In en, this message translates to:
+  /// **'Import'**
+  String get boqImportGo;
+
+  /// No description provided for @boqImportResult.
+  ///
+  /// In en, this message translates to:
+  /// **'{added} added · {skipped} skipped · {mismatched} rate ≠ amount'**
+  String boqImportResult(int added, int skipped, int mismatched);
+
+  /// No description provided for @boqImportInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Row {n} skipped: item, unit and a quantity above 0 are needed'**
+  String boqImportInvalid(int n);
+
+  /// No description provided for @boqImportMismatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Row {n}: rate × quantity doesn\'t match the amount; the rate was kept'**
+  String boqImportMismatch(int n);
+
+  /// No description provided for @boqOpenTab.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the BOQ'**
+  String get boqOpenTab;
+
+  /// No description provided for @boqColItem.
+  ///
+  /// In en, this message translates to:
+  /// **'Item'**
+  String get boqColItem;
+
+  /// No description provided for @boqColUnit.
+  ///
+  /// In en, this message translates to:
+  /// **'Unit'**
+  String get boqColUnit;
+
+  /// No description provided for @boqColQty.
+  ///
+  /// In en, this message translates to:
+  /// **'Quantity'**
+  String get boqColQty;
+
+  /// No description provided for @boqColCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Code'**
+  String get boqColCode;
+
+  /// No description provided for @boqColCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'Category'**
+  String get boqColCategory;
+
+  /// No description provided for @boqColDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Description'**
+  String get boqColDescription;
+
+  /// No description provided for @boqColRoom.
+  ///
+  /// In en, this message translates to:
+  /// **'Room'**
+  String get boqColRoom;
+
+  /// No description provided for @boqColRate.
+  ///
+  /// In en, this message translates to:
+  /// **'Rate'**
+  String get boqColRate;
+
+  /// No description provided for @boqColAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount'**
+  String get boqColAmount;
 }
 
 class _AppLocalizationsDelegate

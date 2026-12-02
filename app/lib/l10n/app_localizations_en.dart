@@ -4508,4 +4508,186 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get errorOverBilled =>
       'More than the measured quantity would be billed.';
+
+  @override
+  String get tabBoq => 'BOQ';
+
+  @override
+  String get boqImport => 'Import BOQ';
+
+  @override
+  String get boqRunningBill => 'Running bill';
+
+  @override
+  String get boqNone => 'No BOQ lines yet. Import the client\'s BOQ to start.';
+
+  @override
+  String get boqUncategorised => 'Other items';
+
+  @override
+  String boqContractTotal(String amount) {
+    return 'Contract $amount';
+  }
+
+  @override
+  String boqDoneTotal(String amount) {
+    return 'Done $amount';
+  }
+
+  @override
+  String boqBilledTotal(String amount) {
+    return 'Billed $amount';
+  }
+
+  @override
+  String boqChanges(String qty) {
+    return 'changes $qty';
+  }
+
+  @override
+  String boqBilledQty(String qty, String unit) {
+    return 'billed $qty $unit';
+  }
+
+  @override
+  String boqLineMoney(String rate, String contract, String done) {
+    return '$rate each · contract $contract · done $done';
+  }
+
+  @override
+  String get boqMeasure => 'Measure';
+
+  @override
+  String get boqChangeOrder => 'Change order';
+
+  @override
+  String get boqHistory => 'MB history';
+
+  @override
+  String get boqChangeDone => 'Change order created as a draft variation.';
+
+  @override
+  String boqMeasureTitle(String item) {
+    return 'Measure · $item';
+  }
+
+  @override
+  String boqMeasured(String done, String contract, String unit) {
+    return 'Measured $done of $contract $unit';
+  }
+
+  @override
+  String get boqQty => 'Quantity';
+
+  @override
+  String get boqMeasuredOn => 'Measured on';
+
+  @override
+  String get boqNote => 'Note';
+
+  @override
+  String get boqChangeTitle => 'Title (optional)';
+
+  @override
+  String get boqChangeQty => 'Quantity change (− to reduce)';
+
+  @override
+  String get boqChangeAmount => 'Amount (optional)';
+
+  @override
+  String boqChangeDefault(String amount) {
+    return 'Default $amount';
+  }
+
+  @override
+  String get boqRunningBillHelp =>
+      'Bill measured work that isn\'t billed yet. The bill opens as an invoice draft for accounts to check and issue.';
+
+  @override
+  String boqBillable(String qty, String unit) {
+    return '$qty $unit billable';
+  }
+
+  @override
+  String get boqGstRate => 'GST rate';
+
+  @override
+  String get boqCreateBill => 'Create bill draft';
+
+  @override
+  String boqMbHistory(String item) {
+    return 'Measurement Book · $item';
+  }
+
+  @override
+  String get boqMbNone => 'Nothing measured yet.';
+
+  @override
+  String get boqImportHelp =>
+      'Pick the client\'s BOQ as an .xlsx file. Item, unit and quantity are needed; rate or amount is optional. Your column choices are remembered for the next file in this format.';
+
+  @override
+  String get boqImportPick => 'Pick a BOQ file';
+
+  @override
+  String boqRowsReady(int count) {
+    return '$count rows ready';
+  }
+
+  @override
+  String get boqTargetNewPhase => 'Into a new \"BOQ items\" phase';
+
+  @override
+  String get boqTargetPhase => 'Into a phase';
+
+  @override
+  String get boqTargetActivity => 'Under an activity, as sub-tasks';
+
+  @override
+  String get boqImportGo => 'Import';
+
+  @override
+  String boqImportResult(int added, int skipped, int mismatched) {
+    return '$added added · $skipped skipped · $mismatched rate ≠ amount';
+  }
+
+  @override
+  String boqImportInvalid(int n) {
+    return 'Row $n skipped: item, unit and a quantity above 0 are needed';
+  }
+
+  @override
+  String boqImportMismatch(int n) {
+    return 'Row $n: rate × quantity doesn\'t match the amount; the rate was kept';
+  }
+
+  @override
+  String get boqOpenTab => 'Open the BOQ';
+
+  @override
+  String get boqColItem => 'Item';
+
+  @override
+  String get boqColUnit => 'Unit';
+
+  @override
+  String get boqColQty => 'Quantity';
+
+  @override
+  String get boqColCode => 'Code';
+
+  @override
+  String get boqColCategory => 'Category';
+
+  @override
+  String get boqColDescription => 'Description';
+
+  @override
+  String get boqColRoom => 'Room';
+
+  @override
+  String get boqColRate => 'Rate';
+
+  @override
+  String get boqColAmount => 'Amount';
 }
