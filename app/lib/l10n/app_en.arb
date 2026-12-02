@@ -2603,5 +2603,6 @@
   "portalAskChanges": "Ask for changes",
   "portalWaitingForDesigner": "Your answer is with the designer; a new revision will come here.",
   "commentsClientVisible": "Client can see this",
-  "commentsShareWithClient": "Visible to the client"
+  "commentsShareWithClient": "Visible to the client",
+  "errorOverBilled": "More than the measured quantity would be billed."
 }

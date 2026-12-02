@@ -4504,4 +4504,8 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get commentsShareWithClient => 'Visible to the client';
+
+  @override
+  String get errorOverBilled =>
+      'More than the measured quantity would be billed.';
 }

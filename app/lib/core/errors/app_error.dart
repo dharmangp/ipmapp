@@ -31,6 +31,7 @@ enum AppErrorCode {
   approvalsPending('approvals_pending'),
   signoffPending('signoff_pending'),
   approvalLocked('approval_locked'),
+  overBilled('over_billed'),
   network(null),
   unknown(null);
 
@@ -97,6 +98,7 @@ String appErrorMessage(AppLocalizations l10n, AppErrorCode code) => switch (code
       AppErrorCode.approvalsPending => l10n.errorApprovalsPending,
       AppErrorCode.signoffPending => l10n.errorSignoffPending,
       AppErrorCode.approvalLocked => l10n.errorApprovalLocked,
+      AppErrorCode.overBilled => l10n.errorOverBilled,
       AppErrorCode.network => l10n.errorNetwork,
       AppErrorCode.unknown => l10n.errorUnknown,
     };

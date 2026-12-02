@@ -7767,6 +7767,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Visible to the client'**
   String get commentsShareWithClient;
+
+  /// No description provided for @errorOverBilled.
+  ///
+  /// In en, this message translates to:
+  /// **'More than the measured quantity would be billed.'**
+  String get errorOverBilled;
 }
 
 class _AppLocalizationsDelegate
