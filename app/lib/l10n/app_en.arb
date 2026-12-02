@@ -2783,5 +2783,69 @@
   "boqColDescription": "Description",
   "boqColRoom": "Room",
   "boqColRate": "Rate",
-  "boqColAmount": "Amount"
+  "boqColAmount": "Amount",
+  "tallyTitle": "Tally export",
+  "tallyLedgers": "Ledger names",
+  "tallySales": "Sales",
+  "tallyPurchase": "Purchase",
+  "tallyPayment": "Payment",
+  "tallyReceipt": "Receipt",
+  "tallyJournal": "Journal (wages)",
+  "tallyIncludeExported": "Include already exported",
+  "tallyVoucherCount": "{count, plural, =1{1 voucher} other{{count} vouchers}}",
+  "@tallyVoucherCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "tallyTotal": "Total {amount}",
+  "@tallyTotal": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "tallyUnmappedCount": "{count, plural, =1{1 ledger not mapped} other{{count} ledgers not mapped}}",
+  "@tallyUnmappedCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "tallyMapLedgers": "Map ledger names",
+  "tallyExportXml": "Export Tally XML",
+  "tallyDayBook": "Day book (Excel)",
+  "tallyExported": "Exported: {logged} logged, {skipped} already exported",
+  "@tallyExported": {
+    "placeholders": {
+      "logged": {
+        "type": "int"
+      },
+      "skipped": {
+        "type": "int"
+      }
+    }
+  },
+  "tallyLog": "Export log",
+  "tallyLogNone": "Nothing exported yet.",
+  "tallyLogCount": "{count, plural, =1{1 item} other{{count} items}}",
+  "@tallyLogCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "tallyLedgersHelp": "Type the ledger name as it is in your Tally. Leave it blank to use the name shown.",
+  "tallyLedgerSaved": "Ledger name saved",
+  "tallyKindVendors": "Vendors",
+  "tallyKindWorkers": "Workers",
+  "tallyKindContractors": "Contractors",
+  "tallyKindClients": "Clients (projects)",
+  "tallyKindCostHeads": "Cost heads",
+  "tallyKindFixed": "Bank, cash, GST and others"
 }

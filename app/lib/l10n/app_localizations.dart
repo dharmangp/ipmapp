@@ -8073,6 +8073,162 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Amount'**
   String get boqColAmount;
+
+  /// No description provided for @tallyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Tally export'**
+  String get tallyTitle;
+
+  /// No description provided for @tallyLedgers.
+  ///
+  /// In en, this message translates to:
+  /// **'Ledger names'**
+  String get tallyLedgers;
+
+  /// No description provided for @tallySales.
+  ///
+  /// In en, this message translates to:
+  /// **'Sales'**
+  String get tallySales;
+
+  /// No description provided for @tallyPurchase.
+  ///
+  /// In en, this message translates to:
+  /// **'Purchase'**
+  String get tallyPurchase;
+
+  /// No description provided for @tallyPayment.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment'**
+  String get tallyPayment;
+
+  /// No description provided for @tallyReceipt.
+  ///
+  /// In en, this message translates to:
+  /// **'Receipt'**
+  String get tallyReceipt;
+
+  /// No description provided for @tallyJournal.
+  ///
+  /// In en, this message translates to:
+  /// **'Journal (wages)'**
+  String get tallyJournal;
+
+  /// No description provided for @tallyIncludeExported.
+  ///
+  /// In en, this message translates to:
+  /// **'Include already exported'**
+  String get tallyIncludeExported;
+
+  /// No description provided for @tallyVoucherCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 voucher} other{{count} vouchers}}'**
+  String tallyVoucherCount(int count);
+
+  /// No description provided for @tallyTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Total {amount}'**
+  String tallyTotal(String amount);
+
+  /// No description provided for @tallyUnmappedCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 ledger not mapped} other{{count} ledgers not mapped}}'**
+  String tallyUnmappedCount(int count);
+
+  /// No description provided for @tallyMapLedgers.
+  ///
+  /// In en, this message translates to:
+  /// **'Map ledger names'**
+  String get tallyMapLedgers;
+
+  /// No description provided for @tallyExportXml.
+  ///
+  /// In en, this message translates to:
+  /// **'Export Tally XML'**
+  String get tallyExportXml;
+
+  /// No description provided for @tallyDayBook.
+  ///
+  /// In en, this message translates to:
+  /// **'Day book (Excel)'**
+  String get tallyDayBook;
+
+  /// No description provided for @tallyExported.
+  ///
+  /// In en, this message translates to:
+  /// **'Exported: {logged} logged, {skipped} already exported'**
+  String tallyExported(int logged, int skipped);
+
+  /// No description provided for @tallyLog.
+  ///
+  /// In en, this message translates to:
+  /// **'Export log'**
+  String get tallyLog;
+
+  /// No description provided for @tallyLogNone.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing exported yet.'**
+  String get tallyLogNone;
+
+  /// No description provided for @tallyLogCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 item} other{{count} items}}'**
+  String tallyLogCount(int count);
+
+  /// No description provided for @tallyLedgersHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Type the ledger name as it is in your Tally. Leave it blank to use the name shown.'**
+  String get tallyLedgersHelp;
+
+  /// No description provided for @tallyLedgerSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Ledger name saved'**
+  String get tallyLedgerSaved;
+
+  /// No description provided for @tallyKindVendors.
+  ///
+  /// In en, this message translates to:
+  /// **'Vendors'**
+  String get tallyKindVendors;
+
+  /// No description provided for @tallyKindWorkers.
+  ///
+  /// In en, this message translates to:
+  /// **'Workers'**
+  String get tallyKindWorkers;
+
+  /// No description provided for @tallyKindContractors.
+  ///
+  /// In en, this message translates to:
+  /// **'Contractors'**
+  String get tallyKindContractors;
+
+  /// No description provided for @tallyKindClients.
+  ///
+  /// In en, this message translates to:
+  /// **'Clients (projects)'**
+  String get tallyKindClients;
+
+  /// No description provided for @tallyKindCostHeads.
+  ///
+  /// In en, this message translates to:
+  /// **'Cost heads'**
+  String get tallyKindCostHeads;
+
+  /// No description provided for @tallyKindFixed.
+  ///
+  /// In en, this message translates to:
+  /// **'Bank, cash, GST and others'**
+  String get tallyKindFixed;
 }
 
 class _AppLocalizationsDelegate

@@ -4690,4 +4690,111 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get boqColAmount => 'Amount';
+
+  @override
+  String get tallyTitle => 'Tally export';
+
+  @override
+  String get tallyLedgers => 'Ledger names';
+
+  @override
+  String get tallySales => 'Sales';
+
+  @override
+  String get tallyPurchase => 'Purchase';
+
+  @override
+  String get tallyPayment => 'Payment';
+
+  @override
+  String get tallyReceipt => 'Receipt';
+
+  @override
+  String get tallyJournal => 'Journal (wages)';
+
+  @override
+  String get tallyIncludeExported => 'Include already exported';
+
+  @override
+  String tallyVoucherCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count vouchers',
+      one: '1 voucher',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String tallyTotal(String amount) {
+    return 'Total $amount';
+  }
+
+  @override
+  String tallyUnmappedCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ledgers not mapped',
+      one: '1 ledger not mapped',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get tallyMapLedgers => 'Map ledger names';
+
+  @override
+  String get tallyExportXml => 'Export Tally XML';
+
+  @override
+  String get tallyDayBook => 'Day book (Excel)';
+
+  @override
+  String tallyExported(int logged, int skipped) {
+    return 'Exported: $logged logged, $skipped already exported';
+  }
+
+  @override
+  String get tallyLog => 'Export log';
+
+  @override
+  String get tallyLogNone => 'Nothing exported yet.';
+
+  @override
+  String tallyLogCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count items',
+      one: '1 item',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get tallyLedgersHelp =>
+      'Type the ledger name as it is in your Tally. Leave it blank to use the name shown.';
+
+  @override
+  String get tallyLedgerSaved => 'Ledger name saved';
+
+  @override
+  String get tallyKindVendors => 'Vendors';
+
+  @override
+  String get tallyKindWorkers => 'Workers';
+
+  @override
+  String get tallyKindContractors => 'Contractors';
+
+  @override
+  String get tallyKindClients => 'Clients (projects)';
+
+  @override
+  String get tallyKindCostHeads => 'Cost heads';
+
+  @override
+  String get tallyKindFixed => 'Bank, cash, GST and others';
 }

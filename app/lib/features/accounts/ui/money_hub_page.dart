@@ -49,12 +49,23 @@ class MoneyHubPage extends ConsumerWidget {
       length: tabs.length,
       initialIndex: index,
       child: Column(children: [
-        TabBar(
-          isScrollable: true,
-          tabAlignment: TabAlignment.start,
-          onTap: (i) => context.go('/money?tab=${tabs[i].name}'),
-          tabs: [for (final t in tabs) Tab(text: label(t))],
-        ),
+        Row(children: [
+          Expanded(
+            child: TabBar(
+              isScrollable: true,
+              tabAlignment: TabAlignment.start,
+              onTap: (i) => context.go('/money?tab=${tabs[i].name}'),
+              tabs: [for (final t in tabs) Tab(text: label(t))],
+            ),
+          ),
+          if (can('accounts.manage'))
+            IconButton(
+              key: const Key('money.tally'),
+              tooltip: l10n.tallyTitle,
+              onPressed: () => context.go('/money/tally'),
+              icon: const Icon(Icons.output),
+            ),
+        ]),
         Expanded(child: TabBarView(physics: const NeverScrollableScrollPhysics(), children: [for (final t in tabs) body(t)])),
       ]),
     );
