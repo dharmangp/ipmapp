@@ -71,6 +71,7 @@ class _RequestEditPageState extends ConsumerState<RequestEditPage> {
 
   /// AI-drafted lines with no catalogue match; each must be matched to an item or removed before saving.
   final _unmatched = <({String name, String qty, String unit})>[];
+  bool _drafting = false;
   Map<String, RecentOrder> _recent = {};
   bool _busy = false;
   bool _loadedExisting = false;
@@ -146,6 +147,7 @@ class _RequestEditPageState extends ConsumerState<RequestEditPage> {
     final input = await showModalBottomSheet<({String text, List<PickedFile> photos})>(
         context: context, isScrollControlled: true, showDragHandle: true, builder: (_) => const _AiRequestSheet());
     if (input == null || !mounted) return;
+    setState(() => _drafting = true);
     final draft = await runMaterialsAction(
         context,
         () => ref.read(aiRepositoryProvider).draft('material', firmId, {
@@ -154,7 +156,9 @@ class _RequestEditPageState extends ConsumerState<RequestEditPage> {
               if (input.photos.isNotEmpty)
                 'photos': [for (final p in input.photos) {'mime': p.mime ?? 'image/jpeg', 'base64': base64Encode(p.bytes)}],
             }));
-    if (draft == null || !mounted) return;
+    if (!mounted) return;
+    setState(() => _drafting = false);
+    if (draft == null) return;
     setState(() {
       for (final l in (draft['lines'] as List? ?? const []).cast<Map>()) {
         final qty = _qtyText(l['qty'] as num? ?? 1);
@@ -247,8 +251,8 @@ class _RequestEditPageState extends ConsumerState<RequestEditPage> {
     ];
     final ready = _location != null &&
         !_busy &&
-        (photoOnly ? _photos.isNotEmpty : _lines.isNotEmpty && _lines.every((l) => l.valid) && _unmatched.isEmpty);
-    final draftReady = _location != null && !_busy && _lines.every((l) => l.valid) && _unmatched.isEmpty && !photoOnly;
+        (photoOnly ? _photos.isNotEmpty : _lines.isNotEmpty && _lines.every((l) => l.valid) && _unmatched.isEmpty && !_drafting);
+    final draftReady = _location != null && !_busy && _lines.every((l) => l.valid) && _unmatched.isEmpty && !_drafting && !photoOnly;
 
     return Scaffold(
       appBar: AppBar(title: Text(widget.requestId == null ? l10n.requestNewTitle : l10n.requestEditTitle)),
@@ -295,11 +299,12 @@ class _RequestEditPageState extends ConsumerState<RequestEditPage> {
             alignment: Alignment.centerLeft,
             child: TextButton.icon(
               key: const Key('request.ai'),
-              onPressed: _busy ? null : () => _aiLines(firmId, catalog),
+              onPressed: _busy || _drafting ? null : () => _aiLines(firmId, catalog),
               icon: const Icon(Icons.auto_awesome_outlined),
               label: Text(l10n.requestAi),
             ),
           ),
+          if (_drafting) const LinearProgressIndicator(key: Key('request.ai.drafting')),
           for (var i = 0; i < _lines.length; i++) _lineRow(l10n, i),
           for (final (i, u) in _unmatched.indexed)
             ListTile(

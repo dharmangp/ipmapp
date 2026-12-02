@@ -61,10 +61,11 @@ class _BillSheetState extends ConsumerState<BillSheet> {
   final _photos = <PickedFile>[];
   bool _saving = false;
   String? _aiHint;
+  bool _reading = false;
   int _epoch = 0; // bumped when a read bill refills the form, so dropdowns show the new values
 
   bool get _ok =>
-      !_saving && _vendorId != null && _headId != null && _no.text.trim().isNotEmpty && _lines.isNotEmpty && _lines.every((l) => l.ok);
+      !_saving && !_reading && _vendorId != null && _headId != null && _no.text.trim().isNotEmpty && _lines.isNotEmpty && _lines.every((l) => l.ok);
 
   int get _total {
     var t = 0;
@@ -96,12 +97,15 @@ class _BillSheetState extends ConsumerState<BillSheet> {
     if (file == null || !mounted) return;
     final mime = file.mime ?? '';
     if (mime != 'application/pdf' && !mime.startsWith('image/')) return;
+    setState(() => _reading = true);
     final draft = await runMaterialsAction(
         context,
         () => ref.read(aiRepositoryProvider).draft('bill', widget.firmId, {
               'file': {'mime': mime, 'base64': base64Encode(file.bytes)},
             }));
-    if (draft == null || !mounted) return;
+    if (!mounted) return;
+    setState(() => _reading = false);
+    if (draft == null) return;
     final lines = [for (final l in (draft['lines'] as List? ?? const [])) Map<String, dynamic>.from(l as Map)];
     final date = DateTime.tryParse(draft['bill_date'] as String? ?? '');
     setState(() {
@@ -178,17 +182,18 @@ class _BillSheetState extends ConsumerState<BillSheet> {
             Wrap(spacing: 8, children: [
               TextButton.icon(
                 key: const Key('bill.ai'),
-                onPressed: _saving ? null : () => _readBill(pdf: false),
+                onPressed: _saving || _reading ? null : () => _readBill(pdf: false),
                 icon: const Icon(Icons.auto_awesome_outlined),
                 label: Text(l10n.billAiRead),
               ),
               TextButton.icon(
                 key: const Key('bill.aiPdf'),
-                onPressed: _saving ? null : () => _readBill(pdf: true),
+                onPressed: _saving || _reading ? null : () => _readBill(pdf: true),
                 icon: const Icon(Icons.picture_as_pdf_outlined),
                 label: Text(l10n.billAiReadPdf),
               ),
             ]),
+            if (_reading) const LinearProgressIndicator(key: Key('bill.ai.reading')),
             KeyedSubtree(
               key: ValueKey('vendor-$_epoch'),
               child: DropdownButtonFormField<String>(

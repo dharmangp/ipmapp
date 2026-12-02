@@ -36,10 +36,11 @@ class _AskPageState extends ConsumerState<AskPage> {
       _busy = true;
       _error = null;
     });
+    String clip(String s) => s.length > 4000 ? s.substring(0, 4000) : s; // earlier answers only give context
     final history = [
       for (final t in _turns) ...[
-        {'role': 'user', 'text': t.q},
-        {'role': 'assistant', 'text': t.a},
+        {'role': 'user', 'text': clip(t.q)},
+        {'role': 'assistant', 'text': clip(t.a)},
       ],
     ];
     try {
@@ -56,8 +57,10 @@ class _AskPageState extends ConsumerState<AskPage> {
       final code = appErrorFrom(e);
       if (mounted) setState(() => _error = code == AppErrorCode.aiFailed ? l10n.askFailed : appErrorMessage(l10n, code));
     } finally {
-      if (mounted) setState(() => _busy = false);
-      ref.invalidate(aiUsageProvider(firmId));
+      if (mounted) {
+        setState(() => _busy = false);
+        ref.invalidate(aiUsageProvider(firmId));
+      }
     }
   }
 

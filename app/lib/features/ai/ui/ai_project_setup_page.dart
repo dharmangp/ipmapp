@@ -70,7 +70,10 @@ class _AiProjectSetupPageState extends ConsumerState<AiProjectSetupPage> {
     final p = _proposal!;
     return {
       'template_id': p.templateId,
-      'skip_codes': [for (final a in p.activities) if (_skip.contains(a.code)) a.code],
+      'skip_codes': [
+        for (final a in p.activities)
+          if (_skip.contains(a.code)) a.code,
+      ],
       'days': {
         for (final a in p.activities)
           if ((int.tryParse(_days[a.code]!.text.trim()) ?? a.defaultDays) != a.defaultDays)
@@ -86,9 +89,9 @@ class _AiProjectSetupPageState extends ConsumerState<AiProjectSetupPage> {
   }
 
   bool get _daysOk => _days.values.every((c) {
-        final n = int.tryParse(c.text.trim());
-        return n != null && n >= 1 && n <= 365;
-      });
+    final n = int.tryParse(c.text.trim());
+    return n != null && n >= 1 && n <= 365;
+  });
 
   Future<void> _save(String firmId, bool withBudget) async {
     final l10n = AppLocalizations.of(context);
@@ -120,21 +123,36 @@ class _AiProjectSetupPageState extends ConsumerState<AiProjectSetupPage> {
     final children = <Widget>[
       Text(l10n.aiSetupTitle, style: theme.textTheme.headlineSmall),
       const SizedBox(height: 16),
-      ProjectForm(
-        submitLabel: l10n.aiPropose,
-        extra: Padding(
-          padding: const EdgeInsets.only(bottom: 12),
-          child: TextField(
-            key: const Key('ai.brief'),
-            controller: _brief,
-            minLines: 3,
-            maxLines: 8,
-            maxLength: 4000,
-            decoration: InputDecoration(labelText: l10n.aiBrief, hintText: l10n.aiBriefHint),
+      if (p != null)
+        Card(
+          child: ListTile(
+            title: Text(_name!),
+            subtitle: Text(_brief.text.trim(), maxLines: 3, overflow: TextOverflow.ellipsis),
+            trailing: TextButton(
+              key: const Key('ai.editBrief'),
+              onPressed: _saving ? null : () => setState(() => _proposal = null),
+              child: Text(l10n.aiEditBrief),
+            ),
           ),
+        )
+      else
+        ProjectForm(
+          initialName: _name ?? '',
+          initial: _details,
+          submitLabel: l10n.aiPropose,
+          extra: Padding(
+            padding: const EdgeInsets.only(bottom: 12),
+            child: TextField(
+              key: const Key('ai.brief'),
+              controller: _brief,
+              minLines: 3,
+              maxLines: 8,
+              maxLength: 4000,
+              decoration: InputDecoration(labelText: l10n.aiBrief, hintText: l10n.aiBriefHint),
+            ),
+          ),
+          onSubmit: (name, details) => _propose(firm.id, name, details),
         ),
-        onSubmit: (name, details) => _propose(firm.id, name, details),
-      ),
     ];
 
     if (p != null) {
@@ -148,31 +166,43 @@ class _AiProjectSetupPageState extends ConsumerState<AiProjectSetupPage> {
         Text(l10n.aiProposalTitle, style: theme.textTheme.titleLarge),
         const SizedBox(height: 4),
         Text(l10n.aiProposalHelp),
-        if (p.notes.isNotEmpty) Padding(padding: const EdgeInsets.only(top: 8), child: Text(p.notes, style: theme.textTheme.bodyMedium)),
+        if (p.notes.isNotEmpty)
+          Padding(
+            padding: const EdgeInsets.only(top: 8),
+            child: Text(p.notes, style: theme.textTheme.bodyMedium),
+          ),
         for (final e in phases.entries) ...[
-          Padding(padding: const EdgeInsets.only(top: 16, bottom: 4), child: Text(phaseName[e.key]!, style: theme.textTheme.titleMedium)),
+          Padding(
+            padding: const EdgeInsets.only(top: 16, bottom: 4),
+            child: Text(phaseName[e.key]!, style: theme.textTheme.titleMedium),
+          ),
           for (final a in e.value)
-            Row(children: [
-              Checkbox(
-                key: Key('ai.act.${a.code}'),
-                value: !_skip.contains(a.code),
-                onChanged: a.optional ? (v) => setState(() => v == true ? _skip.remove(a.code) : _skip.add(a.code)) : null,
-              ),
-              Expanded(child: Text('${a.code} ${a.name}')),
-              SizedBox(
-                width: 72,
-                child: TextField(
-                  key: Key('ai.days.${a.code}'),
-                  controller: _days[a.code],
-                  keyboardType: TextInputType.number,
-                  decoration: InputDecoration(labelText: l10n.aiDays, isDense: true),
-                  onChanged: (_) => setState(() {}),
+            Row(
+              children: [
+                Checkbox(
+                  key: Key('ai.act.${a.code}'),
+                  value: !_skip.contains(a.code),
+                  onChanged: a.optional ? (v) => setState(() => v == true ? _skip.remove(a.code) : _skip.add(a.code)) : null,
                 ),
-              ),
-            ]),
+                Expanded(child: Text('${a.code} ${a.name}')),
+                SizedBox(
+                  width: 72,
+                  child: TextField(
+                    key: Key('ai.days.${a.code}'),
+                    controller: _days[a.code],
+                    keyboardType: TextInputType.number,
+                    decoration: InputDecoration(labelText: l10n.aiDays, isDense: true),
+                    onChanged: (_) => setState(() {}),
+                  ),
+                ),
+              ],
+            ),
         ],
         if (_added.isNotEmpty) ...[
-          Padding(padding: const EdgeInsets.only(top: 16, bottom: 4), child: Text(l10n.aiAdded, style: theme.textTheme.titleMedium)),
+          Padding(
+            padding: const EdgeInsets.only(top: 16, bottom: 4),
+            child: Text(l10n.aiAdded, style: theme.textTheme.titleMedium),
+          ),
           for (final (i, a) in _added.indexed)
             ListTile(
               contentPadding: EdgeInsets.zero,
@@ -186,7 +216,10 @@ class _AiProjectSetupPageState extends ConsumerState<AiProjectSetupPage> {
             ),
         ],
         if (canBudget && _budget.isNotEmpty) ...[
-          Padding(padding: const EdgeInsets.only(top: 16, bottom: 4), child: Text(l10n.aiBudget, style: theme.textTheme.titleMedium)),
+          Padding(
+            padding: const EdgeInsets.only(top: 16, bottom: 4),
+            child: Text(l10n.aiBudget, style: theme.textTheme.titleMedium),
+          ),
           for (final e in _budget.entries)
             Padding(
               padding: const EdgeInsets.only(bottom: 8),
@@ -198,7 +231,11 @@ class _AiProjectSetupPageState extends ConsumerState<AiProjectSetupPage> {
               ),
             ),
         ],
-        if (_error != null) Padding(padding: const EdgeInsets.only(top: 8), child: Text(_error!, style: TextStyle(color: theme.colorScheme.error))),
+        if (_error != null)
+          Padding(
+            padding: const EdgeInsets.only(top: 8),
+            child: Text(_error!, style: TextStyle(color: theme.colorScheme.error)),
+          ),
         const SizedBox(height: 16),
         FilledButton(
           key: const Key('ai.save'),

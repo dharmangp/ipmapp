@@ -2918,5 +2918,6 @@
   "askHint": "e.g. What is pending payment for Sharma Residence?",
   "askSend": "Ask",
   "askFailed": "Couldn't answer that. Try rephrasing.",
-  "homeAskTileBody": "Questions about your projects and money, in plain English"
+  "homeAskTileBody": "Questions about your projects and money, in plain English",
+  "aiEditBrief": "Edit brief"
 }

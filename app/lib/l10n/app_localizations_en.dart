@@ -4925,4 +4925,7 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get homeAskTileBody =>
       'Questions about your projects and money, in plain English';
+
+  @override
+  String get aiEditBrief => 'Edit brief';
 }

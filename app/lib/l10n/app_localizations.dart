@@ -8451,6 +8451,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Questions about your projects and money, in plain English'**
   String get homeAskTileBody;
+
+  /// No description provided for @aiEditBrief.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit brief'**
+  String get aiEditBrief;
 }
 
 class _AppLocalizationsDelegate
