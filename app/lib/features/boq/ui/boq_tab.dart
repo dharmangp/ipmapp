@@ -52,12 +52,21 @@ class BoqTab extends ConsumerWidget {
 
   Future<void> _bill(BuildContext context, WidgetRef ref, List<BoqLine> billable) async {
     final router = GoRouter.of(context);
+    final l10n = AppLocalizations.of(context);
+    final messenger = ScaffoldMessenger.of(context);
+    final canOpen = (ref.read(myPermissionProvider('accounts.manage')).value ?? false) ||
+        (ref.read(myPermissionProvider('money.view')).value ?? false);
     final p = await showModalBottomSheet<Map<String, dynamic>>(
         context: context, isScrollControlled: true, builder: (_) => RunningBillSheet(lines: billable));
     if (p == null || !context.mounted) return;
     final id = await runMaterialsAction(context, () => ref.read(boqRepositoryProvider).createRunningBill(project.id, p),
         after: () => refreshBoq(ref));
-    if (id != null) router.go('/money/invoice/$id');
+    if (id == null) return;
+    if (canOpen) {
+      router.go('/money/invoice/$id');
+    } else {
+      messenger.showSnackBar(SnackBar(content: Text(l10n.boqBillSentToAccounts)));
+    }
   }
 
   @override
@@ -66,6 +75,7 @@ class BoqTab extends ConsumerWidget {
     final theme = Theme.of(context);
     final manage = ref.watch(myPermissionProvider('boq.manage')).value ?? false;
     final measure = ref.watch(myPermissionProvider('boq.measure')).value ?? false;
+    final canBill = manage || (ref.watch(myPermissionProvider('accounts.manage')).value ?? false);
     return asyncBody(
       context,
       ref.watch(boqSummaryProvider(project.id)),
@@ -86,7 +96,7 @@ class BoqTab extends ConsumerWidget {
                   icon: const Icon(Icons.upload_file),
                   label: Text(l10n.boqImport),
                 ),
-              if (manage && billable.isNotEmpty)
+              if (canBill && billable.isNotEmpty)
                 FilledButton.icon(
                   key: const Key('boq.runningBill'),
                   onPressed: () => _bill(context, ref, billable),

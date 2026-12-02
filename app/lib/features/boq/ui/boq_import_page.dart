@@ -4,8 +4,6 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../core/import/column_mapping_page.dart';
 import '../../../core/import/xlsx_import.dart';
-import '../../../core/money/money.dart';
-import '../../../core/money/quantity.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../materials/ui/materials_helpers.dart';
 import '../../projects/logic/pickers.dart';
@@ -15,6 +13,20 @@ import '../models/boq.dart';
 import '../state/boq_providers.dart';
 
 enum _Target { newPhase, phase, activity }
+
+/// A spreadsheet number (commas, spaces and ₹ allowed), or null.
+num? boqNumber(String? v) {
+  final t = (v ?? '').replaceAll(RegExp(r'[,\s₹]'), '');
+  if (t.isEmpty) return null;
+  final n = num.tryParse(t);
+  return n == null || n.isNaN || n.isInfinite ? null : n;
+}
+
+/// A rupee amount as paise, rounded (formula cells often carry many decimals), or null.
+int? boqPaise(String? v) {
+  final n = boqNumber(v);
+  return n == null ? null : (n * 100).round();
+}
 
 /// Pick an .xlsx BOQ, map its columns, choose where its lines go, import.
 class BoqImportPage extends ConsumerStatefulWidget {
@@ -60,7 +72,7 @@ class _BoqImportPageState extends ConsumerState<BoqImportPage> {
   Map<String, dynamic> _line(Map<String, String> r) {
     Object? numOr(String? v) {
       if (v == null || v.trim().isEmpty) return null;
-      return parseQty(v) ?? v.trim();
+      return boqNumber(v) ?? v.trim();
     }
 
     String? t(String k) => (r[k] ?? '').trim().isEmpty ? null : r[k]!.trim();
@@ -72,8 +84,8 @@ class _BoqImportPageState extends ConsumerState<BoqImportPage> {
       if (t('room') != null) 'room': t('room'),
       'unit': t('unit'),
       'qty': numOr(r['qty']),
-      if (t('rate') != null) 'rate_paise': rupeesToPaise(t('rate')!) ?? t('rate'),
-      if (t('amount') != null) 'amount_paise': rupeesToPaise(t('amount')!) ?? t('amount'),
+      if (t('rate') != null) 'rate_paise': boqPaise(t('rate')) ?? t('rate'),
+      if (t('amount') != null) 'amount_paise': boqPaise(t('amount')) ?? t('amount'),
     };
   }
 

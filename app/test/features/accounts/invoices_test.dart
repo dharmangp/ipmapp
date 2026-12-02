@@ -58,8 +58,9 @@ FakeAccountsRepository _repo() {
 }
 
 Future<(FakeAccountsRepository, GoRouter)> _pump(WidgetTester tester, Widget page,
-    {Set<String> permissions = const {'accounts.manage', 'money.view', 'budgets.manage', 'firm.settings'}}) async {
+    {Set<String> permissions = const {'accounts.manage', 'money.view', 'budgets.manage', 'firm.settings'}, Invoice? invoice}) async {
   final repo = _repo();
+  if (invoice != null) repo.results['getInvoice'] = () async => invoice;
   final router = await pumpRouted(tester,
       initial: '/t',
       routes: [
@@ -78,6 +79,19 @@ Future<(FakeAccountsRepository, GoRouter)> _pump(WidgetTester tester, Widget pag
 }
 
 void main() {
+  testWidgets('saving a running-bill draft keeps each BOQ link', (tester) async {
+    final (repo, _) = await _pump(tester, const InvoicePage(invoiceId: 'i3', projectId: 'p1'),
+        invoice: const Invoice(
+          id: 'i3', kind: InvoiceKind.taxInvoice, status: InvoiceStatus.draft, clientName: 'Mr Sharma', placeOfSupply: '27',
+          projectId: 'p1', firm: InvoiceFirm(name: 'Mehta Interiors', stateCode: '27'),
+          lines: [InvoiceLine(description: 'K1 Shutters (BOQ)', qty: 8, unit: 'sqm', ratePaise: 420000, boqLineId: 'l1')],
+        ));
+    await tester.tap(find.byKey(const Key('inv.save')));
+    await tester.pumpAndSettle();
+    final payload = repo.last('saveInvoiceDraft').first as Map;
+    expect(((payload['lines'] as List).single as Map)['boq_line_id'], 'l1');
+  });
+
   testWidgets('the accountant sees all four money tabs', (tester) async {
     await _pump(tester, const MoneyHubPage());
     for (final t in ['Expenses', 'Purchases', 'Vendors', 'Invoices']) {

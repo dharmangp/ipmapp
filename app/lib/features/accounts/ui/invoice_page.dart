@@ -23,7 +23,7 @@ final _variationsProvider = FutureProvider.family<List<({String id, String title
     (ref, projectId) => ref.watch(accountsRepositoryProvider).approvedVariations(projectId));
 
 class _Line {
-  _Line({String desc = '', String hsn = '', double qty = 1, String unit = '', int? rate, this.gst = 18, this.variationId, this.milestoneId})
+  _Line({String desc = '', String hsn = '', double qty = 1, String unit = '', int? rate, this.gst = 18, this.variationId, this.milestoneId, this.boqLineId})
       : desc = TextEditingController(text: desc),
         hsn = TextEditingController(text: hsn),
         qty = TextEditingController(text: qty == qty.roundToDouble() ? qty.toStringAsFixed(0) : '$qty'),
@@ -38,6 +38,7 @@ class _Line {
   double gst;
   final String? variationId;
   final String? milestoneId;
+  final String? boqLineId;
 
   double? get qtyV => double.tryParse(qty.text.trim());
   int? get rateV => rupeesToPaise(rate.text);
@@ -52,6 +53,7 @@ class _Line {
         gstRate: gst,
         variationId: variationId,
         milestoneId: milestoneId,
+        boqLineId: boqLineId,
       ).toJson();
 }
 
@@ -99,7 +101,7 @@ class _EditorState extends ConsumerState<_Editor> {
   late final _lines = <_Line>[
     for (final l in widget.draft?.lines ?? const <InvoiceLine>[])
       _Line(desc: l.description, hsn: l.hsnSac ?? '', qty: l.qty, unit: l.unit ?? '', rate: l.ratePaise, gst: l.gstRate,
-          variationId: l.variationId, milestoneId: l.milestoneId),
+          variationId: l.variationId, milestoneId: l.milestoneId, boqLineId: l.boqLineId),
     if (widget.draft == null) _Line(hsn: '995411', unit: 'job'),
   ];
   bool _busy = false;

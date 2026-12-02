@@ -4797,4 +4797,8 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get tallyKindFixed => 'Bank, cash, GST and others';
+
+  @override
+  String get boqBillSentToAccounts =>
+      'Bill draft created and sent to accounts to check and issue.';
 }

@@ -2847,5 +2847,6 @@
   "tallyKindContractors": "Contractors",
   "tallyKindClients": "Clients (projects)",
   "tallyKindCostHeads": "Cost heads",
-  "tallyKindFixed": "Bank, cash, GST and others"
+  "tallyKindFixed": "Bank, cash, GST and others",
+  "boqBillSentToAccounts": "Bill draft created and sent to accounts to check and issue."
 }

@@ -49,9 +49,9 @@ String tallyXml(TallyData d, TallyVoucherType type) {
   for (final v in d.vouchers) {
     b
       ..writeln('<TALLYMESSAGE xmlns:UDF="TallyUDF">')
-      ..writeln('<VOUCHER VCHTYPE="${type.tallyName}" ACTION="Create">')
+      ..writeln('<VOUCHER VCHTYPE="${_x(v.vchType ?? type.tallyName)}" ACTION="Create">')
       ..writeln('<DATE>${_day(v.date)}</DATE>')
-      ..writeln('<VOUCHERTYPENAME>${type.tallyName}</VOUCHERTYPENAME>')
+      ..writeln('<VOUCHERTYPENAME>${_x(v.vchType ?? type.tallyName)}</VOUCHERTYPENAME>')
       ..writeln('<VOUCHERNUMBER>${_x(v.number)}</VOUCHERNUMBER>')
       ..writeln('<NARRATION>${_x(v.narration ?? '')}</NARRATION>');
     for (final e in v.entries) {

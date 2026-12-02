@@ -112,7 +112,7 @@ void main() {
   });
 
   testWidgets('a running bill bills up to the billable quantity and opens the invoice', (tester) async {
-    final repo = await _pump(tester, '/boq');
+    final repo = await _pump(tester, '/boq', perms: const {'boq.manage', 'accounts.manage'});
     await tester.tap(find.byKey(const Key('boq.runningBill')));
     await tester.pumpAndSettle();
     await tester.enterText(find.byKey(const Key('bill.qty.l1')), '13');
@@ -141,5 +141,20 @@ void main() {
     await tester.tap(find.byKey(const Key('bill.create')));
     await tester.pumpAndSettle();
     expect(find.text('More than the measured quantity would be billed.'), findsOneWidget);
+  });
+
+  testWidgets('a PM without accounts rights gets a note instead of the invoice', (tester) async {
+    await _pump(tester, '/boq');
+    await tester.tap(find.byKey(const Key('boq.runningBill')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('bill.create')));
+    await tester.pumpAndSettle();
+    expect(find.text('route:/money/invoice/i9'), findsNothing);
+    expect(find.text('Bill draft created and sent to accounts to check and issue.'), findsOneWidget);
+  });
+
+  testWidgets('an accountant without boq.manage can raise a running bill', (tester) async {
+    await _pump(tester, '/boq', perms: const {'accounts.manage'});
+    expect(find.byKey(const Key('boq.runningBill')), findsOneWidget);
   });
 }

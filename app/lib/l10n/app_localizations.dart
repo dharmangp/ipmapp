@@ -8229,6 +8229,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Bank, cash, GST and others'**
   String get tallyKindFixed;
+
+  /// No description provided for @boqBillSentToAccounts.
+  ///
+  /// In en, this message translates to:
+  /// **'Bill draft created and sent to accounts to check and issue.'**
+  String get boqBillSentToAccounts;
 }
 
 class _AppLocalizationsDelegate

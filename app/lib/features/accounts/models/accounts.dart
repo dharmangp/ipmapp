@@ -632,6 +632,7 @@ class InvoiceLine {
     this.taxPaise = 0,
     this.variationId,
     this.milestoneId,
+    this.boqLineId,
   });
 
   factory InvoiceLine.fromJson(Map<String, dynamic> j, [Map<String, dynamic>? refs]) => InvoiceLine(
@@ -645,6 +646,7 @@ class InvoiceLine {
         taxPaise: _int(j['tax_paise']),
         variationId: refs?['variation_id'] as String?,
         milestoneId: refs?['milestone_id'] as String?,
+        boqLineId: refs?['boq_line_id'] as String?,
       );
 
   final String description;
@@ -658,6 +660,9 @@ class InvoiceLine {
   final String? variationId;
   final String? milestoneId;
 
+  /// The BOQ line a running-bill line bills (Stage 7B); kept through edits.
+  final String? boqLineId;
+
   Map<String, dynamic> toJson() => {
         'description': description,
         'hsn_sac': hsnSac,
@@ -667,6 +672,7 @@ class InvoiceLine {
         'gst_rate': gstRate,
         if (variationId != null) 'variation_id': variationId,
         if (milestoneId != null) 'milestone_id': milestoneId,
+        if (boqLineId != null) 'boq_line_id': boqLineId,
       };
 
   InvoiceLine copyWith({String? description, String? hsnSac, double? qty, String? unit, int? ratePaise, double? gstRate}) =>
@@ -679,6 +685,7 @@ class InvoiceLine {
         gstRate: gstRate ?? this.gstRate,
         variationId: variationId,
         milestoneId: milestoneId,
+        boqLineId: boqLineId,
       );
 }
 

@@ -38,6 +38,7 @@ class TallyVoucher {
     required this.number,
     required this.entries,
     this.narration,
+    this.vchType,
   });
 
   final String sourceTable;
@@ -46,6 +47,9 @@ class TallyVoucher {
   final String number;
   final String? narration;
   final List<TallyEntry> entries;
+
+  /// The Tally voucher type when it differs from the export's (a credit note in a Sales export).
+  final String? vchType;
 
   /// The total of the debit side.
   int get amountPaise => entries.where((e) => e.amountPaise > 0).fold(0, (s, e) => s + e.amountPaise);
@@ -56,6 +60,7 @@ class TallyVoucher {
         date: DateTime.parse(j['date'] as String),
         number: j['number'] as String? ?? '',
         narration: j['narration'] as String?,
+        vchType: j['vch_type'] as String?,
         entries: [for (final e in (j['entries'] as List?) ?? const []) TallyEntry.fromJson(e as Map<String, dynamic>)],
       );
 }
