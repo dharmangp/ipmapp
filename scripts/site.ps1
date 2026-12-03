@@ -31,9 +31,13 @@ $env:PATH += ';C:\Program Files\Docker\Docker\resources\bin'
 # The Supabase CLI writes progress to stderr; judge success by exit code (Windows PowerShell 5.1).
 function Invoke-Cli([string[]]$cliArgs) {
     $ErrorActionPreference = 'Continue'
-    $out = & npx supabase @cliArgs --workdir $site 2>&1 | ForEach-Object { "$_" } | Out-String
+    # Run from the repo: elsewhere (a scheduled task starts in System32) npx can't see the project's Supabase CLI and
+    # waits forever on a hidden "install this package?" prompt.
+    Push-Location $root
+    try { $out = & npx supabase @cliArgs --workdir $site 2>&1 | ForEach-Object { "$_" } | Out-String; $code = $LASTEXITCODE }
+    finally { Pop-Location }
     $ErrorActionPreference = 'Stop'
-    return @{ Code = $LASTEXITCODE; Out = $out }
+    return @{ Code = $code; Out = $out }
 }
 function Get-Health {
     $ErrorActionPreference = 'Continue'  # docker writes "no such object" to stderr when the site was never started

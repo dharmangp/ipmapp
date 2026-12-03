@@ -33,6 +33,15 @@ try {
     Test-Step ($r.Out -match 'missing' -and $r.Out -notmatch 'not set') 'status says a set but missing backup folder is missing' $r.Out
 } finally { $env:IPMAPP_BACKUP_DIR = $saved }
 
+# Scheduled tasks start in C:\Windows\System32, where npx can't see the project's Supabase CLI and waits on a hidden
+# install prompt. site.ps1 must work from any folder, within a couple of minutes.
+$site = Join-Path $PSScriptRoot 'site.ps1'
+$p = Start-Process powershell.exe -WorkingDirectory $env:SystemRoot -WindowStyle Hidden -PassThru `
+    -ArgumentList '-NoProfile', '-NonInteractive', '-ExecutionPolicy', 'Bypass', '-File', "`"$site`"", 'status'
+$done = $p.WaitForExit(120000)
+if (-not $done) { Get-CimInstance Win32_Process | Where-Object { $_.ParentProcessId -eq $p.Id } | ForEach-Object { Stop-Process -Id $_.ProcessId -Force -ErrorAction SilentlyContinue }; $p.Kill() }
+Test-Step ($done -and $p.ExitCode -eq 0) 'site.ps1 works when started outside the repo (as a scheduled task is)' "finished=$done exit=$(if ($done) { $p.ExitCode })"
+
 if ($failures -eq 0) { Write-Host 'GUARD CHECKS PASSED'; exit 0 }
 Write-Host "$failures GUARD CHECK(S) FAILED"
 exit 1
