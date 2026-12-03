@@ -26,7 +26,13 @@ A first backup to `D:\IPMAPP-backups` passed its check (empty site).
 | Step | Status |
 |---|---|
 | New app 1.0.1.0 installed, pointing at the site | Done. The first install was an old 29 Nov build pointing at the dev stack; fixed by raising `msix_version`. |
-| Owner sign-up, `bootstrap_owner.sql`, scheduled tasks and firewall rule (`site-install-tasks.ps1` in an administrator PowerShell), restart test | **Not finished when the owner accepted.** Sign-up was in progress. Run them as in `docs/operations.md`, then check with `./scripts/site-tasks-check.ps1 -Installed` and `./scripts/site.ps1 status`. |
+| Owner sign-up | Done (3 Dec): one login and the studio firm "New Dimensions Engineering Solution". |
+| `bootstrap_owner.sql` on the site | Done: the owner is the platform admin, and the studio is free. |
+| Scheduled tasks and backup folder | Done: start at logon, plus a nightly backup to `D:\IPMAPP-backups`. `site-tasks-check.ps1 -Installed` passes 6/6. The backup task ran from Task Scheduler (result 0) with the real data: 1 firm, 1 project, 1 stored file. |
+| Firewall rule | Done: inbound TCP 55320–55329 is blocked. The app on this PC still connects (`site-check -Quick` passes 7/7). |
+| Sign-in task | Fixed at the machine. It hung because a scheduled task starts in System32, where `npx` waits on a hidden install prompt. The CLI now runs from the repo. The guard check went RED to GREEN, and the real task finishes with result 0. |
+| Docker Desktop "Start when you sign in" | **Owner to turn on** in Docker Desktop > Settings > General. Without it, the site starts only once Docker Desktop is opened by hand. |
+| Restart test | **Owner to run:** restart Windows, sign in, open IPMAPP, and check the project is there. Then run `./scripts/site.ps1 status`. |
 
 ## Found and fixed before acceptance
 
