@@ -15,7 +15,8 @@ param(
     [string]$BackupDir,
     [string]$At = '22:00',
     [switch]$Uninstall,
-    [switch]$DryRun
+    [switch]$DryRun,
+    [switch]$Yes  # skip the typed confirmation (when you have already confirmed, e.g. from a script)
 )
 $ErrorActionPreference = 'Stop'
 $scripts = $PSScriptRoot
@@ -29,7 +30,7 @@ if ($Uninstall) {
     foreach ($n in $names) { Write-Host "remove $n" }
     Write-Host "remove the firewall rule '$fwName'"
     if ($DryRun) { exit 0 }
-    if ((Read-Host 'Type Y to remove these tasks') -ne 'Y') { Write-Host 'Cancelled.'; exit 1 }
+    if (-not $Yes -and (Read-Host 'Type Y to remove these tasks') -ne 'Y') { Write-Host 'Cancelled.'; exit 1 }
     foreach ($n in $names) { Unregister-ScheduledTask -TaskName $n -Confirm:$false -ErrorAction SilentlyContinue }
     if ($isAdmin) { Remove-NetFirewallRule -DisplayName $fwName -ErrorAction SilentlyContinue }
     else { Write-Host "To remove the firewall rule, run as administrator: Remove-NetFirewallRule -DisplayName '$fwName'" }
@@ -59,7 +60,7 @@ if ((Split-Path $BackupDir -Qualifier) -eq (Split-Path $env:LOCALAPPDATA -Qualif
 }
 Write-Host 'Also turn on Docker Desktop > Settings > General > "Start Docker Desktop when you sign in".'
 if ($DryRun) { exit 0 }
-if ((Read-Host 'Type Y to register these tasks') -ne 'Y') { Write-Host 'Cancelled.'; exit 1 }
+if (-not $Yes -and (Read-Host 'Type Y to register these tasks') -ne 'Y') { Write-Host 'Cancelled.'; exit 1 }
 
 $user = "$env:USERDOMAIN\$env:USERNAME"
 Register-ScheduledTask -TaskName $names[0] -Force -Description 'Starts the IPMAPP site database (Supabase) at logon.' `
